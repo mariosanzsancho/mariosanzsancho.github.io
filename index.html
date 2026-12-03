@@ -1,229 +1,561 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>ario Sanz - Portafolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Mario Sanz Sancho · Game Designer & Developer</title>
+	<meta name="description" content="Game Designer & Developer en Unity (C#, C++). Cofundador de Exodus Studios, desarrollador único de Mineblock (+1M descargas) y dos TFG de rendimiento gráfico." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/" />
+	<meta property="og:title" content="Mario Sanz Sancho · Game Designer & Developer" />
+	<meta property="og:description" content="Unity · C# · C++. Cofundador de Exodus Studios y desarrollador único de Mineblock (+1M descargas, 4,5★)." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/assets/img/og-card.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/" />
+	<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="assets/css/alpine.css" />
+	<script type="module" src="assets/js/alpine.js"></script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Person",
+		"name": "Mario Sanz Sancho",
+		"jobTitle": "Game Designer & Developer",
+		"url": "https://mariosanzsancho.github.io/",
+		"email": "mailto:mariosanzsancho@gmail.com",
+		"address": { "@type": "PostalAddress", "addressLocality": "Zaragoza", "addressCountry": "ES" },
+		"alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad San Jorge" },
+		"knowsAbout": ["Unity", "C#", "C++", "Game Design", "Level Design", "Mobile Game Development", "Rendering"],
+		"sameAs": ["https://www.linkedin.com/in/mariosanzsancho/"]
+	}
+	</script>
+</head>
+<body data-page="home">
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+	<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>This is<br />
-						Massively</h1>
-						<p>A free, fully responsive HTML5 + CSS3 site template designed by <a href="https://twitter.com/ajlkn">@ajlkn</a> for <a href="https://html5up.net">HTML5 UP</a><br />
-						and released for free under the <a href="https://html5up.net/license">Creative Commons license</a>.</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+	<!-- ================= HEADER ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="#inicio" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="#proyectos" data-spy="proyectos">Proyectos</a></li>
+					<li><a href="#herramientas" data-spy="herramientas">Herramientas</a></li>
+					<li><a href="#trayectoria" data-spy="trayectoria">Trayectoria</a></li>
+					<li><a href="#sobre-mi" data-spy="sobre-mi">Sobre mí</a></li>
+					<li><a href="#contacto" data-spy="contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a href="cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="menu-movil"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Massively</a>
-					</header>
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">This is Massively</a></li>
-							<li><a href="generic.html">Generic Page</a></li>
-							<li><a href="elements.html">Elements Reference</a></li>
-						</ul>
-						<ul class="icons">
-							<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-							<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
 
-				<!-- Main -->
-					<div id="main">
+	<main id="contenido" tabindex="-1">
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									<span class="date">April 25, 2017</span>
-									<h2><a href="#">And this is a<br />
-									massive headline</a></h2>
-									<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br />
-									facilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br />
-									amet nullam sed etiam veroeros.</p>
-								</header>
-								<a href="#" class="image main"><img src="images/pic01.jpg" alt="" /></a>
-								<ul class="actions special">
-									<li><a href="#" class="button large">Full Story</a></li>
-								</ul>
-							</article>
-
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<span class="date">April 24, 2017</span>
-										<h2><a href="#">Sed magna<br />
-										ipsum faucibus</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic02.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 22, 2017</span>
-										<h2><a href="#">Primis eget<br />
-										imperdiet lorem</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic03.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 18, 2017</span>
-										<h2><a href="#">Ante mattis<br />
-										interdum dolor</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic04.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 14, 2017</span>
-										<h2><a href="#">Tempus sed<br />
-										nulla imperdiet</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 11, 2017</span>
-										<h2><a href="#">Odio magna<br />
-										sed consectetur</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 7, 2017</span>
-										<h2><a href="#">Augue lorem<br />
-										primis vestibulum</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
-									<p>Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-							</section>
-
-						<!-- Footer -->
-							<footer>
-								<div class="pagination">
-									<!--<a href="#" class="previous">Prev</a>-->
-									<a href="#" class="page active">1</a>
-									<a href="#" class="page">2</a>
-									<a href="#" class="page">3</a>
-									<span class="extra">&hellip;</span>
-									<a href="#" class="page">8</a>
-									<a href="#" class="page">9</a>
-									<a href="#" class="page">10</a>
-									<a href="#" class="next">Next</a>
-								</div>
-							</footer>
-
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="text" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="3"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-						</section>
-						<section class="split contact">
-							<section class="alt">
-								<h3>Address</h3>
-								<p>1234 Somewhere Road #87257<br />
-								Nashville, TN 00000-0000</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(000) 000-0000</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">info@untitled.tld</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="#" class="icon brands alt fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="#" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="#" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
-
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
-
+		<!-- ================= 01 · INICIO ================= -->
+		<section class="hero" id="inicio" data-nav="scene" aria-label="Inicio">
+			<div class="hero-art" aria-hidden="true">
+				<div class="hero-sky"></div>
+				<canvas class="hero-canvas"></canvas>
+				<img class="layer l-far" src="assets/img/scene/far.svg" alt="" data-depth=".44" />
+				<img class="layer l-far2" src="assets/img/scene/far2.svg" alt="" data-depth=".32" />
+				<div class="hero-scrim"></div>
+				<div class="layer l-mh" data-depth=".08">
+					<svg class="mh" viewBox="380 150 1320 760" preserveAspectRatio="xMidYMax meet" focusable="false"><defs><clipPath id="mh-clip"><path d="M1078,184 1084,176 1091,170 1099,173 1104,180 1104,180 1110,202 1117,230 1124,262 1132,296 1143,330 1158,348 1172,357 1181,376 1190,404 1204,436 1224,470 1250,508 1282,548 1320,590 1364,632 1414,676 1470,720 1530,764 1600,808 1660,850 1700,880 1700,905 420,905 420,880 480,840 550,800 618,762 682,722 740,682 792,640 838,598 878,556 912,516 940,480 962,448 978,420 990,402 1004,390 1017,368 1030,330 1040,296 1051,262 1061,232 1070,205 1078,184Z"/></clipPath><linearGradient id="mh-haze" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#1c2a55" stop-opacity="0"/><stop offset="1" stop-color="#171a38" stop-opacity=".92"/></linearGradient><filter id="mh-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><g clip-path="url(#mh-clip)"><path class="f" d="M420,170 588,170 1075,192Z" style="--l:#ffeddc;--s:#7f78b0;--d:0"/><path class="f" d="M588,170 1080,193 1075,192Z" style="--l:#ffebca;--s:#6f64a3;--d:0"/><path class="f" d="M588,170 756,170 1086,192Z" style="--l:#ffefda;--s:#7c74af;--d:0"/><path class="f" d="M588,170 1086,192 1080,193Z" style="--l:#ffe5c5;--s:#6c619f;--d:0"/><path class="f" d="M756,170 923,170 1086,192Z" style="--l:#f0d0b5;--s:#62588f;--d:0"/><path class="f" d="M923,170 1089,193 1086,192Z" style="--l:#fbe6d4;--s:#7871a7;--d:0"/><path class="f" d="M923,170 1091,170 1094,192Z" style="--l:#eecfb4;--s:#61578e;--d:0"/><path class="f" d="M923,170 1094,192 1089,193Z" style="--l:#f5e0cd;--s:#736ca1;--d:0"/><path class="f" d="M1075,192 1080,193 1072,218Z" style="--l:#ffd7b5;--s:#675c98;--d:1"/><path class="f" d="M1075,192 1072,218 1066,218Z" style="--l:#ffd4b1;--s:#665b97;--d:1"/><path class="f" d="M1080,193 1086,192 1072,218Z" style="--l:#ffe2be;--s:#6c609f;--d:1"/><path class="f" d="M1086,192 1083,223 1072,218Z" style="--l:#ffd1ae;--s:#645a95;--d:1"/><path class="f" d="M1086,192 1089,193 1088,215Z" style="--l:#fce7d5;--s:#7972a8;--d:1"/><path class="f" d="M1086,192 1088,215 1083,223Z" style="--l:#ffe1c9;--s:#746ba4;--d:1"/><path class="f" d="M1089,193 1094,192 1088,215Z" style="--l:#faceae;--s:#625891;--d:1"/><path class="f" d="M1094,192 1098,218 1088,215Z" style="--l:#e7ba9c;--s:#595085;--d:1"/><path class="f" d="M1066,218 1072,218 1056,248Z" style="--l:#ffdab2;--s:#6a5f9f;--d:2"/><path class="f" d="M1072,218 1065,254 1056,248Z" style="--l:#ffdbc0;--s:#7168a2;--d:2"/><path class="f" d="M1072,218 1083,223 1081,240Z" style="--l:#ffe8d2;--s:#7b73ad;--d:2"/><path class="f" d="M1072,218 1081,240 1065,254Z" style="--l:#fbbf9b;--s:#5d538c;--d:2"/><path class="f" d="M1083,223 1088,215 1081,240Z" style="--l:#ffc6a2;--s:#605690;--d:2"/><path class="f" d="M1088,215 1095,256 1081,240Z" style="--l:#efb694;--s:#594f86;--d:2"/><path class="f" d="M1088,215 1098,218 1104,248Z" style="--l:#f6dac6;--s:#70699e;--d:2"/><path class="f" d="M1088,215 1104,248 1095,256Z" style="--l:#fbbf9a;--s:#5d538c;--d:2"/><path class="f" d="M1056,248 1065,254 1062,284Z" style="--l:#ffc49c;--s:#605591;--d:3"/><path class="f" d="M1056,248 1062,284 1045,282Z" style="--l:#ffd9c0;--s:#7068a1;--d:3"/><path class="f" d="M1065,254 1081,240 1062,284Z" style="--l:#ffd9bf;--s:#7068a1;--d:3"/><path class="f" d="M1081,240 1074,272 1062,284Z" style="--l:#febc96;--s:#5c528c;--d:3"/><path class="f" d="M1081,240 1095,256 1094,273Z" style="--l:#f1b490;--s:#584e85;--d:3"/><path class="f" d="M1081,240 1094,273 1074,272Z" style="--l:#ffc29b;--s:#5f5490;--d:3"/><path class="f" d="M1095,256 1104,248 1094,273Z" style="--l:#f8b994;--s:#5a5089;--d:3"/><path class="f" d="M1104,248 1110,282 1094,273Z" style="--l:#f8cfb5;--s:#6a6298;--d:3"/><path class="f" d="M1045,282 1062,284 1033,320Z" style="--l:#ffb890;--s:#5a4f8a;--d:4"/><path class="f" d="M1062,284 1050,314 1033,320Z" style="--l:#ffc398;--s:#605493;--d:4"/><path class="f" d="M1062,284 1074,272 1069,319Z" style="--l:#f6b28c;--s:#574d86;--d:4"/><path class="f" d="M1062,284 1069,319 1050,314Z" style="--l:#ffb88f;--s:#5a4f8b;--d:4"/><path class="f" d="M1074,272 1094,273 1069,319Z" style="--l:#f7b38d;--s:#584d86;--d:4"/><path class="f" d="M1094,273 1095,328 1069,319Z" style="--l:#eca883;--s:#53497f;--d:4"/><path class="f" d="M1094,273 1110,282 1117,320Z" style="--l:#fab58e;--s:#594e88;--d:4"/><path class="f" d="M1094,273 1117,320 1095,328Z" style="--l:#f7b089;--s:#574c85;--d:4"/><path class="f" d="M1033,320 1050,314 1046,365Z" style="--l:#ffc097;--s:#5f5394;--d:5"/><path class="f" d="M1033,320 1046,365 1019,362Z" style="--l:#ffaf8e;--s:#584d8a;--d:5"/><path class="f" d="M1050,314 1069,319 1046,365Z" style="--l:#ffbc94;--s:#5d5291;--d:5"/><path class="f" d="M1069,319 1073,366 1046,365Z" style="--l:#fcaa8a;--s:#564b86;--d:5"/><path class="f" d="M1069,319 1095,328 1099,357Z" style="--l:#ffb48e;--s:#5a4e8b;--d:5"/><path class="f" d="M1069,319 1099,357 1073,366Z" style="--l:#faa989;--s:#554a85;--d:5"/><path class="f" d="M1095,328 1117,320 1099,357Z" style="--l:#f4a885;--s:#544982;--d:5"/><path class="f" d="M1117,320 1127,362 1099,357Z" style="--l:#e1987b;--s:#4c4378;--d:5"/><path class="f" d="M1019,362 1046,365 986,408Z" style="--l:#ffb29a;--s:#5d5193;--d:6"/><path class="f" d="M1046,365 1036,421 986,408Z" style="--l:#ffa494;--s:#574c8c;--d:6"/><path class="f" d="M1046,365 1073,366 1070,414Z" style="--l:#ffa791;--s:#574c8a;--d:6"/><path class="f" d="M1046,365 1070,414 1036,421Z" style="--l:#f6998b;--s:#514782;--d:6"/><path class="f" d="M1073,366 1099,357 1070,414Z" style="--l:#e89682;--s:#4e447b;--d:6"/><path class="f" d="M1099,357 1096,401 1070,414Z" style="--l:#e38f7f;--s:#4b4278;--d:6"/><path class="f" d="M1099,357 1127,362 1139,408Z" style="--l:#ec9983;--s:#4f457d;--d:6"/><path class="f" d="M1099,357 1139,408 1096,401Z" style="--l:#ee9785;--s:#4f457e;--d:6"/><path class="f" d="M986,408 1036,421 999,445Z" style="--l:#ff9b94;--s:#554a89;--d:7"/><path class="f" d="M986,408 999,445 955,458Z" style="--l:#fac5bb;--s:#686099;--d:7"/><path class="f" d="M1036,421 1070,414 999,445Z" style="--l:#fc9690;--s:#524885;--d:7"/><path class="f" d="M1070,414 1062,455 999,445Z" style="--l:#e88985;--s:#4c427b;--d:7"/><path class="f" d="M1070,414 1096,401 1114,455Z" style="--l:#f4928b;--s:#504681;--d:7"/><path class="f" d="M1070,414 1114,455 1062,455Z" style="--l:#f38f8b;--s:#4f4581;--d:7"/><path class="f" d="M1096,401 1139,408 1114,455Z" style="--l:#ec8e86;--s:#4d437d;--d:7"/><path class="f" d="M1139,408 1154,458 1114,455Z" style="--l:#de837f;--s:#483f76;--d:7"/><path class="f" d="M955,458 999,445 914,514Z" style="--l:#ff9193;--s:#534889;--d:8"/><path class="f" d="M999,445 996,525 914,514Z" style="--l:#e98186;--s:#4b427d;--d:8"/><path class="f" d="M999,445 1062,455 1024,504Z" style="--l:#e88585;--s:#4b427c;--d:8"/><path class="f" d="M999,445 1024,504 996,525Z" style="--l:#e57f84;--s:#4a417b;--d:8"/><path class="f" d="M1062,455 1114,455 1024,504Z" style="--l:#ee8889;--s:#4d437f;--d:8"/><path class="f" d="M1114,455 1124,513 1024,504Z" style="--l:#e98287;--s:#4c427e;--d:8"/><path class="f" d="M1114,455 1154,458 1173,514Z" style="--l:#d27779;--s:#443b71;--d:8"/><path class="f" d="M1114,455 1173,514 1124,513Z" style="--l:#ce7377;--s:#433a6f;--d:8"/><path class="f" d="M914,514 996,525 967,572Z" style="--l:#e27884;--s:#49407b;--d:9"/><path class="f" d="M914,514 967,572 859,576Z" style="--l:#e07685;--s:#493f7b;--d:9"/><path class="f" d="M996,525 1024,504 967,572Z" style="--l:#de7581;--s:#473e79;--d:9"/><path class="f" d="M1024,504 1006,581 967,572Z" style="--l:#d16e7c;--s:#443b73;--d:9"/><path class="f" d="M1024,504 1124,513 1125,567Z" style="--l:#e07882;--s:#483f7a;--d:9"/><path class="f" d="M1024,504 1125,567 1006,581Z" style="--l:#db7482;--s:#473e78;--d:9"/><path class="f" d="M1124,513 1173,514 1125,567Z" style="--l:#ce6d78;--s:#423a70;--d:9"/><path class="f" d="M1173,514 1196,576 1125,567Z" style="--l:#bc6370;--s:#3d3567;--d:9"/><path class="f" d="M859,576 967,572 785,646Z" style="--l:#c7677c;--s:#41396f;--d:10"/><path class="f" d="M967,572 867,639 785,646Z" style="--l:#d26c86;--s:#453c77;--d:10"/><path class="f" d="M967,572 1006,581 1034,657Z" style="--l:#bf6378;--s:#3e366b;--d:10"/><path class="f" d="M967,572 1034,657 867,639Z" style="--l:#c6667f;--s:#413971;--d:10"/><path class="f" d="M1006,581 1125,567 1034,657Z" style="--l:#c5667b;--s:#40386e;--d:10"/><path class="f" d="M1125,567 1087,635 1034,657Z" style="--l:#b75f75;--s:#3c3468;--d:10"/><path class="f" d="M1125,567 1196,576 1222,646Z" style="--l:#c4667a;--s:#40386e;--d:10"/><path class="f" d="M1125,567 1222,646 1087,635Z" style="--l:#ab586d;--s:#383161;--d:10"/><path class="f" d="M785,646 867,639 785,705Z" style="--l:#b45e7d;--s:#3d356a;--d:11"/><path class="f" d="M785,646 785,705 676,726Z" style="--l:#aa5f83;--s:#3c346a;--d:11"/><path class="f" d="M867,639 1034,657 785,705Z" style="--l:#a95a77;--s:#3a3265;--d:11"/><path class="f" d="M1034,657 988,711 785,705Z" style="--l:#ac6084;--s:#3d356b;--d:11"/><path class="f" d="M1034,657 1087,635 1111,723Z" style="--l:#a65877;--s:#393163;--d:11"/><path class="f" d="M1034,657 1111,723 988,711Z" style="--l:#965476;--s:#362f5e;--d:11"/><path class="f" d="M1087,635 1222,646 1111,723Z" style="--l:#9d536f;--s:#362f5d;--d:11"/><path class="f" d="M1222,646 1250,726 1111,723Z" style="--l:#995679;--s:#373060;--d:11"/><path class="f" d="M676,726 785,705 522,816Z" style="--l:#8f5b8a;--s:#383164;--d:12"/><path class="f" d="M785,705 676,828 522,816Z" style="--l:#80588c;--s:#372f62;--d:12"/><path class="f" d="M785,705 988,711 859,823Z" style="--l:#8f5b88;--s:#383164;--d:12"/><path class="f" d="M785,705 859,823 676,828Z" style="--l:#7d5789;--s:#362f60;--d:12"/><path class="f" d="M988,711 1111,723 859,823Z" style="--l:#8c5a89;--s:#383063;--d:12"/><path class="f" d="M1111,723 1046,812 859,823Z" style="--l:#775283;--s:#332c5b;--d:12"/><path class="f" d="M1111,723 1250,726 1279,816Z" style="--l:#7a4f79;--s:#312a57;--d:12"/><path class="f" d="M1111,723 1279,816 1046,812Z" style="--l:#714e7b;--s:#302a56;--d:12"/><path class="f" d="M522,816 676,828 640,905Z" style="--l:#60497c;--s:#302a57;--d:13"/><path class="f" d="M522,816 640,905 420,905Z" style="--l:#534274;--s:#2d2851;--d:13"/><path class="f" d="M676,828 859,823 640,905Z" style="--l:#5f497b;--s:#302a57;--d:13"/><path class="f" d="M859,823 860,905 640,905Z" style="--l:#56457a;--s:#2f2a55;--d:13"/><path class="f" d="M859,823 1046,812 1080,905Z" style="--l:#5a4474;--s:#2d2751;--d:13"/><path class="f" d="M859,823 1080,905 860,905Z" style="--l:#4f3f6f;--s:#2b264e;--d:13"/><path class="f" d="M1046,812 1279,816 1080,905Z" style="--l:#5a4472;--s:#2c2750;--d:13"/><path class="f" d="M1279,816 1300,905 1080,905Z" style="--l:#514172;--s:#2c2750;--d:13"/><path class="f n" d="M1091,170 1294,170 1094,192Z" style="--s:#7870ab"/><path class="f n" d="M1294,170 1098,194 1094,192Z" style="--s:#aba8ce"/><path class="f n" d="M1294,170 1497,170 1103,187Z" style="--s:#766ea8"/><path class="f n" d="M1294,170 1103,187 1098,194Z" style="--s:#c0bee0"/><path class="f n" d="M1497,170 1700,170 1103,187Z" style="--s:#746ca5"/><path class="f n" d="M1700,170 1107,192 1103,187Z" style="--s:#aeaad0"/><path class="f n" d="M1094,192 1098,194 1102,216Z" style="--s:#b4b1d7"/><path class="f n" d="M1094,192 1102,216 1098,218Z" style="--s:#60568b"/><path class="f n" d="M1098,194 1103,187 1102,216Z" style="--s:#a7a3c9"/><path class="f n" d="M1103,187 1108,223 1102,216Z" style="--s:#afaad1"/><path class="f n" d="M1103,187 1107,192 1114,218Z" style="--s:#aeabcf"/><path class="f n" d="M1103,187 1114,218 1108,223Z" style="--s:#6c619d"/><path class="f n" d="M1098,218 1102,216 1104,248Z" style="--s:#c1bee0"/><path class="f n" d="M1102,216 1110,250 1104,248Z" style="--s:#b6b2d5"/><path class="f n" d="M1102,216 1108,223 1115,251Z" style="--s:#a59fc8"/><path class="f n" d="M1102,216 1115,251 1110,250Z" style="--s:#a19bc4"/><path class="f n" d="M1108,223 1114,218 1115,251Z" style="--s:#afabce"/><path class="f n" d="M1114,218 1121,248 1115,251Z" style="--s:#61538f"/><path class="f n" d="M1104,248 1110,250 1115,281Z" style="--s:#a19cc2"/><path class="f n" d="M1104,248 1115,281 1110,282Z" style="--s:#584b83"/><path class="f n" d="M1110,250 1115,251 1115,281Z" style="--s:#aca7cc"/><path class="f n" d="M1115,251 1121,290 1115,281Z" style="--s:#53477c"/><path class="f n" d="M1115,251 1121,248 1129,282Z" style="--s:#52467b"/><path class="f n" d="M1115,251 1129,282 1121,290Z" style="--s:#a19bc3"/><path class="f n" d="M1110,282 1115,281 1117,320Z" style="--s:#bebbdc"/><path class="f n" d="M1115,281 1123,327 1117,320Z" style="--s:#4d4175"/><path class="f n" d="M1115,281 1121,290 1130,324Z" style="--s:#9d98bf"/><path class="f n" d="M1115,281 1130,324 1123,327Z" style="--s:#493e70"/><path class="f n" d="M1121,290 1129,282 1130,324Z" style="--s:#bbb8d8"/><path class="f n" d="M1129,282 1140,320 1130,324Z" style="--s:#a39ec2"/><path class="f n" d="M1117,320 1123,327 1141,360Z" style="--s:#4e4379"/><path class="f n" d="M1117,320 1141,360 1127,362Z" style="--s:#493e71"/><path class="f n" d="M1123,327 1130,324 1141,360Z" style="--s:#4e4279"/><path class="f n" d="M1130,324 1162,350 1141,360Z" style="--s:#473c6e"/><path class="f n" d="M1130,324 1140,320 1174,362Z" style="--s:#4d4278"/><path class="f n" d="M1130,324 1174,362 1162,350Z" style="--s:#9e99be"/><path class="f n" d="M1127,362 1141,360 1139,408Z" style="--s:#473c70"/><path class="f n" d="M1141,360 1152,419 1139,408Z" style="--s:#3d3462"/><path class="f n" d="M1141,360 1162,350 1174,397Z" style="--s:#493f74"/><path class="f n" d="M1141,360 1174,397 1152,419Z" style="--s:#473c71"/><path class="f n" d="M1162,350 1174,362 1174,397Z" style="--s:#453b6d"/><path class="f n" d="M1174,362 1192,408 1174,397Z" style="--s:#9a96ba"/><path class="f n" d="M1139,408 1152,419 1181,471Z" style="--s:#3d3463"/><path class="f n" d="M1139,408 1181,471 1154,458Z" style="--s:#403769"/><path class="f n" d="M1152,419 1174,397 1181,471Z" style="--s:#a3a0c3"/><path class="f n" d="M1174,397 1191,456 1181,471Z" style="--s:#403769"/><path class="f n" d="M1174,397 1192,408 1217,458Z" style="--s:#3d3463"/><path class="f n" d="M1174,397 1217,458 1191,456Z" style="--s:#3d3463"/><path class="f n" d="M1154,458 1181,471 1173,514Z" style="--s:#9490b3"/><path class="f n" d="M1181,471 1194,508 1173,514Z" style="--s:#3d3465"/><path class="f n" d="M1181,471 1191,456 1229,503Z" style="--s:#3e3566"/><path class="f n" d="M1181,471 1229,503 1194,508Z" style="--s:#9f9bbd"/><path class="f n" d="M1191,456 1217,458 1229,503Z" style="--s:#a9a7c7"/><path class="f n" d="M1217,458 1255,514 1229,503Z" style="--s:#9692b5"/><path class="f n" d="M1173,514 1194,508 1237,559Z" style="--s:#9995b9"/><path class="f n" d="M1173,514 1237,559 1196,576Z" style="--s:#372e5b"/><path class="f n" d="M1194,508 1229,503 1237,559Z" style="--s:#3a3160"/><path class="f n" d="M1229,503 1263,588 1237,559Z" style="--s:#3d3365"/><path class="f n" d="M1229,503 1255,514 1307,576Z" style="--s:#9e9abd"/><path class="f n" d="M1229,503 1307,576 1263,588Z" style="--s:#393060"/><path class="f n" d="M1196,576 1237,559 1222,646Z" style="--s:#342b57"/><path class="f n" d="M1237,559 1271,643 1222,646Z" style="--s:#372e5e"/><path class="f n" d="M1237,559 1263,588 1330,645Z" style="--s:#332b56"/><path class="f n" d="M1237,559 1330,645 1271,643Z" style="--s:#362e5d"/><path class="f n" d="M1263,588 1307,576 1330,645Z" style="--s:#372e5c"/><path class="f n" d="M1307,576 1380,646 1330,645Z" style="--s:#382f5f"/><path class="f n" d="M1222,646 1271,643 1321,704Z" style="--s:#332b58"/><path class="f n" d="M1222,646 1321,704 1250,726Z" style="--s:#2f2852"/><path class="f n" d="M1271,643 1330,645 1321,704Z" style="--s:#332b58"/><path class="f n" d="M1330,645 1412,748 1321,704Z" style="--s:#2f2851"/><path class="f n" d="M1330,645 1380,646 1478,726Z" style="--s:#312955"/><path class="f n" d="M1330,645 1478,726 1412,748Z" style="--s:#2f2851"/><path class="f n" d="M1250,726 1321,704 1279,816Z" style="--s:#2d264f"/><path class="f n" d="M1321,704 1421,824 1279,816Z" style="--s:#2b244b"/><path class="f n" d="M1321,704 1412,748 1491,809Z" style="--s:#2d264d"/><path class="f n" d="M1321,704 1491,809 1421,824Z" style="--s:#2e2750"/><path class="f n" d="M1412,748 1478,726 1491,809Z" style="--s:#2d264d"/><path class="f n" d="M1478,726 1611,816 1491,809Z" style="--s:#2a2449"/><path class="f n" d="M1279,816 1421,824 1433,905Z" style="--s:#2b254e"/><path class="f n" d="M1279,816 1433,905 1300,905Z" style="--s:#262145"/><path class="f n" d="M1421,824 1491,809 1433,905Z" style="--s:#2c264f"/><path class="f n" d="M1491,809 1567,905 1433,905Z" style="--s:#282349"/><path class="f n" d="M1491,809 1611,816 1700,905Z" style="--s:#292349"/><path class="f n" d="M1491,809 1700,905 1567,905Z" style="--s:#2a244c"/><rect x="400" y="160" width="1320" height="760" fill="url(#mh-haze)"/></g><path class="mh-rim" d="M878,556 912,516 940,480 962,448 978,420 990,402 1004,390 1017,368 1030,330 1040,296 1051,262 1061,232 1070,205 1078,184 1078,184 1084,176 1091,170" fill="none"/><g class="mh-banner" filter="url(#mh-blur)"><ellipse cx="1150" cy="196" rx="70" ry="16" fill="#fbe3da" opacity=".55"/><ellipse cx="1240" cy="206" rx="110" ry="20" fill="#e9d6e6" opacity=".38"/><ellipse cx="1360" cy="222" rx="150" ry="22" fill="#cfc4e6" opacity=".22"/></g><path id="mh-route" d="M1264,770 1238,690 1212,620 1188,556 1166,496 1148,440 1133,388 1121,338 1111,290 1103,245 1096,205 1091,170" fill="none"/><circle class="mh-lamp" r="1.8"><animateMotion dur="96s" begin="0s" repeatCount="indefinite" rotate="0"><mpath href="#mh-route"/></animateMotion></circle><circle class="mh-lamp" r="1.8"><animateMotion dur="104s" begin="-30s" repeatCount="indefinite" rotate="0"><mpath href="#mh-route"/></animateMotion></circle><circle class="mh-lamp" r="1.8"><animateMotion dur="110s" begin="-58s" repeatCount="indefinite" rotate="0"><mpath href="#mh-route"/></animateMotion></circle><circle class="mh-lamp" r="1.8"><animateMotion dur="92s" begin="-75s" repeatCount="indefinite" rotate="0"><mpath href="#mh-route"/></animateMotion></circle></svg>
+				</div>
+				<div class="fog l-fog1" data-depth=".12"></div>
+				<img class="layer l-mid" src="assets/img/scene/mid.svg" alt="" data-depth=".05" />
+				<img class="layer l-mid2" src="assets/img/scene/mid2.svg" alt="" data-depth=".02" />
+				<div class="fog l-fog2"></div>
+				<img class="layer l-fore" src="assets/img/scene/fore.svg" alt="" />
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<div class="container hero-content">
+				<p class="eyebrow hero-eyebrow" data-depth=".16" data-no-pointer data-fade><span>Game Designer &amp; Developer — <span class="nowrap">Unity · C# · C++</span></span></p>
+				<h1 class="masthead" data-depth=".16" data-no-pointer data-fade>
+					<span class="line"><span style="--i:0">Mario</span></span>
+					<span class="line"><span style="--i:1">Sanz Sancho</span></span>
+				</h1>
+				<div class="hero-lower grid-12" data-depth=".16" data-no-pointer data-fade>
+					<div class="hero-intro">
+						<p class="lede">Diseño y programo videojuegos con Unity desde 2015. Cofundé Exodus Studios, llevé Mineblock como único desarrollador hasta el millón de descargas y mis dos TFG son herramientas de rendimiento gráfico para Unity.</p>
+						<div class="hero-actions">
+							<a href="#proyectos" class="btn btn-red">Ver proyectos
+								<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+							</a>
+							<a href="cv.html" class="btn btn-ghost">Ver CV</a>
+						</div>
+					</div>
+					<ul class="stats glass" aria-label="En cifras">
+						<li><strong>11</strong><span>años con Unity</span></li>
+						<li><strong>+1M</strong><span>descargas de Mineblock</span></li>
+						<li><strong>4,5<small>★</small></strong><span>en Google Play</span></li>
+						<li><strong>2</strong><span>TFG de rendimiento gráfico</span></li>
+					</ul>
+				</div>
+			</div>
 
-	</body>
+			<div class="container hero-foot mono">
+				<a href="#proyectos" class="scroll-cue"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>Desliza para ver más</a>
+			</div>
+		</section>
+
+		<!-- ================= 02 · PROYECTOS ================= -->
+		<section class="section section-light" id="proyectos" data-nav="light" aria-labelledby="proyectos-title">
+			<div class="contours" aria-hidden="true"></div>
+			<div class="container">
+				<header class="section-head grid-12" data-reveal>
+					<div class="section-label">
+						<span class="section-num" aria-hidden="true">02</span>
+					</div>
+					<div class="section-title">
+						<h2 id="proyectos-title">Proyectos</h2>
+						<p class="section-intro">Primero, los dos proyectos profesionales: el estudio que cofundé y un juego móvil con más de un millón de descargas. Después, los juegos que he hecho en equipo en la universidad, dos de ellos premiados en su gala Game of the Year.</p>
+					</div>
+				</header>
+
+				<div class="features">
+					<!-- Exilium -->
+					<article class="feature grid-12" data-reveal data-gizmo="article.feature#exilium">
+						<figure class="media" data-biome="exilium" style="view-transition-name: p-exilium">
+							<img src="images/projects/exilium-portada-1610-800.jpg" srcset="images/projects/exilium-portada-1610-800.jpg 800w, images/projects/exilium-portada-1610.jpg 1130w" sizes="(min-width: 900px) 58vw, 100vw" alt="Exilium: la protagonista, con chaqueta morada y una mano robótica, junto al logotipo del juego sobre una ciudad nocturna." width="800" height="500" loading="lazy" decoding="async" />
+							<span class="media-badge glass">Cofundador · Exodus Studios</span>
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</figure>
+						<div class="feature-info">
+							<span class="feature-idx mono" aria-hidden="true">01 / 02</span>
+							<p class="feature-tag eyebrow">Juego · PC · 2022–2025</p>
+							<h3 class="p-title"><a href="projects/exilium.html">Exilium</a></h3>
+							<p class="pitch">Roguelike shooter en primera persona, rápido y procedural, del estudio que cofundé en Zaragoza. Próximamente en Steam.</p>
+							<dl class="spec">
+								<div><dt>Rol</dt><dd>Cofundador · Game Designer &amp; Developer</dd></div>
+								<div><dt>Estudio</dt><dd>Exodus Studios, Zaragoza</dd></div>
+								<div><dt>Plataforma</dt><dd>PC · Steam</dd></div>
+								<div><dt>Stack</dt><dd>Unity · C#</dd></div>
+							</dl>
+							<p class="highlight">Portavoz del estudio en IndieDev Day: prensa, entrevistas y medios.</p>
+							<span class="more" aria-hidden="true">Ver proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+
+					<!-- Mineblock -->
+					<article class="feature grid-12" data-reveal data-gizmo="article.feature#mineblock">
+						<figure class="media" data-biome="mineblock" style="view-transition-name: p-mineblock">
+							<img src="images/projects/mineblock-cover-800.jpg" srcset="images/projects/mineblock-cover-800.jpg 800w, images/projects/mineblock-cover.jpg 1920w" sizes="(min-width: 900px) 58vw, 100vw" alt="Mineblock: menú principal con Dagar y Nacho en versión de bloques, azul y rojo, sobre una playa." width="800" height="450" loading="lazy" decoding="async" />
+							<span class="media-badge glass">+1M descargas · 4,5★</span>
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</figure>
+						<div class="feature-info">
+							<span class="feature-idx mono" aria-hidden="true">02 / 02</span>
+							<p class="feature-tag eyebrow">Juego · Móvil · 2023–2024</p>
+							<h3 class="p-title"><a href="projects/mineblock.html">Mineblock</a></h3>
+							<p class="pitch">El endless runner oficial de los youtubers Dagar y Nacho, por encargo de Mineblock Studios: lo programé, diseñé, publiqué y mantuve en Google Play.</p>
+							<dl class="spec">
+								<div><dt>Rol</dt><dd>Desarrollador y diseñador único</dd></div>
+								<div><dt>Estudio</dt><dd>Mineblock Studios, Barcelona</dd></div>
+								<div><dt>Plataforma</dt><dd>Android · Google Play</dd></div>
+								<div><dt>Stack</dt><dd>Unity · C# · Monetización</dd></div>
+							</dl>
+							<p class="highlight">Más de 1 millón de descargas y 4,5★, con la monetización por anuncios optimizada a partir de datos.</p>
+							<span class="more" aria-hidden="true">Ver proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+				</div>
+
+				<h3 class="subhead eyebrow" data-reveal>Más juegos</h3>
+				<div class="card-grid">
+					<!-- The Last Crusade -->
+					<article class="card" data-reveal style="--i:0">
+						<figure class="media" data-biome="the-last-crusade" style="view-transition-name: p-the-last-crusade">
+							<img src="images/projects/the-last-crusade-cover-800.jpg" alt="The Last Crusade: el héroe explora un claro en pixel art junto a una hoguera, con la barra rápida de inventario y las barras de vida y stamina." width="800" height="450" loading="lazy" decoding="async" />
+							<span class="media-badge glass">Mejor Juego 2D · USJ</span>
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</figure>
+						<div class="card-body">
+							<p class="card-tag eyebrow">Juego · PC · 2026</p>
+							<h3 class="p-title"><a href="projects/the-last-crusade.html">The Last Crusade</a></h3>
+							<p class="card-context">Universidad San Jorge · equipo de 4 · en desarrollo</p>
+							<p class="card-desc">RPG 2D de combate por turnos con QTE. Programé la progresión, el inventario, el guardado y el sonido, y trabajé en diseño, testeo y balanceo.</p>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Sistemas</span><span class="chip">Balanceo</span></div>
+							<span class="more" aria-hidden="true">Ver proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+
+					<!-- Anima -->
+					<article class="card" data-reveal style="--i:1">
+						<figure class="media" data-biome="anima" style="view-transition-name: p-anima">
+							<img src="images/projects/anima-cover-800.jpg" alt="Anima: Hylah en un nivel de pixel art, rodeada del Aura que revela la versión oscura del mundo." width="800" height="450" loading="lazy" decoding="async" />
+							<span class="media-badge glass">Mejor Elevator Pitch · USJ</span>
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</figure>
+						<div class="card-body">
+							<p class="card-tag eyebrow">Juego · PC · 2022</p>
+							<h3 class="p-title"><a href="projects/anima.html">Anima</a></h3>
+							<p class="card-context">Universidad San Jorge · equipo de 5</p>
+							<p class="card-desc">Plataformas 2D en pixel art. Programé a la protagonista y el Aura, la mecánica que revela el mundo oculto y hace de barra de vida, y diseñé los niveles 2 y 3.</p>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Gameplay</span><span class="chip">Level design</span></div>
+							<span class="more" aria-hidden="true">Ver proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+
+					<!-- Necosmicat Dealers -->
+					<article class="card" data-reveal style="--i:2">
+						<figure class="media" data-biome="necosmicat-dealers" style="view-transition-name: p-necosmicat-dealers">
+							<img src="images/projects/necosmicat-dealers-cover-800.jpg" alt="Necosmicat Dealers: corte de la estación espacial con sus salas y un gato trabajando en cada una." width="800" height="450" loading="lazy" decoding="async" />
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</figure>
+						<div class="card-body">
+							<p class="card-tag eyebrow">Juego · Móvil · 2024</p>
+							<h3 class="p-title"><a href="projects/necosmicat-dealers.html">Necosmicat Dealers</a></h3>
+							<p class="card-context">Universidad San Jorge · equipo de 4</p>
+							<p class="card-desc">Gestión para móvil en una estación espacial llevada por gatos. Programé las salas, la simulación de la tripulación y la economía de producción.</p>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Android</span><span class="chip">Sistemas</span></div>
+							<span class="more" aria-hidden="true">Ver proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 03 · HERRAMIENTAS ================= -->
+		<section class="section section-blueprint theme-dark alpine" id="herramientas" data-nav="dark" aria-labelledby="herramientas-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container">
+				<header class="section-head grid-12" data-reveal>
+					<div class="section-label">
+						<span class="section-num" aria-hidden="true">03</span>
+					</div>
+					<div class="section-title">
+						<h2 id="herramientas-title">Herramientas</h2>
+						<p class="section-intro">Render y rendimiento para Unity: mis dos Trabajos de Fin de Grado y una herramienta de editor para agrupar objetos en lotes.</p>
+					</div>
+				</header>
+
+				<div class="tools-grid">
+					<!-- VRS -->
+					<article class="tool" data-reveal style="--i:0">
+						<figure class="media tool-media" style="view-transition-name: p-vrs-tool">
+							<img src="images/projects/vrs-tool-portada-800.jpg" alt="VRS adaptativo: la escena de prueba y, en diagonal, su mapa de tasas (rojo 1×1 en bordes y detalle, verde 2×2, azul 4×4 en zonas planas)." width="800" height="450" loading="lazy" decoding="async" />
+						</figure>
+						<div class="tool-body">
+							<p class="card-tag eyebrow">TFG · Ingeniería Informática · 2026</p>
+							<h3 class="p-title"><a href="projects/vrs-tool.html">VRS adaptativo</a></h3>
+							<p class="card-desc">Variable Rate Shading para Unity 6: un compute shader decide cuánto sombrear cada zona. Un 20,6&nbsp;% menos de GPU a 4K sin pérdida visible.</p>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">HLSL</span><span class="chip">Render Graph</span></div>
+							<span class="more" aria-hidden="true">Ver herramienta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+
+					<!-- Calidad adaptativa -->
+					<article class="tool" data-reveal style="--i:1">
+						<figure class="media tool-media" style="view-transition-name: p-adaptive-quality">
+							<img src="images/projects/adaptive-quality-juego-800.jpg" alt="Calidad gráfica adaptativa: el sistema en ejecución dentro de un juego de estrategia, con su capa de diagnóstico en la esquina superior izquierda." width="800" height="448" loading="lazy" decoding="async" />
+						</figure>
+						<div class="tool-body">
+							<p class="card-tag eyebrow">TFG · Diseño y Desarrollo de Videojuegos · 2026</p>
+							<h3 class="p-title"><a href="projects/adaptive-quality.html">Calidad gráfica adaptativa</a></h3>
+							<p class="card-desc">Mide qué recurso limita cada fotograma y ajusta solo la palanca que lo ataca. Un 31,9&nbsp;% menos de fotogramas bajo 60 FPS en un juego comercial.</p>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">PID</span><span class="chip">URP</span></div>
+							<span class="more" aria-hidden="true">Ver herramienta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+
+					<!-- Static Batcher -->
+					<article class="tool" data-reveal style="--i:2">
+						<figure class="media tool-media" style="view-transition-name: p-static-batcher">
+							<img src="images/projects/static-batcher-portada-800.jpg" alt="Static Batcher: la ventana de la herramienta en modo volúmenes junto a la escena de 343 cubos rodeada por el volumen." width="800" height="450" loading="lazy" decoding="async" />
+						</figure>
+						<div class="tool-body">
+							<p class="card-tag eyebrow">Herramienta · Editor de Unity · 2025</p>
+							<h3 class="p-title"><a href="projects/static-batcher.html">Static Batcher</a></h3>
+							<p class="card-desc">Herramienta de editor que agrupa objetos en lotes estáticos con cinco modos, incluido un árbol de volúmenes AABB.</p>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Editor tools</span><span class="chip">Batching</span></div>
+							<span class="more" aria-hidden="true">Ver herramienta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 04 · TRAYECTORIA ================= -->
+		<section class="section section-light alpine" id="trayectoria" data-nav="light" aria-labelledby="trayectoria-title">
+			<div class="ridge-edge flip" aria-hidden="true"></div>
+			<div class="contours" aria-hidden="true"></div>
+			<div class="container">
+				<header class="section-head grid-12" data-reveal>
+					<div class="section-label">
+						<span class="section-num" aria-hidden="true">04</span>
+					</div>
+					<div class="section-title">
+						<h2 id="trayectoria-title">Trayectoria</h2>
+						<p class="section-intro">Experiencia y formación, de lo más reciente a lo primero.</p>
+					</div>
+				</header>
+
+				<div class="topo-layout grid-12">
+
+					<ol class="pitches">
+						<li class="pitch-item open" data-pitch="open" data-reveal>
+							<p class="pitch-meta mono"><span>Próximo paso</span></p>
+							<h3>¿Tu estudio?</h3>
+							<p class="org">Busco mi siguiente equipo. Si el tuyo necesita a alguien que diseñe, programe y saque juegos adelante, hablemos.</p>
+							<a href="#contacto" class="btn btn-red btn-small">Hablemos
+								<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+							</a>
+						</li>
+
+						<li class="pitch-item" data-pitch="l4" data-reveal>
+							<p class="pitch-meta mono"><span>nov 2025 – feb 2026</span><span>Zaragoza</span></p>
+							<h3><span lang="en">Game Programmer &amp; Level Designer</span> · Prácticas</h3>
+							<p class="org">Kraken Empire</p>
+							<ul>
+								<li>Desarrollo de la secuela de <i>Toy Tactics</i> con Unity y C#: nuevos sistemas de gameplay y mecánicas interactivas desde cero.</li>
+								<li>Port de elementos de gameplay heredados y adaptación de los niveles originales a las nuevas mecánicas.</li>
+							</ul>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Gameplay</span><span class="chip">Level design</span></div>
+						</li>
+
+						<li class="pitch-item" data-pitch="l3" data-reveal>
+							<p class="pitch-meta mono"><span>may 2023 – jul 2024</span><span>Barcelona</span></p>
+							<h3><span lang="en">Mobile Game Developer &amp; Designer</span></h3>
+							<p class="org">Mineblock Studios · encargo</p>
+							<p class="variant-note mono">En paralelo con Exodus Studios</p>
+							<ul>
+								<li>Ciclo completo del juego móvil <i>Mineblock</i> como único desarrollador y diseñador, junto a un artista especializado.</li>
+								<li>Programación, game design, mantenimiento técnico, actualizaciones y publicación en Google Play.</li>
+								<li>Análisis de datos para optimizar la monetización con anuncios: más de 1M de descargas y 4,5/5.</li>
+							</ul>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Mobile</span><span class="chip">Google Play</span><span class="chip">Ads</span></div>
+							<div class="pitch-links"><a href="projects/mineblock.html">Ver Mineblock <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+						</li>
+
+						<li class="pitch-item" data-pitch="l2" data-reveal>
+							<p class="pitch-meta mono"><span>oct 2022 – feb 2025</span><span>Zaragoza</span></p>
+							<h3><span lang="en">Game Designer &amp; Developer</span> · Cofundador</h3>
+							<p class="org">Exodus Studios</p>
+							<ul>
+								<li>Cofundé el estudio y lideré el desarrollo técnico y creativo de <i>Exilium</i>: mecánicas core y game design.</li>
+								<li>Producción general y liderazgo de equipos multidisciplinares, resolviendo conflictos y manteniendo un entorno colaborativo.</li>
+								<li>Portavoz del estudio en eventos del sector como IndieDev Day: entrevistas y relación con medios.</li>
+							</ul>
+							<div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Game design</span><span class="chip">Producción</span><span class="chip">Liderazgo</span></div>
+							<div class="pitch-links"><a href="projects/exilium.html">Ver Exilium <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+						</li>
+
+						<li class="pitch-item" data-pitch="l1" data-reveal>
+							<p class="pitch-meta mono"><span>sep 2021 – jun 2026</span><span>Zaragoza</span></p>
+							<h3>Doble Grado en Diseño y Desarrollo de Videojuegos + Ingeniería Informática</h3>
+							<p class="org">Universidad San Jorge</p>
+							<ul>
+								<li>Dos Trabajos de Fin de Grado: Variable Rate Shading adaptativo para Unity 6 (un 20,6&nbsp;% menos de GPU a 4K) y un sistema de calidad adaptativa integrado en un juego de Kraken Empire (un 31,9&nbsp;% menos de fotogramas bajo 60 FPS).</li>
+								<li>Proyectos de clase: <i>Anima</i> (PC), <i>Necosmicat Dealers</i> (móvil) y <i>Static Batcher</i>.</li>
+								<li>Premios en la Gala Game of the Year de la universidad: Mejor Juego 2D con <i>The Last Crusade</i> y Mejor Elevator Pitch con <i>Anima</i>.</li>
+							</ul>
+							<div class="pitch-links">
+								<a href="projects/vrs-tool.html">TFG · VRS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+								<a href="projects/adaptive-quality.html">TFG · Calidad adaptativa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+							</div>
+							<div class="pitch-sub"><b>Año de intercambio · Phoenix, Arizona</b>Ironwood High School · 2019 – 2020</div>
+						</li>
+
+						<li class="pitch-item base" data-pitch="base" data-reveal>
+							<p class="pitch-meta mono"><span>2015</span></p>
+							<h3>Primer proyecto en Unity</h3>
+							<p class="org">Empecé por afición. En 2022 lo convertí en mi trabajo.</p>
+						</li>
+					</ol>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 05 · SOBRE MÍ ================= -->
+		<section class="section section-glacier alpine" id="sobre-mi" data-nav="light" aria-labelledby="sobre-title">
+			<div class="container">
+				<header class="section-head grid-12" data-reveal>
+					<div class="section-label">
+						<span class="section-num" aria-hidden="true">05</span>
+					</div>
+					<div class="section-title">
+						<h2 id="sobre-title">Sobre mí</h2>
+					</div>
+				</header>
+
+				<div class="bento grid-12">
+					<figure class="portrait graded" data-reveal>
+						<!-- TODO: sustituir por un retrato en mayor resolución (mín. 800×1000) -->
+						<img src="images/CV.jpg" alt="Retrato de Mario Sanz Sancho" width="400" height="400" loading="lazy" decoding="async" />
+						<figcaption class="nameplate glass mono">Mario Sanz Sancho · Zaragoza, ES</figcaption>
+					</figure>
+
+					<div class="bio" data-reveal style="--i:1">
+						<!-- TODO: frase personal; cámbiala si no te representa -->
+						<p class="statement">Diseño sistemas con buen game feel y los programo para que aguanten.</p>
+						<p>Llevo desde 2015 construyendo juegos en Unity: primero por afición y, desde 2022, de forma profesional. He cofundado un estudio, he llevado un juego móvil de principio a fin y he liderado equipos multidisciplinares, además de atender a prensa y medios como portavoz del estudio.</p>
+						<p>Soy organizado y constante: años de deporte me han enseñado a planificar la ruta antes de empezar a moverme, y aplico esa disciplina a planificar y mejorar mis proyectos.</p>
+					</div>
+
+					<div class="facts" data-reveal style="--i:2">
+						<div class="fact">
+							<h3>Idiomas</h3>
+							<ul>
+								<li><span>Español</span><span>Nativo</span></li>
+								<!-- TODO: confirmar nivel (p. ej. C1) -->
+								<li><span lang="en">English</span><span>Avanzado</span></li>
+							</ul>
+						</div>
+						<div class="fact">
+							<h3>Formación</h3>
+							<ul>
+								<li><span>Doble grado · USJ</span><span>2021–26</span></li>
+								<li><span>Intercambio · Phoenix, AZ</span><span>2019–20</span></li>
+								<li><span>Bachillerato científico</span><span>2019–21</span></li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="gear" data-reveal>
+						<div class="gear-head">
+							<h3>Habilidades</h3>
+							<span class="eyebrow" style="color:var(--fels)">Dónde lo he usado</span>
+						</div>
+						<div class="gear-cols">
+							<div class="gear-col">
+								<h4>Motor y código</h4>
+								<ul>
+									<li><span>Unity</span><span class="where">Desde 2015 · todos los proyectos</span></li>
+									<li><span>C#</span><span class="where"><a href="projects/exilium.html">Exilium</a> · <a href="projects/mineblock.html">Mineblock</a> · Toy Tactics</span></li>
+									<li><span>C++</span><span class="where">Ingeniería Informática</span></li>
+									<li><span>Herramientas de editor</span><span class="where"><a href="projects/static-batcher.html">Static Batcher</a></span></li>
+									<li><span>Git · Plastic SCM</span><span class="where">Control de versiones en equipo</span></li>
+									<!-- TODO: concretar dónde (proyectos) -->
+									<li><span>QA y testing</span><span class="where">Pruebas y actualizaciones de <a href="projects/mineblock.html">Mineblock</a></span></li>
+								</ul>
+							</div>
+							<div class="gear-col">
+								<h4>Diseño</h4>
+								<ul>
+									<li><span>Game design</span><span class="where"><a href="projects/exilium.html">Exilium</a> · <a href="projects/mineblock.html">Mineblock</a> · <a href="projects/anima.html">Anima</a></span></li>
+									<li><span>Level design</span><span class="where">Toy Tactics · <a href="projects/anima.html">Anima</a> (niveles 2 y 3)</span></li>
+									<li><span>Desarrollo móvil</span><span class="where"><a href="projects/mineblock.html">Mineblock</a> · <a href="projects/necosmicat-dealers.html">Necosmicat</a></span></li>
+									<li><span>Monetización y datos</span><span class="where">Anuncios en <a href="projects/mineblock.html">Mineblock</a></span></li>
+									<li><span>Balanceo y testeo</span><span class="where"><a href="projects/the-last-crusade.html">The Last Crusade</a></span></li>
+									<li><span>Rendimiento gráfico</span><span class="where"><a href="projects/vrs-tool.html">VRS</a> · <a href="projects/adaptive-quality.html">Calidad adaptativa</a></span></li>
+								</ul>
+							</div>
+							<div class="gear-col">
+								<h4>Equipo</h4>
+								<ul>
+									<li><span>Liderazgo de equipos</span><span class="where">Exodus Studios</span></li>
+									<li><span>Producción</span><span class="where"><a href="projects/exilium.html">Exilium</a></span></li>
+									<li><span>Comunicación y prensa</span><span class="where">IndieDev Day</span></li>
+									<li><span>Trabajo en equipo</span><span class="where"><a href="projects/the-last-crusade.html">The Last Crusade</a> · Kraken Empire</span></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<div class="offline" data-reveal>
+						<div class="gear-head">
+							<h3>Fuera del editor</h3>
+							<span class="eyebrow" style="color:var(--fels)">Escalada · Esquí · Montaña</span>
+						</div>
+						<div class="offline-grid">
+							<!-- TODO: sustituir cada ilustración por una foto tuya: <img src="images/me/escalada.jpg" alt="..." loading="lazy"> (se colorea sola con .graded) -->
+							<figure class="photo-slot graded" data-reveal style="--i:0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E8C"/><stop offset="1" stop-color="#F7B77E"/></linearGradient></defs><rect width="300" height="400" fill="url(#pc)"/><path d="M-10,329 8,326 32,325 53,320 81,318 96,314 117,318 139,320 155,321 178,324 200,330 221,333 239,338 262,334 277,332 296,325 310,326 L310,405 L-10,405Z" fill="#6E6A9E" opacity=".7"/><path d="M300,0 L300,400 L150,400 L178,330 L140,262 L196,196 L168,130 L228,70 L210,0Z" fill="#2a2f39"/><path d="M300,0 L210,0 L228,70 L300,40Z" fill="#3a3f4a"/><path d="M228,70 L168,130 L300,120 L300,40Z" fill="#2d323c"/><path d="M168,130 L196,196 L300,200 L300,120Z" fill="#353a45"/><path d="M196,196 L140,262 L300,280 L300,200Z" fill="#272b34"/><path d="M140,262 L178,330 L300,340 L300,280Z" fill="#30353f"/><path d="M178,330 L150,400 L300,400 L300,340Z" fill="#23272f"/><g fill="#10151D"><circle cx="183" cy="146" r="7.5"/><path d="M178,154 C170,162 172,176 180,188 L192,196 C198,190 198,176 192,164 C188,157 184,153 178,154Z"/><path d="M186,158 L204,146 L212,126 L217,128 L211,150 L192,168Z"/><path d="M178,164 L162,172 L164,192 L159,194 L155,168 L174,158Z"/><path d="M188,192 L210,198 L218,218 L212,220 L204,204 L184,200Z"/><path d="M180,188 L172,210 L186,226 L181,229 L164,212 L174,186Z"/><path d="M176,160 l-10,-2 l-4,16 l10,4Z" fill="#DA291C"/></g><path d="M184,190 C150,250 212,300 172,400" fill="none" stroke="#DA291C" stroke-width="2"/><path d="M214,124 l6,-3 l-2,7Z" fill="#FFC66B"/></svg><figcaption class="glass mono">Escalada</figcaption></figure>
+							<figure class="photo-slot graded" data-reveal style="--i:1"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA8"/><stop offset="1" stop-color="#A8DDEE"/></linearGradient><linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6EA"/></linearGradient></defs><rect width="300" height="400" fill="url(#ps)"/><circle cx="235" cy="58" r="20" fill="#FFF6E4"/><path d="M-10,109 -4,108 3,103 13,99 21,100 28,92 35,85 42,77 47,71 52,74 56,73 61,79 69,81 75,78 79,71 85,70 90,70 96,65 103,66 108,63 113,65 121,71 128,74 133,74 142,80 150,84 159,84 171,81 179,79 187,78 193,81 202,85 210,88 214,90 218,89 224,95 229,96 235,100 242,109 248,114 255,117 263,119 269,122 274,120 280,124 286,123 293,119 301,116 310,116 L310,405 L-10,405Z" fill="#E7EEF7"/><path d="M-10,400 L-10,120 C80,90 200,70 310,100 L310,400Z" fill="url(#pn)"/><g fill="none" stroke="#9fb3cf" stroke-width="2.2" stroke-linecap="round"><path d="M120,60 C40,110 220,150 140,200 S60,290 170,330 S230,380 150,420"/><path d="M129,60 C49,110 229,150 149,200 S69,290 179,330 S239,380 159,420"/></g><path fill="#1F3A30" d="M40.0,180.0 L31.2,208.0 L35.3,208.0 L25.3,241.6 L54.7,241.6 L44.7,208.0 L48.8,208.0Z M39.0,241.6 h2 v8.4 h-2ZM70.0,208.0 L63.2,229.6 L66.4,229.6 L58.7,255.5 L81.3,255.5 L73.6,229.6 L76.8,229.6Z M69.0,255.5 h2 v6.5 h-2ZM262.0,168.0 L254.2,192.8 L257.8,192.8 L249.0,222.6 L275.0,222.6 L266.2,192.8 L269.8,192.8Z M261.0,222.6 h2 v7.4 h-2Z"/><g transform="translate(150 196) rotate(-18)"><rect x="-3" y="-26" width="8" height="18" rx="3" fill="#DA291C"/><circle cx="1" cy="-32" r="5" fill="#10151D"/><path d="M-14,-4 L18,-4" stroke="#10151D" stroke-width="3" stroke-linecap="round"/><path d="M0,-8 L-4,-4 M4,-8 L8,-4" stroke="#10151D" stroke-width="3"/></g></svg><figcaption class="glass mono">Esquí</figcaption></figure>
+							<figure class="photo-slot graded" data-reveal style="--i:2"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="pm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1226"/><stop offset=".55" stop-color="#4A3F72"/><stop offset="1" stop-color="#FFB38A"/></linearGradient><linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC39E"/><stop offset=".6" stop-color="#D9737E"/><stop offset="1" stop-color="#4A3F72"/></linearGradient></defs><rect width="300" height="400" fill="url(#pm)"/><g fill="#fff" opacity=".8"><circle cx="139" cy="67" r="0.5"/><circle cx="260" cy="1" r="0.8"/><circle cx="269" cy="15" r="0.8"/><circle cx="185" cy="7" r="0.7"/><circle cx="211" cy="81" r="0.9"/><circle cx="47" cy="43" r="0.5"/><circle cx="152" cy="166" r="0.8"/><circle cx="232" cy="69" r="0.9"/><circle cx="31" cy="52" r="0.9"/><circle cx="218" cy="76" r="0.5"/><circle cx="80" cy="38" r="0.6"/><circle cx="243" cy="36" r="1.0"/><circle cx="264" cy="10" r="0.7"/><circle cx="148" cy="4" r="0.7"/><circle cx="272" cy="20" r="0.8"/><circle cx="36" cy="104" r="1.0"/><circle cx="61" cy="1" r="0.5"/><circle cx="162" cy="3" r="0.5"/><circle cx="149" cy="166" r="0.7"/><circle cx="119" cy="115" r="0.5"/><circle cx="174" cy="31" r="0.8"/><circle cx="287" cy="10" r="0.8"/><circle cx="182" cy="27" r="0.6"/><circle cx="298" cy="180" r="0.5"/></g><path d="M40,400 L110,300 L136,262 L146,238 L152,214 L158,186 L166,150 L171,132 L175,124 L181,128 L186,150 L193,184 L204,200 L210,224 L222,256 L246,296 L300,360 L300,400Z" fill="#3A3160"/><path d="M40,400 L110,300 L136,262 L146,238 L152,214 L158,186 L166,150 L171,132 L175,124 L178,160 L184,210 L196,270 L212,340 L220,400Z" fill="url(#pl)"/><path d="M-10,356 2,358 15,359 31,359 52,359 75,358 93,359 120,358 144,356 168,358 187,358 210,357 236,355 258,355 277,351 292,350 310,348 L310,405 L-10,405Z" fill="#1C2A55"/></svg><figcaption class="glass mono">Montaña</figcaption></figure>
+						</div>
+						<div class="offline-foot">
+							<ul class="pictos">
+								<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg>Gimnasio</li>
+								<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Zm0 0 7-7"/></svg>Nutrición</li>
+								<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a2.5 2.5 0 0 1-4.6 1.4L15 13H9l-1.4 1.9A2.5 2.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4Z"/><path d="M8 10v3M6.5 11.5h3M16 11h.01M17.5 12.5h.01"/></svg>eSports</li>
+							</ul>
+							<p class="offline-line">La disciplina del deporte, aplicada al desarrollo: planificar la ruta, entrenar y volver a intentarlo.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 06 · CONTACTO ================= -->
+		<section class="summit theme-dark" id="contacto" data-nav="dark" aria-labelledby="contacto-title">
+			<div class="summit-art" aria-hidden="true">
+				<div class="summit-sun"></div>
+				<svg class="summit-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7EC"/><stop offset=".5" stop-color="#FFE3C4"/><stop offset="1" stop-color="#F9C9A6"/></linearGradient><linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232a36"/><stop offset="1" stop-color="#10151D"/></linearGradient><filter id="soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M70,760 L302,510 L320,470 L342,516 L590,760Z" fill="#9C8FC4"/><path d="M320,470 L342,516 L390,600 L480,760 L340,760Z" fill="#8a7fb6"/><path d="M950,760 L1176,560 L1194,520 L1216,566 L1410,760Z" fill="#a79bcc"/><path d="M1194,520 L1216,566 L1300,660 L1400,760 L1200,760Z" fill="#9486bf"/><g filter="url(#soft)"><g class="cl cl-1"><circle cx="-60" cy="707" r="45"/><circle cx="-2" cy="700" r="50"/><circle cx="55" cy="706" r="66"/><circle cx="117" cy="707" r="41"/><circle cx="163" cy="690" r="70"/><circle cx="242" cy="695" r="69"/><circle cx="337" cy="691" r="76"/><circle cx="406" cy="709" r="62"/><circle cx="473" cy="698" r="49"/><circle cx="518" cy="699" r="49"/><circle cx="574" cy="695" r="49"/><circle cx="624" cy="696" r="58"/><circle cx="677" cy="701" r="74"/><circle cx="767" cy="710" r="47"/><circle cx="830" cy="697" r="45"/><circle cx="886" cy="709" r="68"/><circle cx="962" cy="703" r="73"/><circle cx="1039" cy="708" r="64"/><circle cx="1123" cy="702" r="60"/><circle cx="1179" cy="706" r="50"/><circle cx="1234" cy="701" r="47"/><circle cx="1292" cy="697" r="67"/><circle cx="1367" cy="706" r="60"/><circle cx="1437" cy="700" r="56"/><circle cx="1488" cy="704" r="42"/><circle cx="1546" cy="698" r="64"/><circle cx="1609" cy="710" r="60"/><rect x="-60" y="700" width="1720" height="210"/></g><g class="cl cl-2"><circle cx="-60" cy="754" r="93"/><circle cx="26" cy="752" r="54"/><circle cx="95" cy="741" r="80"/><circle cx="191" cy="747" r="77"/><circle cx="267" cy="743" r="69"/><circle cx="354" cy="754" r="95"/><circle cx="465" cy="740" r="70"/><circle cx="530" cy="744" r="51"/><circle cx="584" cy="753" r="67"/><circle cx="662" cy="740" r="75"/><circle cx="730" cy="738" r="65"/><circle cx="805" cy="748" r="95"/><circle cx="899" cy="751" r="90"/><circle cx="1014" cy="750" r="91"/><circle cx="1131" cy="755" r="66"/><circle cx="1222" cy="750" r="57"/><circle cx="1294" cy="746" r="71"/><circle cx="1375" cy="745" r="92"/><circle cx="1496" cy="753" r="66"/><circle cx="1585" cy="746" r="71"/><rect x="-60" y="745" width="1720" height="165"/></g><g class="cl cl-3"><circle cx="-60" cy="801" r="72"/><circle cx="18" cy="803" r="90"/><circle cx="102" cy="807" r="61"/><circle cx="165" cy="810" r="72"/><circle cx="246" cy="800" r="102"/><circle cx="370" cy="803" r="68"/><circle cx="460" cy="805" r="86"/><circle cx="567" cy="805" r="63"/><circle cx="642" cy="791" r="75"/><circle cx="742" cy="804" r="84"/><circle cx="854" cy="808" r="96"/><circle cx="959" cy="799" r="100"/><circle cx="1096" cy="792" r="104"/><circle cx="1197" cy="809" r="71"/><circle cx="1276" cy="796" r="91"/><circle cx="1381" cy="797" r="79"/><circle cx="1476" cy="808" r="89"/><circle cx="1587" cy="807" r="106"/><rect x="-60" y="800" width="1720" height="110"/></g><g class="cl cl-4"><circle cx="-60" cy="852" r="82"/><circle cx="30" cy="851" r="78"/><circle cx="115" cy="866" r="116"/><circle cx="264" cy="861" r="81"/><circle cx="348" cy="852" r="79"/><circle cx="427" cy="867" r="116"/><circle cx="579" cy="854" r="110"/><circle cx="695" cy="865" r="101"/><circle cx="830" cy="852" r="114"/><circle cx="967" cy="860" r="104"/><circle cx="1069" cy="852" r="94"/><circle cx="1197" cy="861" r="113"/><circle cx="1316" cy="861" r="115"/><circle cx="1471" cy="860" r="112"/><circle cx="1596" cy="859" r="100"/><rect x="-60" y="860" width="1720" height="50"/></g></g><path d="M960,905 L1030,872 L1100,846 L1164,816 L1222,786 L1266,758 L1300,744 L1334,752 L1380,770 L1446,802 L1530,848 L1640,905Z" fill="url(#crg)"/><path d="M1164,816 L1222,786 L1266,758 L1300,744 L1334,752 L1380,770" fill="none" stroke="#FFE3B8" stroke-opacity=".45" stroke-width="2"/><ellipse cx="1300" cy="740" rx="20" ry="7" fill="#1b212c"/><ellipse cx="1301" cy="730" rx="15" ry="6" fill="#232a36"/><ellipse cx="1300" cy="721" rx="11" ry="5" fill="#1b212c"/><ellipse cx="1301" cy="713" rx="7" ry="4" fill="#2a313d"/><path d="M1299,710 V632" stroke="#10151D" stroke-width="3"/><path class="pennant" d="M1300,634 L1344,645 L1300,658Z" fill="#DA291C"/></svg>
+				<div class="summit-mist"></div>
+			</div>
+
+			<div class="container summit-inner">
+				<div class="contact-card glass" data-reveal>
+					<p class="eyebrow">06 · Contacto</p>
+					<h2 id="contacto-title"><span class="line"><span>¿Hablamos?</span></span></h2>
+					<p class="contact-sub">Si buscas a alguien que diseñe, programe y saque juegos adelante, escríbeme.</p>
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho<wbr>@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+						<a href="cv.html" class="btn btn-red">Ver CV</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+
+			<footer class="site-footer">
+				<div class="container footer-grid">
+					<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+					<div><a class="quality-badge" href="projects/adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+					<div>
+						<a href="#inicio" data-ski>Volver arriba ↑</a>
+						<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+						<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+					</div>
+				</div>
+			</footer>
+		</section>
+	</main>
+
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
 </html>

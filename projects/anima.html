@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Anima · Mario Sanz Sancho</title>
+	<meta name="description" content="Anima, plataformas 2D en pixel art premiado como Mejor Elevator Pitch en la Gala GOTY de la Universidad San Jorge. Mario Sanz Sancho programó a la protagonista, el Aura y los sistemas de juego, y diseñó los niveles 2 y 3." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/projects/anima.html" />
+	<meta property="og:title" content="Anima · Mario Sanz Sancho" />
+	<meta property="og:description" content="Plataformas 2D en pixel art: el Aura de Hylah revela el lado oscuro del mundo y, a la vez, es su barra de vida. Mejor Elevator Pitch · Gala GOTY USJ." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/anima-cover.jpg" />
+	<meta property="og:image:width" content="1920" />
+	<meta property="og:image:height" content="1080" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/projects/anima.html" />
+	<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="../assets/css/alpine.css" />
+	<link rel="stylesheet" href="../assets/css/project.css" />
+	<script type="module" src="../assets/js/alpine.js"></script>
+</head>
+<body data-page="project" data-biome="anima">
+
+	<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="../index.html#proyectos" aria-current="true">Proyectos</a></li>
+					<li><a href="../index.html#herramientas">Herramientas</a></li>
+					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
+					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+					<li><a href="../index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a href="../cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="menu-movil"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
+
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="../cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
+
+	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+		<symbol id="biome" viewBox="0 0 800 500"><path class="ridge-back b-r1" d="M-10,300 3,297 12,299 27,298 38,302 45,304 56,313 63,319 72,317 79,315 86,309 96,307 107,304 113,306 119,311 129,308 137,313 145,305 152,302 157,301 162,303 169,305 174,313 180,313 186,310 194,295 201,282 209,279 218,269 227,261 235,261 242,254 250,250 266,244 277,245 291,234 302,228 314,223 327,223 343,221 355,213 366,214 379,219 387,230 396,234 404,232 416,234 429,236 446,231 455,237 467,242 483,245 495,242 505,249 516,247 525,251 531,247 540,246 551,250 561,248 569,247 577,240 582,236 592,240 600,240 608,238 614,230 625,222 635,213 643,209 651,205 657,207 663,203 669,207 675,206 682,211 691,210 700,213 709,222 716,226 724,229 728,236 733,239 740,254 747,261 752,270 757,285 764,289 770,293 777,295 784,292 788,297 793,305 799,305 803,309 807,303 810,297 L810,505 L-10,505Z"/><rect x="0" y="300" width="800" height="80" class="b-acc" opacity=".12"/><path class="b-r2" d="M-10,378 23,378 52,375 87,370 115,365 143,367 168,365 192,364 211,366 236,363 262,363 289,363 329,366 352,363 371,362 396,363 423,361 454,363 477,360 494,362 516,369 537,368 567,369 591,370 609,368 636,371 660,370 691,367 720,368 738,362 763,361 783,361 810,359 L810,505 L-10,505Z"/><circle cx="205" cy="311" r="7.1" class="b-acc" opacity=".12"/><circle cx="205" cy="311" r="2.2" class="b-acc" opacity=".85"/><circle cx="209" cy="340" r="10.6" class="b-acc" opacity=".12"/><circle cx="209" cy="340" r="3.3" class="b-acc" opacity=".85"/><circle cx="366" cy="265" r="16.4" class="b-acc" opacity=".12"/><circle cx="366" cy="265" r="5.1" class="b-acc" opacity=".85"/><circle cx="507" cy="322" r="12.7" class="b-acc" opacity=".12"/><circle cx="507" cy="322" r="4.0" class="b-acc" opacity=".85"/><circle cx="253" cy="338" r="15.0" class="b-acc" opacity=".12"/><circle cx="253" cy="338" r="4.7" class="b-acc" opacity=".85"/><circle cx="256" cy="271" r="12.4" class="b-acc" opacity=".12"/><circle cx="256" cy="271" r="3.9" class="b-acc" opacity=".85"/><circle cx="229" cy="311" r="9.9" class="b-acc" opacity=".12"/><circle cx="229" cy="311" r="3.1" class="b-acc" opacity=".85"/><circle cx="184" cy="301" r="15.7" class="b-acc" opacity=".12"/><circle cx="184" cy="301" r="4.9" class="b-acc" opacity=".85"/><circle cx="444" cy="281" r="7.6" class="b-acc" opacity=".12"/><circle cx="444" cy="281" r="2.4" class="b-acc" opacity=".85"/><path class="b-r3" d="M-10,437 41,441 81,444 111,446 147,448 171,448 197,447 232,450 263,451 287,454 319,457 344,457 364,457 389,458 407,458 427,457 447,455 470,456 494,456 514,458 533,458 555,458 586,459 603,459 627,457 664,456 691,455 715,452 735,449 752,447 765,445 787,442 810,438 L810,505 L-10,505Z"/></symbol>
+		<symbol id="biome-pano" viewBox="-800 0 2400 500"><path class="ridge-back b-r1" d="M-810,297 -807,303 -803,309 -799,305 -793,305 -788,297 -784,292 -777,295 -770,293 -764,289 -757,285 -752,270 -747,261 -740,254 -733,239 -728,236 -724,229 -716,226 -709,222 -700,213 -691,210 -682,211 -675,206 -669,207 -663,203 -657,207 -651,205 -643,209 -635,213 -625,222 -614,230 -608,238 -600,240 -592,240 -582,236 -577,240 -569,247 -561,248 -551,250 -540,246 -531,247 -525,251 -516,247 -505,249 -495,242 -483,245 -467,242 -455,237 -446,231 -429,236 -416,234 -404,232 -396,234 -387,230 -379,219 -366,214 -355,213 -343,221 -327,223 -314,223 -302,228 -291,234 -277,245 -266,244 -250,250 -242,254 -235,261 -227,261 -218,269 -209,279 -201,282 -194,295 -186,310 -180,313 -174,313 -169,305 -162,303 -157,301 -152,302 -145,305 -137,313 -129,308 -119,311 -113,306 -107,304 -96,307 -86,309 -79,315 -72,317 -63,319 -56,313 -45,304 -38,302 -27,298 -12,299 -3,297 3,297 12,299 27,298 38,302 45,304 56,313 63,319 72,317 79,315 86,309 96,307 107,304 113,306 119,311 129,308 137,313 145,305 152,302 157,301 162,303 169,305 174,313 180,313 186,310 194,295 201,282 209,279 218,269 227,261 235,261 242,254 250,250 266,244 277,245 291,234 302,228 314,223 327,223 343,221 355,213 366,214 379,219 387,230 396,234 404,232 416,234 429,236 446,231 455,237 467,242 483,245 495,242 505,249 516,247 525,251 531,247 540,246 551,250 561,248 569,247 577,240 582,236 592,240 600,240 608,238 614,230 625,222 635,213 643,209 651,205 657,207 663,203 669,207 675,206 682,211 691,210 700,213 709,222 716,226 724,229 728,236 733,239 740,254 747,261 752,270 757,285 764,289 770,293 777,295 784,292 788,297 793,305 799,305 801,305 807,305 812,297 816,292 823,295 830,293 836,289 843,285 848,270 853,261 860,254 867,239 872,236 876,229 884,226 891,222 900,213 909,210 918,211 925,206 931,207 937,203 943,207 949,205 957,209 965,213 975,222 986,230 992,238 1000,240 1008,240 1018,236 1023,240 1031,247 1039,248 1049,250 1060,246 1069,247 1075,251 1084,247 1095,249 1105,242 1117,245 1133,242 1145,237 1154,231 1171,236 1184,234 1196,232 1204,234 1213,230 1221,219 1234,214 1245,213 1257,221 1273,223 1286,223 1298,228 1309,234 1323,245 1334,244 1350,250 1358,254 1365,261 1373,261 1382,269 1391,279 1399,282 1406,295 1414,310 1420,313 1426,313 1431,305 1438,303 1443,301 1448,302 1455,305 1463,313 1471,308 1481,311 1487,306 1493,304 1504,307 1514,309 1521,315 1528,317 1537,319 1544,313 1555,304 1562,302 1573,298 1588,299 1597,297 1610,300 L1610,505 L-810,505Z"/><rect x="-800" y="300" width="2400" height="80" class="b-acc" opacity=".12"/><path class="b-r2" d="M-810,359 -783,361 -763,361 -738,362 -720,368 -691,367 -660,370 -636,371 -609,368 -591,370 -567,369 -537,368 -516,369 -494,362 -477,360 -454,363 -423,361 -396,363 -371,362 -352,363 -329,366 -289,363 -262,363 -236,363 -211,366 -192,364 -168,365 -143,367 -115,365 -87,370 -52,375 -23,378 23,378 52,375 87,370 115,365 143,367 168,365 192,364 211,366 236,363 262,363 289,363 329,366 352,363 371,362 396,363 423,361 454,363 477,360 494,362 516,369 537,368 567,369 591,370 609,368 636,371 660,370 691,367 720,368 738,362 763,361 783,361 817,361 837,361 862,362 880,368 909,367 940,370 964,371 991,368 1009,370 1033,369 1063,368 1084,369 1106,362 1123,360 1146,363 1177,361 1204,363 1229,362 1248,363 1271,366 1311,363 1338,363 1364,363 1389,366 1408,364 1432,365 1457,367 1485,365 1513,370 1548,375 1577,378 1610,378 L1610,505 L-810,505Z"/><circle cx="205" cy="311" r="7.1" class="b-acc" opacity=".12"/><circle cx="205" cy="311" r="2.2" class="b-acc" opacity=".85"/><circle cx="209" cy="340" r="10.6" class="b-acc" opacity=".12"/><circle cx="209" cy="340" r="3.3" class="b-acc" opacity=".85"/><circle cx="366" cy="265" r="16.4" class="b-acc" opacity=".12"/><circle cx="366" cy="265" r="5.1" class="b-acc" opacity=".85"/><circle cx="507" cy="322" r="12.7" class="b-acc" opacity=".12"/><circle cx="507" cy="322" r="4.0" class="b-acc" opacity=".85"/><circle cx="253" cy="338" r="15.0" class="b-acc" opacity=".12"/><circle cx="253" cy="338" r="4.7" class="b-acc" opacity=".85"/><circle cx="256" cy="271" r="12.4" class="b-acc" opacity=".12"/><circle cx="256" cy="271" r="3.9" class="b-acc" opacity=".85"/><circle cx="229" cy="311" r="9.9" class="b-acc" opacity=".12"/><circle cx="229" cy="311" r="3.1" class="b-acc" opacity=".85"/><circle cx="184" cy="301" r="15.7" class="b-acc" opacity=".12"/><circle cx="184" cy="301" r="4.9" class="b-acc" opacity=".85"/><circle cx="444" cy="281" r="7.6" class="b-acc" opacity=".12"/><circle cx="444" cy="281" r="2.4" class="b-acc" opacity=".85"/><path class="b-r3" d="M-810,438 -787,442 -765,445 -752,447 -735,449 -715,452 -691,455 -664,456 -627,457 -603,459 -586,459 -555,458 -533,458 -514,458 -494,456 -470,456 -447,455 -427,457 -407,458 -389,458 -364,457 -344,457 -319,457 -287,454 -263,451 -232,450 -197,447 -171,448 -147,448 -111,446 -81,444 -41,441 41,441 81,444 111,446 147,448 171,448 197,447 232,450 263,451 287,454 319,457 344,457 364,457 389,458 407,458 427,457 447,455 470,456 494,456 514,458 533,458 555,458 586,459 603,459 627,457 664,456 691,455 715,452 735,449 752,447 765,445 787,442 813,442 835,445 848,447 865,449 885,452 909,455 936,456 973,457 997,459 1014,459 1045,458 1067,458 1086,458 1106,456 1130,456 1153,455 1173,457 1193,458 1211,458 1236,457 1256,457 1281,457 1313,454 1337,451 1368,450 1403,447 1429,448 1453,448 1489,446 1519,444 1559,441 1610,437 L1610,505 L-810,505Z"/></symbol>
+		<filter id="pp-px" x="0" y="0" width="1" height="1"><feFlood x="4" y="4" width="2" height="2"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/></filter>
+		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
+	</svg>
+
+	<main id="contenido" tabindex="-1">
+
+		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
+			<div class="pp-hero-top">
+				<div class="pp-sky" aria-hidden="true">
+					<img class="pp-sky-photo" src="../images/projects/anima-cover-800.jpg" alt="" width="800" height="450" decoding="async" />
+					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
+				</div>
+				<div class="container pp-head">
+					<nav class="pp-crumb mono" aria-label="Migas de pan">
+						<ol>
+							<li><a href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a></li>
+							<li aria-current="page"><span class="sr-only">Anima, </span>04</li>
+						</ol>
+					</nav>
+					<p class="eyebrow pp-eyebrow">Juego · PC · 2022</p>
+					<h1 class="pp-title" id="pp-title"><span>Anima</span></h1>
+				</div>
+			</div>
+			<div class="pp-rock">
+				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,59.9 18,66.5 40,66.9 63,71.8 90,65.7 105,67.1 128,65.6 154,62.8 182,63.2 207,61.7 221,71.7 251,61.7 274,64.1 302,69.0 316,69.4 340,67.1 353,61.9 378,65.7 400,72.6 417,61.4 430,72.2 456,65.0 470,72.4 495,70.0 523,72.5 543,73.5 562,72.2 579,66.6 596,70.9 625,69.7 650,69.1 665,59.4 689,56.4 711,57.0 727,62.7 757,68.1 779,70.7 807,69.4 830,74.8 851,69.8 876,68.9 897,68.0 922,75.8 939,68.4 962,74.5 979,69.8 1006,68.8 1027,66.9 1042,62.0 1063,69.5 1076,69.1 1101,57.1 1116,57.3 1135,52.0 1151,54.3 1165,51.5 1178,49.3 1190,49.9 1209,40.5 1232,40.1 1254,36.1 1269,34.7 1296,33.3 1321,22.7 1334,28.7 1358,26.3 1384,21.0 1402,27.0 1417,27.4 1435,33.9 1462,35.5 1492,44.8 1520,53.4 1537,56.4 1555,52.0 1575,56.3 1596,54.9 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,59.9 18,66.5 40,66.9 63,71.8 90,65.7 105,67.1 128,65.6 154,62.8 182,63.2 207,61.7 221,71.7 251,61.7 274,64.1 302,69.0 316,69.4 340,67.1 353,61.9 378,65.7 400,72.6 417,61.4 430,72.2 456,65.0 470,72.4 495,70.0 523,72.5 543,73.5 562,72.2 579,66.6 596,70.9 625,69.7 650,69.1 665,59.4 689,56.4 711,57.0 727,62.7 757,68.1 779,70.7 807,69.4 830,74.8 851,69.8 876,68.9 897,68.0 922,75.8 939,68.4 962,74.5 979,69.8 1006,68.8 1027,66.9 1042,62.0 1063,69.5 1076,69.1 1101,57.1 1116,57.3 1135,52.0 1151,54.3 1165,51.5 1178,49.3 1190,49.9 1209,40.5 1232,40.1 1254,36.1 1269,34.7 1296,33.3 1321,22.7 1334,28.7 1358,26.3 1384,21.0 1402,27.0 1417,27.4 1435,33.9 1462,35.5 1492,44.8 1520,53.4 1537,56.4 1555,52.0 1575,56.3 1596,54.9" /></svg>
+				<div class="container pp-lower">
+					<p class="pp-pitch">Plataformas 2D en pixel art: el Aura de Hylah revela el lado oscuro del mundo y, a la vez, es su barra de vida.</p>
+					<ul class="pp-achv" aria-label="Destacado">
+						<li>Mejor Elevator Pitch · Gala GOTY USJ</li>
+						<li>Personaje y Aura</li>
+						<li>Niveles 2 y 3</li>
+					</ul>
+					<div class="pp-actions">
+						<a class="btn btn-red" href="https://illegalstudios.itch.io/anima" target="_blank" rel="noopener">Jugar en itch.io
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+						<a class="btn btn-ghost" href="#anima-trailer">Ver tráiler</a>
+					</div>
+				</div>
+				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,58 C300,34 560,63 860,34 S1380,36 1610,44 L1610,142Z" /><path d="M-10,142 L-10,73 C340,72 620,62 980,74 S1400,57 1610,60 L1610,142Z" /></svg>
+			</div>
+		</section>
+
+		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<div class="pp-main" data-nav="light">
+			<div class="contours" aria-hidden="true"></div>
+			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<div class="container pp-cover-wrap">
+				<figure class="media pp-cover" style="view-transition-name: p-anima">
+					<img src="../images/projects/anima-cover.jpg" alt="Anima: Hylah en un nivel de praderas en pixel art; a su alrededor, el Aura muestra la versión oscura y rocosa del mundo." width="1920" height="1080" decoding="async" fetchpriority="high" />
+					<span class="brackets" aria-hidden="true"><i></i></span>
+				</figure>
+			</div>
+
+			<div class="container pp-grid">
+				<aside class="pp-side" aria-label="Ficha del proyecto">
+					<div class="inspector" data-gizmo="Inspector">
+						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> Anima</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<dl class="insp-props">
+								<div><dt>Rol</dt><dd>Gameplay programmer · Level designer</dd></div>
+								<div><dt>Estudio</dt><dd>IllegalStudios · Universidad San Jorge<!-- TODO: asignatura / curso. --></dd></div>
+								<div><dt>Equipo</dt><dd>5 personas</dd></div>
+								<div><dt>Duración</dt><dd>Mar 2022 – Jun 2022</dd></div>
+								<div><dt>Plataforma</dt><dd>PC (Windows) · itch.io</dd></div>
+								<div><dt>Motor</dt><dd>Unity</dd></div>
+								<div><dt>Lenguajes</dt><dd>C#</dd></div>
+							</dl>
+						</details>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary>
+							<ul class="insp-links">
+								<li><span class="insp-key">Juego</span><a class="insp-field" href="https://illegalstudios.itch.io/anima" target="_blank" rel="noopener">itch.io ↗</a></li>
+								<li><span class="insp-key">Tráiler</span><a class="insp-field" href="#anima-trailer">Ver aquí ↓</a></li>
+							</ul>
+						</details>
+					</div>
+					<nav class="route" aria-label="Índice del proyecto">
+						<p class="route-title mono" aria-hidden="true">En esta página</p>
+						<ol>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
+							<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Retos técnicos</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Resultado</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">05</span><span class="route-name">Tráiler e imágenes</span></a></li>
+						</ol>
+					</nav>
+				</aside>
+
+				<!-- Índice en móvil: barra fija bajo la cabecera -->
+				<nav class="pp-routebar" aria-label="Índice del proyecto">
+					<ol>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
+						<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Retos</span><span class="sr-only"> Retos técnicos</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">05</span><span class="route-short" aria-hidden="true">Tráiler</span><span class="sr-only"> Tráiler e imágenes</span></a></li>
+					</ol>
+				</nav>
+
+				<div class="pp-content">
+					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
+						<h2 id="l1-title">El proyecto</h2>
+						<div class="pp-prose">
+							<p class="lede">Anima es un plataformas 2D narrativo en pixel art ambientado en Yalos, un planeta dominado por seis dioses. El jugador controla a Hylah, la Diosa de los Sentimientos, en su viaje para liberar a los habitantes del planeta.</p>
+							<p>Todo gira en torno al Aura, una mecánica de doble mundo: fuera de ella el mundo es luminoso; dentro, muestra su verdadera cara oscura, con plataformas, tótems y trampas que a la luz no se ven. El Aura es además la vida de Hylah: crece con cada golpe y, si llega a cubrir la pantalla, la partida vuelve al último checkpoint.</p>
+							<p>Lo desarrollamos un equipo de cinco en la Universidad San Jorge, entre marzo y junio de 2022. Ganó el premio al Mejor Elevator Pitch en la Gala Game of the Year de la universidad y está publicado gratis para Windows en itch.io.</p>
+							<!-- TODO: asignatura para la que se hizo y qué se pedía en el encargo. -->
+						</div>
+					</section>
+					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
+						<h2 id="l2-title">Mi rol</h2>
+						<ul class="checklist">
+							<li>Programación completa de Hylah, la protagonista: movimiento y control del personaje.</li>
+							<li>El sistema de vida, ligado directamente al tamaño del Aura.</li>
+							<li>La mecánica principal del juego: el Aura y el mundo oculto que revela.</li>
+							<li>Prácticamente todos los sistemas de juego, salvo los enemigos.</li>
+							<li>Implementación de los sprites del juego en Unity.</li>
+							<li>Diseño de los niveles 2 y 3.</li>
+						</ul>
+						<!-- TODO: ejemplos concretos si quieres ampliar: qué sistemas exactamente (coleccionables, checkpoints, puzles de bloques de colores…), cómo diseñaste los niveles 2 y 3. -->
+						<div class="cordada">
+							<h3 class="cordada-title eyebrow">Equipo · 5 personas</h3>
+							<ol class="cordada-list" style="--n:2">
+								<li><span class="cordada-node" aria-hidden="true">MS</span><span class="cordada-name">Mario Sanz</span><span class="cordada-role">Personaje, Aura y sistemas · Niveles 2 y 3</span></li>
+								<li><span class="cordada-node" aria-hidden="true">+4</span><span class="cordada-name">Resto del equipo</span><span class="cordada-role">Enemigos y jefes · IllegalStudios</span></li>
+							</ol>
+						</div>
+					</section>
+					<section class="pp-sec" id="l3" aria-labelledby="l3-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
+						<h2 id="l3-title">Retos técnicos</h2>
+						<div class="crux-list">
+							<article class="crux" data-reveal aria-labelledby="crux-1-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 01</span>
+									<h3 id="crux-1-title">El Aura: un mundo dentro del mundo</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>La mecánica central tenía que hacer tres cosas a la vez: mostrar una segunda versión de cada nivel, funcionar como barra de vida y decidir qué puede ver y usar el jugador en cada momento.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Programé el Aura como un radio alrededor de Hylah que crece con cada golpe y se reduce al recoger ánimas. Dentro de ese radio se muestra la versión oscura del nivel, con sus plataformas, tótems y trampas ocultas; si llega a cubrir toda la pantalla, Hylah muere y vuelve al último checkpoint.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Riesgo y recompensa en una sola mecánica: recibir daño complica la partida, pero también revela el camino. Es el corazón del juego y del elevator pitch premiado.</dd></div>
+								</dl>
+								<!-- TODO: detalle técnico de cómo lo implementaste (máscara o shader, capas, colisiones que se activan dentro del radio…) y un fragmento de código si aporta. -->
+							</article>
+							<figure class="pp-shot" data-reveal>
+								<div class="media">
+									<img src="../images/projects/anima-aura.png" alt="Anima: el Aura ampliada alrededor de Hylah muestra montañas oscuras y una plataforma flotante que fuera del Aura no existe." width="1919" height="1079" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Con el Aura ampliada aparece una plataforma oculta: sin ella, ese camino no existe en el mundo luminoso.</figcaption>
+							</figure>
+							<!-- TODO: otro reto real (p. ej. el diseño de los niveles 2 y 3 o algún sistema concreto) con Problema / Solución / Resultado. Copia la plantilla de abajo (visible solo en Modo dev) y quítale la clase «todo-block». -->
+							<article class="crux todo-block" data-todo="Reto · plantilla">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 02</span>
+									<h3>Título del reto</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Qué había que resolver.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Cómo lo resolviste (y por qué así).</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Qué se consiguió, mejor con una cifra.</dd></div>
+								</dl>
+							</article>
+						</div>
+					</section>
+					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
+						<h2 id="l4-title">Resultado</h2>
+						<!-- TODO: cifras grandes (solo reales, p. ej. descargas de itch.io): <ul class="pp-stats" aria-label="Cifras"><li><strong>+500</strong><span>descargas</span></li></ul> al principio de esta sección. -->
+					</section>
+					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">05</span></p>
+						<h2 id="l5-title">Tráiler e imágenes</h2>
+						<div class="pp-video" id="anima-trailer">
+							<video class="pp-trailer" controls preload="none" playsinline poster="../images/projects/anima-trailer-poster.jpg" width="1280" height="720">
+								<source src="../videos/anima-trailer.mp4" type="video/mp4" />
+								Tu navegador no puede reproducir este vídeo.
+							</video>
+						</div>
+						<p class="pp-note mono" style="margin-top:10px">Tráiler oficial presentado en la Gala Game of the Year de la Universidad San Jorge.</p>
+						<div class="pp-gallery" style="margin-top:18px">
+							<a class="media g-item" href="../images/projects/anima-cumbre.jpg" data-lightbox data-caption="El Aura sobre una cumbre: el mundo oscuro revela plataformas ocultas." data-reveal style="--i:0">
+								<img src="../images/projects/anima-cumbre-800.jpg" alt="Hylah en lo alto de una montaña, dentro del Aura, que muestra la versión oscura del paisaje." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/anima-ataque.jpg" data-lightbox data-caption="Combate a distancia contra enemigos voladores." data-reveal style="--i:1">
+								<img src="../images/projects/anima-ataque-800.jpg" alt="Hylah dispara magia a distancia dentro del Aura mientras se acercan enemigos." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/anima-totem.jpg" data-lightbox data-caption="Un tótem oculto, visible solo dentro del Aura." data-reveal style="--i:2">
+								<img src="../images/projects/anima-totem-800.jpg" alt="El Aura alrededor de Hylah deja ver un tótem de piedra que fuera de ella no aparece." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/anima-nivel.jpg" data-lightbox data-caption="Plataformas y saltos dentro del Aura." data-reveal style="--i:3">
+								<img src="../images/projects/anima-nivel-800.jpg" alt="Tramo de plataformas en el que el Aura revela muros y salientes ocultos." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/anima-cueva.jpg" data-lightbox data-caption="Sala de piedra antes de un combate." data-reveal style="--i:4">
+								<img src="../images/projects/anima-cueva-800.jpg" alt="Hylah en una sala de piedra oscura frente a una roca con pinchos." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<section class="pp-end" data-nav="light" aria-labelledby="pp-end-title">
+			<div class="container">
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
+				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="the-last-crusade.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">The Last Crusade</span></a>
+					<a class="pp-pager-link pp-pager-next" href="necosmicat-dealers.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">Necosmicat Dealers</span></a>
+				</nav>
+				<p class="pp-back"><a class="more" href="../index.html#proyectos"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a proyectos</a></p>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTO (compacto) ================= -->
+		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container pp-contact-inner">
+				<div class="pp-contact-text">
+					<p class="eyebrow">Contacto</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+				</div>
+				<div class="pp-contact-actions">
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer pp-footer">
+		<div class="container footer-grid">
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>
+				<a href="#top" data-ski>Volver arriba ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+			</div>
+		</div>
+	</footer>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

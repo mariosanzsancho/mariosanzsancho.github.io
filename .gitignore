@@ -1,0 +1,8 @@
+# Vídeos originales a resolución completa (60–100 MB): no se publican.
+# La web usa las versiones comprimidas: videos/anima-trailer.mp4, videos/the-last-crusade-trailer.mp4 y videos/exilium-trailer.mp4
+videos/animaTrailer.mp4
+videos/theLastCrusadeTrailer.mp4
+videos/EXILIUM TEASER TRAILER.mp4
+
+# Configuración local del editor/servidor de pruebas
+.claude/

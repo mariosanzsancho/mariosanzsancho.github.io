@@ -22,11 +22,16 @@
             body {
                 background-color: white;
             }
+            /* never split a job, a project or a degree across two pages */
+            .cv-container .space-y-6 > div, .cv-container .space-y-4 > div, .cv-container .grid > div { break-inside: avoid; }
+            .cv-container h2 { break-after: avoid; }
+            /* decorative wave: on paper it would float mid-page once the content spans two pages */
+            .cv-footer-shape { display: none; }
             .cv-container {
                 box-shadow: none !important;
                 margin: 0 !important;
                 width: 100% !important;
-                height: 100% !important;
+                height: auto !important; /* the sidebar footer closes the last page, not the first */
                 max-width: 100% !important;
             }
         }
@@ -73,7 +78,15 @@
                         </div>
                         <div class="flex items-start gap-3">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#426182] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                            <span class="break-all pt-0.5">linkedin.com/in</span>
+                            <a href="https://www.linkedin.com/in/mariosanzsancho/" target="_blank" rel="noopener" class="break-all pt-0.5">linkedin.com/in/mariosanzsancho</a>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#426182] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <a href="tel:+34665611647" class="break-all pt-0.5">+34 665 611 647</a>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#426182] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <a href="https://mariosanzsancho.github.io/index.html" target="_blank" rel="noopener" class="break-all pt-0.5">mariosanzsancho.github.io</a>
                         </div>
                     </div>
                 </div>
@@ -82,16 +95,21 @@
                 <div class="mb-7">
                     <h2 class="text-[#5d82a6] text-xl font-light mb-1">Skills</h2>
                     <hr class="border-gray-300 mb-4">
-                    <div class="space-y-3 text-[12px] font-medium text-gray-800">
-                        <p>Team work</p>
-                        <p>Game Design</p>
-                        <p>Leadership</p>
-                        <p>Unity</p>
+                    <h3 class="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-2">Technical</h3>
+                    <div class="space-y-3 text-[12px] font-medium text-gray-800 mb-4">
+                        <p>Unity Engine</p>
                         <p>C# / C++</p>
-                        <p>Software Engineer</p>
-                        <p>Mobile games Dev</p>
-                        <p>QA</p>
-                        <p>Git / Plastic / version control</p>
+                        <p>Programming & Software Development</p>
+                        <p>Game Design</p>
+                        <p>Mobile Game Development</p>
+                        <p>QA / Testing</p>
+                        <p>Git / Plastic (version control)</p>
+                    </div>
+                    <h3 class="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-2">Soft Skills</h3>
+                    <div class="space-y-3 text-[12px] font-medium text-gray-800">
+                        <p>Team Leadership</p>
+                        <p>Teamwork</p>
+                        <p>Communication</p>
                     </div>
                 </div>
 
@@ -152,7 +170,7 @@
             </div>
 
             <!-- Bottom Footer Shape -->
-            <div class="mt-auto w-full relative pt-10">
+            <div class="cv-footer-shape mt-auto w-full relative pt-10">
                 <svg class="w-full text-[#426182] translate-y-[2px]" viewBox="0 0 100 20" preserveAspectRatio="none" fill="currentColor">
                     <path d="M0,20 Q50,0 100,20 Z" />
                 </svg>
@@ -168,12 +186,12 @@
                 <h2 class="text-[#5d82a6] text-[22px] font-light mb-1">Profile</h2>
                 <hr class="border-gray-200 mb-3">
                 <p class="text-[12px] leading-[1.6] text-justify text-gray-800">
-                    Game Designer & Developer with over a decade of experience in Unity (C#). As the founder of my own indie studio, I have led the full end-to-end lifecycle of PC and mobile games, managing production, multidisciplinary teams, and showcasing projects at major industry trade shows. I have a proven track record of market success after independently designing, developing, and publishing a title with over 1 million downloads and a 4.3 rating on the Play Store. My profile bridges creative vision with extreme technical rigor, fueled by an unwavering discipline rooted in health and sports values I bring to my work to drive optimization, continuous improvement, and collective project success.
+                    Game Designer & Developer, working with the Unity engine since 2015 (11 years), most of that time as a personal hobby that gave me a deep, practical understanding of the engine before turning it into professional work in 2022. As co-founder of an indie studio, I have led the end-to-end development of PC and mobile games, handling production, multidisciplinary teams, and public presentations at industry trade shows. I independently designed, developed, and published a mobile title that reached over 1 million downloads and a 4.5 rating on the Google Play Store. I combine technical Unity/C# skills with an organized, disciplined way of working, shaped by years of sports practice, which I apply to planning and improving my projects.
                 </p>
             </div>
 
             <!-- Work Experience -->
-            <div class="mb-2 flex-1">
+            <div class="mb-7">
                 <h2 class="text-[#5d82a6] text-[22px] font-light mb-1">Work Experience</h2>
                 <hr class="border-gray-200 mb-4">
                 <div class="space-y-6">
@@ -186,7 +204,7 @@
                         <div class="text-[12px] text-[#426182] mb-1.5">Exodus Studios, Zaragoza</div>
                         <ul class="list-disc ml-5 text-[12px] text-gray-800 leading-[1.5] space-y-1">
                             <li>Co-founded the studio and led the technical and creative development of the indie title <span class="italic">Exilium</span>, programming core mechanics and handling game design.</li>
-                            <li>Managed overall production and led multidisciplinary teams, successfully navigating internal challenges and fostering collaborative environments.</li>
+                            <li>Managed overall production and led multidisciplinary teams, resolving internal conflicts and maintaining a collaborative work environment.</li>
                             <li>Acted as the studio's spokesperson at major industry events like IndieDev Day, managing press interviews and media outreach.</li>
                         </ul>
                     </div>
@@ -199,9 +217,9 @@
                         </div>
                         <div class="text-[12px] text-[#426182] mb-1.5">Mineblock Studios, Barcelona</div>
                         <ul class="list-disc ml-5 text-[12px] text-gray-800 leading-[1.5] space-y-1">
-                            <li>Managed the full end-to-end product lifecycle of the mobile game <span class="italic">Mineblock</span> as the sole developer and designer, collaborating with a specialized artist.</li>
+                            <li>Commissioned by Mineblock Studios to manage the full end-to-end product lifecycle of the mobile game <span class="italic">Mineblock</span>, developed simultaneously with my work at Exodus Studios, as the sole developer and designer collaborating with a specialized artist.</li>
                             <li>Handled all programming, game design, technical maintenance, updates, and publishing on the Google Play Store.</li>
-                            <li>Optimized ad monetization and revenue streams as a data analyst, driving the game to achieve over 1 million downloads and a 4.6/5 rating.</li>
+                            <li>Analyzed data to optimize ad monetization and revenue, helping the game reach over 1 million downloads and a 4.5/5 rating.</li>
                         </ul>
                     </div>
                     
@@ -213,7 +231,7 @@
                         </div>
                         <div class="text-[12px] text-[#426182] mb-1.5">Kraken Empire, Zaragoza</div>
                         <ul class="list-disc ml-5 text-[12px] text-gray-800 leading-[1.5] space-y-1">
-                            <li>Contributed to the development of the <span class="italic">Toy Tactics</span> sequel using Unity and C#, engineering new emergent gameplay systems and interactive mechanics from scratch.</li>
+                            <li>Contributed to the development of the <span class="italic">Toy Tactics</span> sequel using Unity and C#, building new gameplay systems and interactive mechanics from scratch.</li>
                             <li>Bridged technical and design continuity by porting legacy gameplay elements and adapting original levels to the new mechanics.</li>
                         </ul>
                     </div>
@@ -228,12 +246,63 @@
                         <ul class="list-disc ml-5 text-[12px] text-gray-800 leading-[1.5] space-y-1">
                             <li>Provided administrative management and citizen support within the educational sector across 13 operational campaigns.</li>
                             <li>Managed sensitive data and complex paperwork, assisting with school enrollments, scholarship processing, and distance learning eligibility.</li>
-                            <li>Strengthened teamwork and communication skills by handling high-stakes inquiries in a fast-paced environment.</li>
+                            <li>Developed teamwork and communication skills by handling demanding inquiries in a fast-paced environment.</li>
                         </ul>
                     </div>
                 </div>
             </div>
-            
+
+            <!-- Projects -->
+            <div class="mb-7">
+                <div class="flex items-baseline justify-between gap-3 mb-1">
+                    <h2 class="text-[#5d82a6] text-[22px] font-light">Projects</h2>
+                    <a href="https://mariosanzsancho.github.io/index.html#proyectos" target="_blank" rel="noopener" class="text-[10.5px] text-gray-500 hover:text-[#426182]">Details at mariosanzsancho.github.io</a>
+                </div>
+                <hr class="border-gray-200 mb-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                    <div>
+                        <a href="projects/vrs-tool.html" class="text-[12.5px] font-semibold hover:underline">Variable Rate Shading for Unity</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Tool · Bachelor's thesis · 2026</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">Content-adaptive VRS for Unity 6: −20.6% GPU time at 4K, no visible quality loss.</p>
+                    </div>
+                    <div>
+                        <a href="projects/adaptive-quality.html" class="text-[12.5px] font-semibold hover:underline">Adaptive Quality System</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Tool · Bachelor's thesis · 2026</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">Tunes only the setting behind each frame's bottleneck: −31.9% frames below 60 FPS.</p>
+                    </div>
+                    <div>
+                        <a href="projects/static-batcher.html" class="text-[12.5px] font-semibold hover:underline">Static Batcher</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Tool · Unity editor · 2025</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">Editor tool that batches static objects with five grouping modes, incl. an AABB tree.</p>
+                    </div>
+                    <div>
+                        <a href="projects/exilium.html" class="text-[12.5px] font-semibold hover:underline">Exilium</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Game · PC · Exodus Studios</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">Fast-paced roguelike FPS. Co-founder: core mechanics, game design and production.</p>
+                    </div>
+                    <div>
+                        <a href="projects/mineblock.html" class="text-[12.5px] font-semibold hover:underline">Mineblock</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Game · Android · 2023–2024</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">Official game of YouTubers Dagar &amp; Nacho. Sole developer: 1M+ downloads, 4.5★.</p>
+                    </div>
+                    <div>
+                        <a href="projects/the-last-crusade.html" class="text-[12.5px] font-semibold hover:underline">The Last Crusade</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Game · PC · 2026 · Best 2D Game</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">2D RPG with QTE combat: progression, inventory, saving and balancing.</p>
+                    </div>
+                    <div>
+                        <a href="projects/anima.html" class="text-[12.5px] font-semibold hover:underline">Anima</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Game · PC · 2022 · Best Elevator Pitch</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">2D platformer: player character, Aura mechanic and core systems.</p>
+                    </div>
+                    <div>
+                        <a href="projects/necosmicat-dealers.html" class="text-[12.5px] font-semibold hover:underline">Necosmicat Dealers</a>
+                        <div class="text-[10.5px] text-[#426182] mb-0.5">Game · Android · 2024</div>
+                        <p class="text-[11px] leading-[1.45] text-gray-800">Management game: rooms, crew simulation and production economy (60% of the code).</p>
+                    </div>
+                </div>
+            </div>
+
             <!-- Education -->
             <div class="mb-7">
                 <h2 class="text-[#5d82a6] text-[22px] font-light mb-1">Education</h2>
@@ -242,10 +311,14 @@
                     <!-- Item 1 -->
                     <div>
                         <div class="flex flex-col sm:flex-row sm:justify-between text-[13px] font-semibold mb-0.5">
-                            <span>Videogame Desing & Development + Computer Science</span>
+                            <span>Videogame Design & Development + Computer Science</span>
                             <span class="text-[11px] font-normal text-gray-800 mt-1 sm:mt-0">sep 2021 - jun 2026</span>
                         </div>
-                        <div class="text-[12px] text-[#426182]">Universidad San Jorge, Zaragoza</div>
+                        <div class="text-[12px] text-[#426182] mb-1.5">Universidad San Jorge, Zaragoza</div>
+                        <ul class="list-disc ml-5 text-[12px] text-gray-800 leading-[1.5] space-y-1">
+                            <li>Computer Science thesis, <span class="italic">Variable Rate Shading for Unity</span>: 9.7/10, nominated for Honours (Matrícula de Honor).</li>
+                            <li>Game Design &amp; Development thesis, <span class="italic">Adaptive Quality System for Unity</span>: 9.5/10.</li>
+                        </ul>
                     </div>
                     <!-- Item 2 -->
                     <div>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>The Last Crusade · Mario Sanz Sancho</title>
+	<meta name="description" content="The Last Crusade, RPG 2D top-down con combate por turnos y quick time events, premiado como Mejor Juego 2D en la Gala GOTY de la Universidad San Jorge. Mario Sanz Sancho: progresión, inventario, guardado y sonido; diseño, testeo y balanceo." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/projects/the-last-crusade.html" />
+	<meta property="og:title" content="The Last Crusade · Mario Sanz Sancho" />
+	<meta property="og:description" content="RPG 2D top-down que mezcla combate por turnos con quick time events. Mejor Juego 2D · Gala GOTY USJ." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/the-last-crusade-cover.jpg" />
+	<meta property="og:image:width" content="1600" />
+	<meta property="og:image:height" content="900" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/projects/the-last-crusade.html" />
+	<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="../assets/css/alpine.css" />
+	<link rel="stylesheet" href="../assets/css/project.css" />
+	<script type="module" src="../assets/js/alpine.js"></script>
+</head>
+<body data-page="project" data-biome="the-last-crusade">
+
+	<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="../index.html#proyectos" aria-current="true">Proyectos</a></li>
+					<li><a href="../index.html#herramientas">Herramientas</a></li>
+					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
+					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+					<li><a href="../index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a href="../cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="menu-movil"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
+
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="../cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
+
+	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+		<symbol id="biome" viewBox="0 0 800 500"><circle cx="560" cy="300" r="90" class="b-acc" opacity=".35"/><circle cx="560" cy="300" r="56" class="b-acc" opacity=".6"/><path class="ridge-back b-r1" d="M-10,316 -3,319 3,321 11,330 16,338 21,338 25,339 30,337 37,333 42,332 48,333 56,326 63,320 73,314 80,308 87,304 95,293 100,293 106,294 111,298 116,302 122,294 129,290 134,287 139,283 146,279 153,276 162,274 173,267 180,272 188,281 193,282 200,280 213,283 229,289 242,294 260,306 273,301 281,303 291,306 303,312 313,313 326,309 335,316 348,315 360,311 372,307 387,301 401,290 417,291 437,292 448,293 462,290 479,290 499,284 522,277 543,264 560,261 572,256 582,251 598,248 612,253 623,259 637,257 650,260 654,264 660,269 666,275 671,288 676,295 679,305 683,317 688,327 691,323 694,323 698,329 702,330 707,336 713,337 718,347 722,352 727,354 731,356 734,355 738,355 746,361 751,360 755,364 760,360 764,362 770,364 776,359 783,358 789,353 794,343 802,339 810,331 L810,505 L-10,505Z"/><path class="b-r2" d="M-10,391 18,387 51,386 69,384 92,377 112,379 133,377 150,372 173,369 207,368 256,368 290,368 313,369 343,370 368,374 385,378 409,384 441,384 464,382 492,379 511,374 530,375 554,380 579,379 601,383 626,379 652,374 671,377 694,374 720,377 758,375 779,380 810,381 L810,505 L-10,505Z"/><path class="b-r3" d="M-10,410 -2,414 6,417 18,417 30,416 39,413 49,411 60,409 67,411 73,417 81,421 88,423 99,427 104,425 110,428 118,431 126,431 138,425 146,424 163,426 174,424 184,420 192,419 203,414 215,412 223,413 230,411 241,410 253,404 267,398 278,390 289,387 300,380 306,377 312,372 318,370 322,372 325,367 329,364 333,359 337,356 342,359 348,361 353,363 357,364 360,365 363,365 367,360 371,359 374,359 377,360 380,361 384,366 387,363 389,362 392,364 394,365 397,368 401,366 405,367 409,372 411,373 414,371 417,372 420,372 423,372 426,377 429,379 433,384 436,385 441,386 445,386 449,384 451,385 454,383 456,383 459,382 462,377 464,377 468,373 470,374 474,373 477,373 481,374 486,374 489,374 491,371 494,371 497,374 500,375 502,379 505,381 507,383 511,386 514,388 517,387 520,390 532,394 541,399 556,401 567,401 574,403 582,405 593,401 602,401 610,404 618,410 627,418 637,423 643,428 647,431 654,433 660,431 672,432 681,432 688,427 699,424 708,423 718,421 724,418 730,418 740,419 750,421 757,428 765,432 779,429 790,429 800,430 810,430 L810,505 L-10,505Z"/><path class="b-r3" d="M330,362 v-58 h2 v58Z"/><path class="b-acc" d="M332,304 q14,4 26,0 l-7,9 l7,9 q-12,-3 -26,0Z"/><path class="b-r3" d="M395,366 v-58 h2 v58Z"/><path class="b-acc" d="M397,308 q14,-4 26,0 l-7,9 l7,9 q-12,3 -26,0Z"/><path class="b-r3" d="M452,384 v-58 h2 v58Z"/><path class="b-acc" d="M454,326 q14,4 26,0 l-7,9 l7,9 q-12,-3 -26,0Z"/><path class="b-r3" d="M505,381 v-58 h2 v58Z"/><path class="b-acc" d="M507,323 q14,4 26,0 l-7,9 l7,9 q-12,-3 -26,0Z"/></symbol>
+		<symbol id="biome-pano" viewBox="-800 0 2400 500"><circle cx="560" cy="300" r="90" class="b-acc" opacity=".35"/><circle cx="560" cy="300" r="56" class="b-acc" opacity=".6"/><path class="ridge-back b-r1" d="M-810,331 -802,339 -794,343 -789,353 -783,358 -776,359 -770,364 -764,362 -760,360 -755,364 -751,360 -746,361 -738,355 -734,355 -731,356 -727,354 -722,352 -718,347 -713,337 -707,336 -702,330 -698,329 -694,323 -691,323 -688,327 -683,317 -679,305 -676,295 -671,288 -666,275 -660,269 -654,264 -650,260 -637,257 -623,259 -612,253 -598,248 -582,251 -572,256 -560,261 -543,264 -522,277 -499,284 -479,290 -462,290 -448,293 -437,292 -417,291 -401,290 -387,301 -372,307 -360,311 -348,315 -335,316 -326,309 -313,313 -303,312 -291,306 -281,303 -273,301 -260,306 -242,294 -229,289 -213,283 -200,280 -193,282 -188,281 -180,272 -173,267 -162,274 -153,276 -146,279 -139,283 -134,287 -129,290 -122,294 -116,302 -111,298 -106,294 -100,293 -95,293 -87,304 -80,308 -73,314 -63,320 -56,326 -48,333 -42,332 -37,333 -30,337 -25,339 -21,338 -16,338 -11,330 -3,321 3,321 11,330 16,338 21,338 25,339 30,337 37,333 42,332 48,333 56,326 63,320 73,314 80,308 87,304 95,293 100,293 106,294 111,298 116,302 122,294 129,290 134,287 139,283 146,279 153,276 162,274 173,267 180,272 188,281 193,282 200,280 213,283 229,289 242,294 260,306 273,301 281,303 291,306 303,312 313,313 326,309 335,316 348,315 360,311 372,307 387,301 401,290 417,291 437,292 448,293 462,290 479,290 499,284 522,277 543,264 560,261 572,256 582,251 598,248 612,253 623,259 637,257 650,260 654,264 660,269 666,275 671,288 676,295 679,305 683,317 688,327 691,323 694,323 698,329 702,330 707,336 713,337 718,347 722,352 727,354 731,356 734,355 738,355 746,361 751,360 755,364 760,360 764,362 770,364 776,359 783,358 789,353 794,343 806,343 811,353 817,358 824,359 830,364 836,362 840,360 845,364 849,360 854,361 862,355 866,355 869,356 873,354 878,352 882,347 887,337 893,336 898,330 902,329 906,323 909,323 912,327 917,317 921,305 924,295 929,288 934,275 940,269 946,264 950,260 963,257 977,259 988,253 1002,248 1018,251 1028,256 1040,261 1057,264 1078,277 1101,284 1121,290 1138,290 1152,293 1163,292 1183,291 1199,290 1213,301 1228,307 1240,311 1252,315 1265,316 1274,309 1287,313 1297,312 1309,306 1319,303 1327,301 1340,306 1358,294 1371,289 1387,283 1400,280 1407,282 1412,281 1420,272 1427,267 1438,274 1447,276 1454,279 1461,283 1466,287 1471,290 1478,294 1484,302 1489,298 1494,294 1500,293 1505,293 1513,304 1520,308 1527,314 1537,320 1544,326 1552,333 1558,332 1563,333 1570,337 1575,339 1579,338 1584,338 1589,330 1597,321 1603,319 1610,316 L1610,505 L-810,505Z"/><path class="b-r2" d="M-810,381 -779,380 -758,375 -720,377 -694,374 -671,377 -652,374 -626,379 -601,383 -579,379 -554,380 -530,375 -511,374 -492,379 -464,382 -441,384 -409,384 -385,378 -368,374 -343,370 -313,369 -290,368 -256,368 -207,368 -173,369 -150,372 -133,377 -112,379 -92,377 -69,384 -51,386 -18,387 18,387 51,386 69,384 92,377 112,379 133,377 150,372 173,369 207,368 256,368 290,368 313,369 343,370 368,374 385,378 409,384 441,384 464,382 492,379 511,374 530,375 554,380 579,379 601,383 626,379 652,374 671,377 694,374 720,377 758,375 779,380 821,380 842,375 880,377 906,374 929,377 948,374 974,379 999,383 1021,379 1046,380 1070,375 1089,374 1108,379 1136,382 1159,384 1191,384 1215,378 1232,374 1257,370 1287,369 1310,368 1344,368 1393,368 1427,369 1450,372 1467,377 1488,379 1508,377 1531,384 1549,386 1582,387 1610,391 L1610,505 L-810,505Z"/><path class="b-r3" d="M-810,430 -800,430 -790,429 -779,429 -765,432 -757,428 -750,421 -740,419 -730,418 -724,418 -718,421 -708,423 -699,424 -688,427 -681,432 -672,432 -660,431 -654,433 -647,431 -643,428 -637,423 -627,418 -618,410 -610,404 -602,401 -593,401 -582,405 -574,403 -567,401 -556,401 -541,399 -532,394 -520,390 -517,387 -514,388 -511,386 -507,383 -505,381 -502,379 -500,375 -497,374 -494,371 -491,371 -489,374 -486,374 -481,374 -477,373 -474,373 -470,374 -468,373 -464,377 -462,377 -459,382 -456,383 -454,383 -451,385 -449,384 -445,386 -441,386 -436,385 -433,384 -429,379 -426,377 -423,372 -420,372 -417,372 -414,371 -411,373 -409,372 -405,367 -401,366 -397,368 -394,365 -392,364 -389,362 -387,363 -384,366 -380,361 -377,360 -374,359 -371,359 -367,360 -363,365 -360,365 -357,364 -353,363 -348,361 -342,359 -337,356 -333,359 -329,364 -325,367 -322,372 -318,370 -312,372 -306,377 -300,380 -289,387 -278,390 -267,398 -253,404 -241,410 -230,411 -223,413 -215,412 -203,414 -192,419 -184,420 -174,424 -163,426 -146,424 -138,425 -126,431 -118,431 -110,428 -104,425 -99,427 -88,423 -81,421 -73,417 -67,411 -60,409 -49,411 -39,413 -30,416 -18,417 -6,417 6,417 18,417 30,416 39,413 49,411 60,409 67,411 73,417 81,421 88,423 99,427 104,425 110,428 118,431 126,431 138,425 146,424 163,426 174,424 184,420 192,419 203,414 215,412 223,413 230,411 241,410 253,404 267,398 278,390 289,387 300,380 306,377 312,372 318,370 322,372 325,367 329,364 333,359 337,356 342,359 348,361 353,363 357,364 360,365 363,365 367,360 371,359 374,359 377,360 380,361 384,366 387,363 389,362 392,364 394,365 397,368 401,366 405,367 409,372 411,373 414,371 417,372 420,372 423,372 426,377 429,379 433,384 436,385 441,386 445,386 449,384 451,385 454,383 456,383 459,382 462,377 464,377 468,373 470,374 474,373 477,373 481,374 486,374 489,374 491,371 494,371 497,374 500,375 502,379 505,381 507,383 511,386 514,388 517,387 520,390 532,394 541,399 556,401 567,401 574,403 582,405 593,401 602,401 610,404 618,410 627,418 637,423 643,428 647,431 654,433 660,431 672,432 681,432 688,427 699,424 708,423 718,421 724,418 730,418 740,419 750,421 757,428 765,432 779,429 790,429 800,430 810,429 821,429 835,432 843,428 850,421 860,419 870,418 876,418 882,421 892,423 901,424 912,427 919,432 928,432 940,431 946,433 953,431 957,428 963,423 973,418 982,410 990,404 998,401 1007,401 1018,405 1026,403 1033,401 1044,401 1059,399 1068,394 1080,390 1083,387 1086,388 1089,386 1093,383 1095,381 1098,379 1100,375 1103,374 1106,371 1109,371 1111,374 1114,374 1119,374 1123,373 1126,373 1130,374 1132,373 1136,377 1138,377 1141,382 1144,383 1146,383 1149,385 1151,384 1155,386 1159,386 1164,385 1167,384 1171,379 1174,377 1177,372 1180,372 1183,372 1186,371 1189,373 1191,372 1195,367 1199,366 1203,368 1206,365 1208,364 1211,362 1213,363 1216,366 1220,361 1223,360 1226,359 1229,359 1233,360 1237,365 1240,365 1243,364 1247,363 1252,361 1258,359 1263,356 1267,359 1271,364 1275,367 1278,372 1282,370 1288,372 1294,377 1300,380 1311,387 1322,390 1333,398 1347,404 1359,410 1370,411 1377,413 1385,412 1397,414 1408,419 1416,420 1426,424 1437,426 1454,424 1462,425 1474,431 1482,431 1490,428 1496,425 1501,427 1512,423 1519,421 1527,417 1533,411 1540,409 1551,411 1561,413 1570,416 1582,417 1594,417 1602,414 1610,410 L1610,505 L-810,505Z"/><path class="b-r3" d="M330,362 v-58 h2 v58Z"/><path class="b-acc" d="M332,304 q14,4 26,0 l-7,9 l7,9 q-12,-3 -26,0Z"/><path class="b-r3" d="M395,366 v-58 h2 v58Z"/><path class="b-acc" d="M397,308 q14,-4 26,0 l-7,9 l7,9 q-12,3 -26,0Z"/><path class="b-r3" d="M452,384 v-58 h2 v58Z"/><path class="b-acc" d="M454,326 q14,4 26,0 l-7,9 l7,9 q-12,-3 -26,0Z"/><path class="b-r3" d="M505,381 v-58 h2 v58Z"/><path class="b-acc" d="M507,323 q14,4 26,0 l-7,9 l7,9 q-12,-3 -26,0Z"/></symbol>
+		<filter id="pp-px" x="0" y="0" width="1" height="1"><feFlood x="4" y="4" width="2" height="2"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/></filter>
+		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
+	</svg>
+
+	<main id="contenido" tabindex="-1">
+
+		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
+			<div class="pp-hero-top">
+				<div class="pp-sky" aria-hidden="true">
+					<img class="pp-sky-photo" src="../images/projects/the-last-crusade-cover-800.jpg" alt="" width="800" height="450" decoding="async" />
+					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
+				</div>
+				<div class="container pp-head">
+					<nav class="pp-crumb mono" aria-label="Migas de pan">
+						<ol>
+							<li><a href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a></li>
+							<li aria-current="page"><span class="sr-only">The Last Crusade, </span>03</li>
+						</ol>
+					</nav>
+					<p class="eyebrow pp-eyebrow">Juego · PC · 2026 · En desarrollo</p>
+					<h1 class="pp-title" id="pp-title"><span>The Last Crusade</span></h1>
+				</div>
+			</div>
+			<div class="pp-rock">
+				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,63.2 17,70.0 41,66.7 54,70.0 72,68.2 92,76.9 119,62.6 136,64.8 163,67.9 185,61.4 201,60.2 225,66.7 247,59.5 262,70.4 290,66.2 315,69.7 338,66.7 359,63.9 371,65.5 384,65.5 407,61.0 437,56.4 458,59.6 479,65.4 496,63.9 516,68.9 528,65.3 541,69.0 559,67.0 572,72.7 600,70.9 622,70.9 649,68.7 678,61.6 695,61.7 718,63.0 743,70.2 771,76.1 798,67.4 818,72.0 842,67.1 866,58.4 879,69.7 901,64.3 916,69.9 945,61.9 963,62.5 986,59.8 1000,69.3 1012,69.9 1036,67.8 1058,68.2 1074,62.2 1101,65.1 1128,57.8 1150,57.2 1164,50.3 1181,44.6 1203,42.7 1224,33.5 1238,38.7 1261,34.8 1282,27.9 1298,27.6 1320,22.5 1337,23.7 1365,25.3 1388,23.8 1414,26.9 1435,36.6 1457,33.9 1478,37.6 1496,38.9 1513,38.8 1542,44.8 1555,45.5 1571,48.1 1599,59.4 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,63.2 17,70.0 41,66.7 54,70.0 72,68.2 92,76.9 119,62.6 136,64.8 163,67.9 185,61.4 201,60.2 225,66.7 247,59.5 262,70.4 290,66.2 315,69.7 338,66.7 359,63.9 371,65.5 384,65.5 407,61.0 437,56.4 458,59.6 479,65.4 496,63.9 516,68.9 528,65.3 541,69.0 559,67.0 572,72.7 600,70.9 622,70.9 649,68.7 678,61.6 695,61.7 718,63.0 743,70.2 771,76.1 798,67.4 818,72.0 842,67.1 866,58.4 879,69.7 901,64.3 916,69.9 945,61.9 963,62.5 986,59.8 1000,69.3 1012,69.9 1036,67.8 1058,68.2 1074,62.2 1101,65.1 1128,57.8 1150,57.2 1164,50.3 1181,44.6 1203,42.7 1224,33.5 1238,38.7 1261,34.8 1282,27.9 1298,27.6 1320,22.5 1337,23.7 1365,25.3 1388,23.8 1414,26.9 1435,36.6 1457,33.9 1478,37.6 1496,38.9 1513,38.8 1542,44.8 1555,45.5 1571,48.1 1599,59.4" /></svg>
+				<div class="container pp-lower">
+					<p class="pp-pitch">RPG 2D top-down que mezcla combate por turnos con quick time events: en cada turno eliges atacar, defender o descansar, y gestionas una economía de vida y stamina.</p>
+					<ul class="pp-achv" aria-label="Destacado">
+						<li>Mejor Juego 2D · Gala GOTY USJ</li>
+						<li>Progresión, inventario y guardado</li>
+						<li>Diseño y balanceo</li>
+					</ul>
+					<div class="pp-actions">
+						<a class="btn btn-red" href="#tlc-trailer">Ver tráiler
+							<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+						</a>
+						<!-- TODO: cuando haya build pública (itch.io, Steam…), añade aquí: <a class="btn btn-ghost" href="URL" target="_blank" rel="noopener">Jugar ↗</a> -->
+					</div>
+				</div>
+				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,54 C300,38 560,62 860,41 S1380,32 1610,48 L1610,142Z" /><path d="M-10,142 L-10,72 C340,79 620,58 980,78 S1400,56 1610,67 L1610,142Z" /></svg>
+			</div>
+		</section>
+
+		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<div class="pp-main" data-nav="light">
+			<div class="contours" aria-hidden="true"></div>
+			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<div class="container pp-cover-wrap">
+				<figure class="media pp-cover" style="view-transition-name: p-the-last-crusade">
+					<img src="../images/projects/the-last-crusade-cover.jpg" alt="The Last Crusade: el héroe explora un claro en pixel art junto a una hoguera; a la izquierda, la barra rápida de inventario con pociones, cofre y espada, y abajo las barras de vida y stamina." width="1600" height="900" decoding="async" fetchpriority="high" />
+					<span class="brackets" aria-hidden="true"><i></i></span>
+				</figure>
+			</div>
+
+			<div class="container pp-grid">
+				<aside class="pp-side" aria-label="Ficha del proyecto">
+					<div class="inspector" data-gizmo="Inspector">
+						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> The Last Crusade</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<dl class="insp-props">
+								<div><dt>Rol</dt><dd>Gameplay programmer · Diseño y balanceo</dd></div>
+								<div><dt>Estudio</dt><dd>Universidad San Jorge</dd></div>
+								<div><dt>Equipo</dt><dd>4 personas</dd></div>
+								<div><dt>Duración</dt><dd>Mar 2026 – actualidad</dd></div>
+								<div><dt>Plataforma</dt><dd>PC</dd></div>
+								<div><dt>Motor</dt><dd>Unity · URP 2D</dd></div>
+								<div><dt>Lenguajes</dt><dd>C#</dd></div>
+							</dl>
+						</details>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary>
+							<ul class="insp-links">
+								<li><span class="insp-key">Tráiler</span><a class="insp-field" href="#tlc-trailer">Ver aquí ↓</a></li>
+								<!-- TODO: build pública cuando exista: <li><span class="insp-key">Juego</span><a class="insp-field" href="URL" target="_blank" rel="noopener">itch.io ↗</a></li> -->
+							</ul>
+						</details>
+					</div>
+					<nav class="route" aria-label="Índice del proyecto">
+						<p class="route-title mono" aria-hidden="true">En esta página</p>
+						<ol>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
+							<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Retos técnicos</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Resultado</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">05</span><span class="route-name">Tráiler e imágenes</span></a></li>
+						</ol>
+					</nav>
+				</aside>
+
+				<!-- Índice en móvil: barra fija bajo la cabecera -->
+				<nav class="pp-routebar" aria-label="Índice del proyecto">
+					<ol>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
+						<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Retos</span><span class="sr-only"> Retos técnicos</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">05</span><span class="route-short" aria-hidden="true">Tráiler</span><span class="sr-only"> Tráiler e imágenes</span></a></li>
+					</ol>
+				</nav>
+
+				<div class="pp-content">
+					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
+						<h2 id="l1-title">El proyecto</h2>
+						<div class="pp-prose">
+							<p class="lede">The Last Crusade es un RPG 2D top-down que mezcla la estrategia por turnos con quick time events. El jugador explora el mapa, se enfrenta a enemigos, abre cofres para mejorar su arsenal y descansa en hogueras para guardar y subir de nivel.</p>
+							<p>En cada turno de combate, los dos contendientes eligen una postura. <strong>Atacar</strong> lanza QTE direccionales: cada acierto refuerza el golpe y, tras cuatro seguidos, se desbloquea un remate imparable. <strong>Defender</strong> obliga a acertar los QTE para bloquear a costa de stamina. <strong>Descansar</strong> recupera un tercio de la stamina, pero deja al personaje expuesto. Todo gira en torno a esa economía de vida y stamina: arriesgar por el combo o desgastar al rival.</p>
+							<p>Lo desarrollamos un equipo de cuatro en la Universidad San Jorge. La primera versión jugable salió en cinco días, del 14 al 18 de marzo de 2026, y en esa fase inicial ganó el premio al <strong>Mejor Juego 2D</strong> en la Gala Game of the Year de la universidad. El equipo sigue desarrollándolo: nuevas mecánicas de combate, más armas y objetos, un tutorial interactivo y, como objetivo, la publicación en una tienda digital.</p>
+							<p class="pp-note mono">Los recursos visuales y sonoros son licencias de la universidad para uso educativo; no los creó el equipo.</p>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
+						<h2 id="l2-title">Mi rol</h2>
+						<div class="pp-prose">
+							<p>En el código, mi parte son los sistemas que sostienen la progresión y la persistencia del juego. Fuera del código, participé en el diseño, el testeo y el balanceo.</p>
+						</div>
+						<ul class="checklist">
+							<li>Sistema de estadísticas y progresión: seis atributos (vida, stamina, fuerza, destreza, resistencia y suerte), experiencia y subida de nivel.</li>
+							<li>Las fórmulas numéricas del combate: daño escalado por arma y atributos, críticos por suerte, coste de stamina de atacar y bloquear, y los multiplicadores de remate, descanso y QTE.</li>
+							<li>Inventario: objetos apilables, pociones de vida y stamina, cofres y equipamiento de armas, con todos los datos en ScriptableObjects.</li>
+							<li>Hogueras: el menú para repartir puntos de atributo y guardar la partida.</li>
+							<li>Sistema de guardado en JSON: nivel, posición, atributos, inventario, arma equipada y el estado del mundo (enemigos derrotados y cofres abiertos).</li>
+							<li>Transiciones entre exploración, combate y niveles, con fundidos y una sesión de jugador que sobrevive a los cambios de escena.</li>
+							<li>Sistema de sonido: música con crossfade entre escenas y más de veinte efectos para combate, interfaz y mundo.</li>
+							<li>Montaje del nivel 3: estructura, enemigos con rutas de patrulla y teletransportes.</li>
+							<li>Diseño, testeo y balanceo de la curva de dificultad de enemigos y armas.</li>
+						</ul>
+						<!-- TODO: si quieres, concreta tus aportaciones de diseño (qué decidiste tú del combate, la progresión o los niveles) y cómo organizabais el testeo. -->
+						<div class="cordada">
+							<h3 class="cordada-title eyebrow">Equipo · 4 personas</h3>
+							<ol class="cordada-list" style="--n:2">
+								<li><span class="cordada-node" aria-hidden="true">MS</span><span class="cordada-name">Mario Sanz</span><span class="cordada-role">Progresión, inventario, guardado y sonido · Diseño y balanceo</span></li>
+								<li><span class="cordada-node" aria-hidden="true">+3</span><span class="cordada-name">Resto del equipo</span><span class="cordada-role">Combate, QTE e IA · Movimiento, mundo y niveles</span></li>
+							</ol>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l3" aria-labelledby="l3-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
+						<h2 id="l3-title">Retos técnicos</h2>
+						<div class="crux-list">
+							<article class="crux" data-reveal aria-labelledby="crux-1-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 01</span>
+									<h3 id="crux-1-title">Los números del combate</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>El triángulo atacar, defender y descansar solo funciona si los números obligan a decidir: ninguna postura puede ser siempre la mejor y cada arma tiene que sentirse distinta.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Centralicé las fórmulas en el sistema de estadísticas. El daño escala con fuerza y destreza según el arma; la suerte da probabilidad de crítico; bloquear cuesta más contra atacantes fuertes y menos con resistencia; descansar recupera un tercio de la stamina, pero triplica el daño del primer golpe recibido.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Cada turno tiene un coste que depende de la build: subir atributos en las hogueras o cambiar de arma cambia de verdad cómo se juega el combate.</dd></div>
+								</dl>
+							</article>
+							<figure class="code-block" data-reveal>
+								<figcaption>
+									<span>Fragmento real · C#</span>
+									<button class="copy-btn" type="button" data-copy="// CharacterStatsSystem.cs · coste de stamina al bloquear un golpe&#10;private int CalculateBlockCost(int attackerStrength, bool isFinisher,&#10;                               bool isResting, bool isCritical, bool isQTE)&#10;{&#10;    int cost = m_EquippedWeapon.m_BaseBlockStaminaCost;&#10;    cost += Mathf.RoundToInt(attackerStrength * 0.5f);               // golpes más fuertes cuestan más&#10;    cost -= Mathf.RoundToInt((10 + m_ResistanceLevel) * 0.4f);       // la resistencia los abarata&#10;    cost = Mathf.Max(cost, 1);&#10;&#10;    if (isFinisher) cost = Mathf.RoundToInt(cost * FINISHER_PENALTY_MULTIPLIER);&#10;    if (isResting)  cost = Mathf.RoundToInt(cost * REST_PENALTY_MULTIPLIER);&#10;    if (isCritical) cost = Mathf.RoundToInt(cost * CRITICAL_MULTIPLIER);&#10;    if (isQTE)      cost = Mathf.RoundToInt(cost * QUICK_TIME_EVENT_MULTIPLIER);&#10;    return cost;&#10;}" data-toast="Código copiado" aria-label="Copiar código">
+										<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+										<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+									</button>
+								</figcaption>
+								<pre tabindex="0" aria-label="Código de ejemplo"><code class="language-csharp"><span class="t-c">// CharacterStatsSystem.cs · coste de stamina al bloquear un golpe</span>
+<span class="t-k">private</span> <span class="t-k">int</span> CalculateBlockCost(<span class="t-k">int</span> attackerStrength, <span class="t-k">bool</span> isFinisher,
+                               <span class="t-k">bool</span> isResting, <span class="t-k">bool</span> isCritical, <span class="t-k">bool</span> isQTE)
+{
+    <span class="t-k">int</span> cost = m_EquippedWeapon.m_BaseBlockStaminaCost;
+    cost += <span class="t-t">Mathf</span>.RoundToInt(attackerStrength * <span class="t-n">0.5f</span>);               <span class="t-c">// golpes más fuertes cuestan más</span>
+    cost -= <span class="t-t">Mathf</span>.RoundToInt((<span class="t-n">10</span> + m_ResistanceLevel) * <span class="t-n">0.4f</span>);       <span class="t-c">// la resistencia los abarata</span>
+    cost = <span class="t-t">Mathf</span>.Max(cost, <span class="t-n">1</span>);
+
+    <span class="t-k">if</span> (isFinisher) cost = <span class="t-t">Mathf</span>.RoundToInt(cost * FINISHER_PENALTY_MULTIPLIER);
+    <span class="t-k">if</span> (isResting)  cost = <span class="t-t">Mathf</span>.RoundToInt(cost * REST_PENALTY_MULTIPLIER);
+    <span class="t-k">if</span> (isCritical) cost = <span class="t-t">Mathf</span>.RoundToInt(cost * CRITICAL_MULTIPLIER);
+    <span class="t-k">if</span> (isQTE)      cost = <span class="t-t">Mathf</span>.RoundToInt(cost * QUICK_TIME_EVENT_MULTIPLIER);
+    <span class="t-k">return</span> cost;
+}</code></pre>
+							</figure>
+							<figure class="pp-shot" data-reveal>
+								<div class="media">
+									<img src="../images/projects/the-last-crusade-hoguera.jpg" alt="The Last Crusade: menú de hoguera «You are resting» con el nivel 4, 10 puntos de atributo y botones de mejora para vida, stamina, fuerza, destreza, resistencia y suerte." width="1600" height="900" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Hoguera: se reparten los puntos de atributo y se guarda la partida. Interfaz y progresión son mías.</figcaption>
+							</figure>
+
+							<article class="crux" data-reveal aria-labelledby="crux-2-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 02</span>
+									<h3 id="crux-2-title">Un mundo que recuerda</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Al ir y venir entre exploración, combate y niveles, el juego tenía que recordar el estado exacto del personaje, qué enemigos habías vencido y qué cofres habías abierto.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Una sesión de jugador persistente entre escenas y un guardado en JSON que serializa atributos, inventario y arma equipada (por nombre, contra una base de datos de ScriptableObjects), además de los enemigos derrotados y los cofres abiertos.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Guardar en una hoguera y retomar la partida devuelve el mundo tal como lo dejaste: sin enemigos resucitados ni cofres que se rellenan.</dd></div>
+								</dl>
+							</article>
+							<figure class="pp-shot" data-reveal>
+								<div class="media">
+									<img src="../images/projects/the-last-crusade-cofre.jpg" alt="The Last Crusade: el héroe abre un cofre y aparece el aviso «Silver Sword»; a la izquierda, la barra rápida de inventario." width="1600" height="900" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Cofre: la Silver Sword entra en el inventario, se puede equipar y el cofre queda registrado como abierto en el guardado.</figcaption>
+							</figure>
+
+							<article class="crux" data-reveal aria-labelledby="crux-3-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 03</span>
+									<h3 id="crux-3-title">La curva de dificultad</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Tres niveles y un jefe final con enemigos cada vez más duros, en una economía donde un pequeño desajuste de stamina rompe el combate.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Jugar, medir y ajustar: hice la mayoría de los ajustes de los datos de enemigos (13 de los 19 cambios) y parte de los de armas, subiendo destreza y resistencia por tramos hasta el jefe final.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Una progresión que acompaña a la subida de nivel del jugador en las hogueras, de los primeros slimes al jefe final.</dd></div>
+								</dl>
+							</article>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
+						<h2 id="l4-title">Resultado</h2>
+						<ul class="pp-stats" data-reveal aria-label="Cifras">
+							<li><strong>5</strong><span>días hasta la primera versión jugable</span></li>
+							<li><strong>39<small>%</small></strong><span>del código C# del juego es mío (+2.000 líneas)</span></li>
+							<li><strong>95</strong><span>commits en el repositorio</span></li>
+						</ul>
+					</section>
+
+					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">05</span></p>
+						<h2 id="l5-title">Tráiler e imágenes</h2>
+						<div class="pp-video" id="tlc-trailer">
+							<video class="pp-trailer" controls preload="none" playsinline poster="../images/projects/the-last-crusade-trailer-poster.jpg" width="1280" height="720">
+								<source src="../videos/the-last-crusade-trailer.mp4" type="video/mp4" />
+								Tu navegador no puede reproducir este vídeo.
+							</video>
+						</div>
+						<div class="pp-gallery">
+							<a class="media g-item" href="../images/projects/the-last-crusade-combate.jpg" data-lightbox data-caption="Combate en la cueva: QTE direccionales y bloqueo perfecto contra un esqueleto." data-reveal style="--i:0">
+								<img src="../images/projects/the-last-crusade-combate-800.jpg" alt="Combate por turnos contra un esqueleto en una cueva, con las flechas de QTE y el aviso «Blocked!»." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/the-last-crusade-minotauro.jpg" data-lightbox data-caption="Combate contra un minotauro." data-reveal style="--i:1">
+								<img src="../images/projects/the-last-crusade-minotauro-800.jpg" alt="Combate contra un minotauro con hacha en una cueva." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/the-last-crusade-genio.jpg" data-lightbox data-caption="Combate en el castillo contra un genio." data-reveal style="--i:2">
+								<img src="../images/projects/the-last-crusade-genio-800.jpg" alt="Combate contra un genio morado en la sala de un castillo." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/the-last-crusade-castillo.jpg" data-lightbox data-caption="Exploración: el patio del castillo." data-reveal style="--i:3">
+								<img src="../images/projects/the-last-crusade-castillo-800.jpg" alt="Exploración top-down del patio de un castillo con una hoguera." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/the-last-crusade-mazmorra.jpg" data-lightbox data-caption="Exploración: la mazmorra." data-reveal style="--i:4">
+								<img src="../images/projects/the-last-crusade-mazmorra-800.jpg" alt="Exploración top-down de una mazmorra de piedra con restos de esqueletos." width="800" height="450" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<section class="pp-end" data-nav="light" aria-labelledby="pp-end-title">
+			<div class="container">
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
+				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="mineblock.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">Mineblock</span></a>
+					<a class="pp-pager-link pp-pager-next" href="anima.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">Anima</span></a>
+				</nav>
+				<p class="pp-back"><a class="more" href="../index.html#proyectos"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a proyectos</a></p>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTO (compacto) ================= -->
+		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container pp-contact-inner">
+				<div class="pp-contact-text">
+					<p class="eyebrow">Contacto</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+				</div>
+				<div class="pp-contact-actions">
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer pp-footer">
+		<div class="container footer-grid">
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>
+				<a href="#top" data-ski>Volver arriba ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+			</div>
+		</div>
+	</footer>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

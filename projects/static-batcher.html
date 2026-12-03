@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Static Batcher · Mario Sanz Sancho</title>
+	<meta name="description" content="Static Batcher: herramienta de editor para Unity que agrupa objetos en lotes estáticos con cinco modos (manual, volúmenes, proximidad, jerarquía y árbol AABB). Proyecto de Mario Sanz Sancho." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/projects/static-batcher.html" />
+	<meta property="og:title" content="Static Batcher · Mario Sanz Sancho" />
+	<meta property="og:description" content="Static Batcher: herramienta de editor para Unity que agrupa objetos en lotes estáticos con cinco modos (manual, volúmenes, proximidad, jerarquía y árbol AABB). Proyecto de Mario Sanz Sancho." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/static-batcher-portada.jpg" />
+	<meta property="og:image:width" content="967" />
+	<meta property="og:image:height" content="544" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/projects/static-batcher.html" />
+	<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="../assets/css/alpine.css" />
+	<link rel="stylesheet" href="../assets/css/project.css" />
+	<script type="module" src="../assets/js/alpine.js"></script>
+</head>
+<body data-page="project" data-biome="static-batcher" class="is-blueprint">
+
+	<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="../index.html#proyectos">Proyectos</a></li>
+					<li><a href="../index.html#herramientas" aria-current="true">Herramientas</a></li>
+					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
+					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+					<li><a href="../index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a href="../cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="menu-movil"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
+
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="../cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
+
+	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+		<symbol id="biome" viewBox="0 0 800 500"><path class="ridge-back b-r1" d="M-10,322 -4,327 5,325 16,321 25,319 34,314 48,308 63,297 74,287 83,282 90,286 97,276 102,272 109,273 120,267 127,257 134,255 145,250 159,253 177,250 189,252 197,256 208,256 221,252 229,252 240,250 252,243 261,240 269,231 275,236 284,242 291,240 300,240 307,245 314,244 322,246 330,250 338,262 344,276 352,286 362,289 367,290 372,295 380,289 385,288 392,286 400,293 407,293 414,301 425,304 439,304 446,300 455,299 469,305 480,303 490,302 499,294 506,288 511,285 518,280 524,279 535,265 544,260 551,252 560,250 570,258 578,260 586,258 593,264 605,266 614,272 628,273 640,283 646,282 651,284 658,292 665,298 671,301 680,296 688,305 693,310 700,306 708,308 714,302 722,301 727,307 731,315 737,316 744,317 753,317 760,315 770,325 780,329 787,325 796,329 804,328 810,322 L810,505 L-10,505Z"/><path class="b-r2" d="M-10,371 16,365 37,364 60,359 85,353 131,353 166,355 191,352 225,352 243,352 259,347 274,348 294,346 315,349 339,353 361,353 385,355 404,358 426,363 448,360 474,361 503,358 536,352 573,352 606,353 631,355 653,356 683,360 718,360 743,367 762,368 790,375 810,380 L810,505 L-10,505Z"/><path class="b-r3" d="M-10,426 37,428 91,432 168,432 219,432 279,432 333,431 391,431 449,427 482,426 520,426 563,425 603,425 643,428 690,431 757,432 810,428 L810,505 L-10,505Z"/><path class="b-r3" d="M240.0,375.9 L232.4,399.9 L236.0,399.9 L227.4,428.7 L252.6,428.7 L244.0,399.9 L247.6,399.9Z M239.0,428.7 h2 v7.2 h-2ZM280.0,356.1 L269.9,388.1 L274.6,388.1 L263.2,426.5 L296.8,426.5 L285.4,388.1 L290.1,388.1Z M279.0,426.5 h2 v9.6 h-2ZM320.0,364.9 L311.2,392.9 L315.3,392.9 L305.3,426.5 L334.7,426.5 L324.7,392.9 L328.8,392.9Z M319.0,426.5 h2 v8.4 h-2ZM360.0,344.7 L348.7,380.7 L354.0,380.7 L341.1,423.9 L378.9,423.9 L366.0,380.7 L371.3,380.7Z M359.0,423.9 h2 v10.8 h-2ZM400.0,334.2 L387.4,374.2 L393.3,374.2 L379.0,422.2 L421.0,422.2 L406.7,374.2 L412.6,374.2Z M399.0,422.2 h2 v12.0 h-2ZM440.0,347.5 L429.4,381.1 L434.4,381.1 L422.4,421.4 L457.6,421.4 L445.6,381.1 L450.6,381.1Z M439.0,421.4 h2 v10.1 h-2ZM480.0,358.2 L470.9,387.0 L475.2,387.0 L464.9,421.6 L495.1,421.6 L484.8,387.0 L489.1,387.0Z M479.0,421.6 h2 v8.6 h-2ZM520.0,366.5 L511.9,392.1 L515.7,392.1 L506.6,422.8 L533.4,422.8 L524.3,392.1 L528.1,392.1Z M519.0,422.8 h2 v7.7 h-2Z"/></symbol>
+		<symbol id="biome-pano" viewBox="-800 0 2400 500"><path class="ridge-back b-r1" d="M-810,322 -804,328 -796,329 -787,325 -780,329 -770,325 -760,315 -753,317 -744,317 -737,316 -731,315 -727,307 -722,301 -714,302 -708,308 -700,306 -693,310 -688,305 -680,296 -671,301 -665,298 -658,292 -651,284 -646,282 -640,283 -628,273 -614,272 -605,266 -593,264 -586,258 -578,260 -570,258 -560,250 -551,252 -544,260 -535,265 -524,279 -518,280 -511,285 -506,288 -499,294 -490,302 -480,303 -469,305 -455,299 -446,300 -439,304 -425,304 -414,301 -407,293 -400,293 -392,286 -385,288 -380,289 -372,295 -367,290 -362,289 -352,286 -344,276 -338,262 -330,250 -322,246 -314,244 -307,245 -300,240 -291,240 -284,242 -275,236 -269,231 -261,240 -252,243 -240,250 -229,252 -221,252 -208,256 -197,256 -189,252 -177,250 -159,253 -145,250 -134,255 -127,257 -120,267 -109,273 -102,272 -97,276 -90,286 -83,282 -74,287 -63,297 -48,308 -34,314 -25,319 -16,321 -5,325 5,325 16,321 25,319 34,314 48,308 63,297 74,287 83,282 90,286 97,276 102,272 109,273 120,267 127,257 134,255 145,250 159,253 177,250 189,252 197,256 208,256 221,252 229,252 240,250 252,243 261,240 269,231 275,236 284,242 291,240 300,240 307,245 314,244 322,246 330,250 338,262 344,276 352,286 362,289 367,290 372,295 380,289 385,288 392,286 400,293 407,293 414,301 425,304 439,304 446,300 455,299 469,305 480,303 490,302 499,294 506,288 511,285 518,280 524,279 535,265 544,260 551,252 560,250 570,258 578,260 586,258 593,264 605,266 614,272 628,273 640,283 646,282 651,284 658,292 665,298 671,301 680,296 688,305 693,310 700,306 708,308 714,302 722,301 727,307 731,315 737,316 744,317 753,317 760,315 770,325 780,329 787,325 796,329 804,329 813,325 820,329 830,325 840,315 847,317 856,317 863,316 869,315 873,307 878,301 886,302 892,308 900,306 907,310 912,305 920,296 929,301 935,298 942,292 949,284 954,282 960,283 972,273 986,272 995,266 1007,264 1014,258 1022,260 1030,258 1040,250 1049,252 1056,260 1065,265 1076,279 1082,280 1089,285 1094,288 1101,294 1110,302 1120,303 1131,305 1145,299 1154,300 1161,304 1175,304 1186,301 1193,293 1200,293 1208,286 1215,288 1220,289 1228,295 1233,290 1238,289 1248,286 1256,276 1262,262 1270,250 1278,246 1286,244 1293,245 1300,240 1309,240 1316,242 1325,236 1331,231 1339,240 1348,243 1360,250 1371,252 1379,252 1392,256 1403,256 1411,252 1423,250 1441,253 1455,250 1466,255 1473,257 1480,267 1491,273 1498,272 1503,276 1510,286 1517,282 1526,287 1537,297 1552,308 1566,314 1575,319 1584,321 1595,325 1604,327 1610,322 L1610,505 L-810,505Z"/><path class="b-r2" d="M-810,380 -790,375 -762,368 -743,367 -718,360 -683,360 -653,356 -631,355 -606,353 -573,352 -536,352 -503,358 -474,361 -448,360 -426,363 -404,358 -385,355 -361,353 -339,353 -315,349 -294,346 -274,348 -259,347 -243,352 -225,352 -191,352 -166,355 -131,353 -85,353 -60,359 -37,364 -16,365 16,365 37,364 60,359 85,353 131,353 166,355 191,352 225,352 243,352 259,347 274,348 294,346 315,349 339,353 361,353 385,355 404,358 426,363 448,360 474,361 503,358 536,352 573,352 606,353 631,355 653,356 683,360 718,360 743,367 762,368 790,375 810,375 838,368 857,367 882,360 917,360 947,356 969,355 994,353 1027,352 1064,352 1097,358 1126,361 1152,360 1174,363 1196,358 1215,355 1239,353 1261,353 1285,349 1306,346 1326,348 1341,347 1357,352 1375,352 1409,352 1434,355 1469,353 1515,353 1540,359 1563,364 1584,365 1610,371 L1610,505 L-810,505Z"/><path class="b-r3" d="M-810,428 -757,432 -690,431 -643,428 -603,425 -563,425 -520,426 -482,426 -449,427 -391,431 -333,431 -279,432 -219,432 -168,432 -91,432 -37,428 37,428 91,432 168,432 219,432 279,432 333,431 391,431 449,427 482,426 520,426 563,425 603,425 643,428 690,431 757,432 843,432 910,431 957,428 997,425 1037,425 1080,426 1118,426 1151,427 1209,431 1267,431 1321,432 1381,432 1432,432 1509,432 1563,428 1610,426 L1610,505 L-810,505Z"/><path class="b-r3" d="M240.0,375.9 L232.4,399.9 L236.0,399.9 L227.4,428.7 L252.6,428.7 L244.0,399.9 L247.6,399.9Z M239.0,428.7 h2 v7.2 h-2ZM280.0,356.1 L269.9,388.1 L274.6,388.1 L263.2,426.5 L296.8,426.5 L285.4,388.1 L290.1,388.1Z M279.0,426.5 h2 v9.6 h-2ZM320.0,364.9 L311.2,392.9 L315.3,392.9 L305.3,426.5 L334.7,426.5 L324.7,392.9 L328.8,392.9Z M319.0,426.5 h2 v8.4 h-2ZM360.0,344.7 L348.7,380.7 L354.0,380.7 L341.1,423.9 L378.9,423.9 L366.0,380.7 L371.3,380.7Z M359.0,423.9 h2 v10.8 h-2ZM400.0,334.2 L387.4,374.2 L393.3,374.2 L379.0,422.2 L421.0,422.2 L406.7,374.2 L412.6,374.2Z M399.0,422.2 h2 v12.0 h-2ZM440.0,347.5 L429.4,381.1 L434.4,381.1 L422.4,421.4 L457.6,421.4 L445.6,381.1 L450.6,381.1Z M439.0,421.4 h2 v10.1 h-2ZM480.0,358.2 L470.9,387.0 L475.2,387.0 L464.9,421.6 L495.1,421.6 L484.8,387.0 L489.1,387.0Z M479.0,421.6 h2 v8.6 h-2ZM520.0,366.5 L511.9,392.1 L515.7,392.1 L506.6,422.8 L533.4,422.8 L524.3,392.1 L528.1,392.1Z M519.0,422.8 h2 v7.7 h-2Z"/></symbol>
+		<filter id="pp-px" x="0" y="0" width="1" height="1"><feFlood x="4" y="4" width="2" height="2"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/></filter>
+		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
+	</svg>
+
+	<main id="contenido" tabindex="-1">
+
+		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
+			<div class="pp-hero-top">
+				<div class="pp-sky" aria-hidden="true">
+					<!-- TODO: opcional: cuando tengas portada, añádela también aquí como fondo difuminado: <img class="pp-sky-photo" src="../images/projects/static-batcher-cover.jpg" alt="" /> -->
+					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
+				</div>
+				<div class="container pp-head">
+					<nav class="pp-crumb mono" aria-label="Migas de pan">
+						<ol>
+							<li><a href="../index.html#herramientas"><span aria-hidden="true">←</span> Herramientas</a></li>
+							<li aria-current="page"><span class="sr-only">Static Batcher, </span>03</li>
+						</ol>
+					</nav>
+					<p class="eyebrow pp-eyebrow">Herramienta · Editor de Unity · 2025</p>
+					<h1 class="pp-title" id="pp-title"><span>Static Batcher</span></h1>
+				</div>
+			</div>
+			<div class="pp-rock">
+				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,63.6 20,73.4 36,62.5 52,60.3 71,70.3 89,62.9 101,65.1 116,70.9 145,76.1 162,64.2 187,64.6 199,63.3 212,60.8 232,64.9 259,60.6 277,61.2 297,59.5 323,66.5 347,68.2 363,68.5 384,66.3 400,75.0 421,67.2 444,64.1 461,68.0 479,66.6 499,71.6 529,67.3 552,68.3 570,60.6 583,61.8 607,71.6 629,66.6 646,61.8 670,64.1 691,65.8 704,62.2 728,65.2 742,65.4 767,60.8 792,68.8 821,66.0 842,64.0 855,63.1 875,63.5 890,61.6 905,66.0 919,71.1 943,74.6 955,66.8 969,65.0 995,70.0 1013,70.1 1029,72.0 1056,68.4 1080,64.4 1093,59.1 1118,58.6 1135,55.5 1162,45.6 1180,42.9 1201,39.7 1222,43.9 1241,37.0 1270,39.7 1292,31.5 1314,29.6 1341,26.2 1365,18.5 1388,20.8 1410,22.9 1435,27.7 1459,31.4 1482,30.6 1510,39.0 1530,44.0 1557,50.9 1579,53.2 1599,57.6 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,63.6 20,73.4 36,62.5 52,60.3 71,70.3 89,62.9 101,65.1 116,70.9 145,76.1 162,64.2 187,64.6 199,63.3 212,60.8 232,64.9 259,60.6 277,61.2 297,59.5 323,66.5 347,68.2 363,68.5 384,66.3 400,75.0 421,67.2 444,64.1 461,68.0 479,66.6 499,71.6 529,67.3 552,68.3 570,60.6 583,61.8 607,71.6 629,66.6 646,61.8 670,64.1 691,65.8 704,62.2 728,65.2 742,65.4 767,60.8 792,68.8 821,66.0 842,64.0 855,63.1 875,63.5 890,61.6 905,66.0 919,71.1 943,74.6 955,66.8 969,65.0 995,70.0 1013,70.1 1029,72.0 1056,68.4 1080,64.4 1093,59.1 1118,58.6 1135,55.5 1162,45.6 1180,42.9 1201,39.7 1222,43.9 1241,37.0 1270,39.7 1292,31.5 1314,29.6 1341,26.2 1365,18.5 1388,20.8 1410,22.9 1435,27.7 1459,31.4 1482,30.6 1510,39.0 1530,44.0 1557,50.9 1579,53.2 1599,57.6" /></svg>
+				<div class="container pp-lower">
+					<p class="pp-pitch">Herramienta de editor para Unity que agrupa objetos estáticos en lotes, con cinco modos: manual, por volúmenes, por proximidad, por jerarquía y con un árbol de volúmenes AABB.</p>
+					<ul class="pp-achv" aria-label="Destacado">
+						<li>Herramienta de editor</li>
+						<li>5 modos de agrupación</li>
+						<li>Unity package</li>
+					</ul>
+					<div class="pp-actions">
+						<a class="btn btn-red" href="../downloads/StaticBatcher.unitypackage" download>Descargar Unity package
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+						</a>
+						<!-- TODO: el repositorio github.com/mariosanzsancho/StaticBatching_MarioSanz es privado. Si lo haces público, añade aquí: <a class="btn btn-ghost" href="https://github.com/mariosanzsancho/StaticBatching_MarioSanz" target="_blank" rel="noopener">Repositorio (GitHub) ↗</a> -->
+					</div>
+				</div>
+				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,62 C300,45 560,64 860,39 S1380,40 1610,55 L1610,142Z" /><path d="M-10,142 L-10,74 C340,77 620,66 980,85 S1400,58 1610,65 L1610,142Z" /></svg>
+			</div>
+		</section>
+
+		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<div class="pp-main section-blueprint theme-dark" data-nav="dark">
+			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<div class="container pp-cover-wrap">
+				<figure class="media pp-cover" style="view-transition-name: p-static-batcher">
+					<img src="../images/projects/static-batcher-portada.jpg" alt="Static Batcher: la ventana de la herramienta en modo volúmenes junto a la escena de 343 cubos rodeada por el volumen." width="967" height="544" decoding="async" fetchpriority="high" />
+					<span class="brackets" aria-hidden="true"><i></i></span>
+				</figure>
+			</div>
+
+			<div class="container pp-grid">
+				<aside class="pp-side" aria-label="Ficha del proyecto">
+					<div class="inspector" data-gizmo="Inspector">
+						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> Static Batcher</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<dl class="insp-props">
+								<div><dt>Rol</dt><dd>Diseño y desarrollo completos</dd></div>
+								<div><dt>Estudio</dt><dd>Universidad San Jorge · proyecto académico<!-- TODO: asignatura / curso. --></dd></div>
+								<div><dt>Equipo</dt><dd>Individual</dd></div>
+								<div><dt>Duración</dt><dd>Dic 2024 – Ene 2025</dd></div>
+								<div><dt>Plataforma</dt><dd>Editor de Unity (EditorWindow)</dd></div>
+								<div><dt>Motor</dt><dd>Unity</dd></div>
+								<div><dt>Lenguajes</dt><dd>C#</dd></div>
+							</dl>
+						</details>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary>
+							<ul class="insp-links">
+								<li><span class="insp-key">Package</span><a class="insp-field" href="../downloads/StaticBatcher.unitypackage" download>StaticBatcher.unitypackage ↓</a></li>
+								<!-- TODO: si haces público el repositorio: <li><span class="insp-key">Repositorio</span><a class="insp-field" href="https://github.com/mariosanzsancho/StaticBatching_MarioSanz" target="_blank" rel="noopener">github.com ↗</a></li> -->
+							</ul>
+						</details>
+					</div>
+					<nav class="route" aria-label="Índice del proyecto">
+						<p class="route-title mono" aria-hidden="true">En esta página</p>
+						<ol>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
+							<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Retos técnicos</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Resultado</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">05</span><span class="route-name">En imágenes</span></a></li>
+						</ol>
+					</nav>
+				</aside>
+
+				<!-- Índice en móvil: barra fija bajo la cabecera -->
+				<nav class="pp-routebar" aria-label="Índice del proyecto">
+					<ol>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
+						<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Retos</span><span class="sr-only"> Retos técnicos</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">05</span><span class="route-short" aria-hidden="true">Galería</span><span class="sr-only"> En imágenes</span></a></li>
+					</ol>
+				</nav>
+
+				<div class="pp-content">
+					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
+						<h2 id="l1-title">El proyecto</h2>
+						<div class="pp-prose">
+							<p class="lede">Static Batcher es una herramienta para el editor de Unity que agrupa objetos estáticos en lotes para dibujarlos con muchas menos órdenes de dibujo. A diferencia del static batching automático de Unity, aquí decides tú qué se agrupa y cómo.</p>
+							<p>Cada objeto suelto es, como mínimo, un draw call. En escenas con cientos de objetos, la CPU pasa más tiempo preparando órdenes que la GPU dibujando. Combinar las mallas de varios objetos en un lote reduce ese trabajo; y, combinada con un atlas de texturas, la técnica permite agrupar incluso objetos con mallas y materiales distintos.</p>
+							<p>La herramienta es una ventana de editor con cinco modos de agrupación, visualización con gizmos, cronómetros para comparar los modos y la opción de deshacer. La desarrollé en solitario entre diciembre de 2024 y enero de 2025, y se distribuye como Unity package.</p>
+						</div>
+						<figure class="pipeline" data-reveal data-gizmo="figure.pipeline">
+							<svg class="pipeline-h" viewBox="0 0 880 164" role="img" aria-labelledby="pl-h-t pl-h-d">
+								<title id="pl-h-t">Esquema de la técnica</title>
+								<desc id="pl-h-d">1. Escena: Objetos sueltos. 2. Agrupar: 5 modos. 3. Combinar mallas: StaticBatchingUtility. 4. Dibujar: un Static Batch en lugar de un draw call por objeto.</desc>
+								<rect class="pl-box" x="0.0" y="16" width="194.5" height="132" rx="8" />
+								<text class="pl-n" x="16.0" y="44">01</text>
+								<text class="pl-label" x="16.0" y="78">Escena</text>
+								<text class="pl-sub" x="16.0" y="132">Objetos sueltos</text>
+								<path class="pl-arrow" d="M199.5,82.0 H221.5" /><path class="pl-head" d="M215.5,77.0 L223.5,82.0 L215.5,87.0Z" />
+								<rect class="pl-box" x="228.5" y="16" width="194.5" height="132" rx="8" />
+								<text class="pl-n" x="244.5" y="44">02</text>
+								<text class="pl-label" x="244.5" y="78">Agrupar</text>
+								<text class="pl-sub" x="244.5" y="132">5 modos</text>
+								<path class="pl-arrow" d="M428.0,82.0 H450.0" /><path class="pl-head" d="M444.0,77.0 L452.0,82.0 L444.0,87.0Z" />
+								<rect class="pl-box is-key" x="457.0" y="16" width="194.5" height="132" rx="8" />
+								<text class="pl-n" x="473.0" y="44">03</text>
+								<text class="pl-label" x="473.0" y="78">Combinar</text>
+								<text class="pl-label" x="473.0" y="102">mallas</text>
+								<text class="pl-sub" x="473.0" y="132">StaticBatchingUtility</text>
+								<path class="pl-arrow" d="M656.5,82.0 H678.5" /><path class="pl-head" d="M672.5,77.0 L680.5,82.0 L672.5,87.0Z" />
+								<rect class="pl-box" x="685.5" y="16" width="194.5" height="132" rx="8" />
+								<text class="pl-n" x="701.5" y="44">04</text>
+								<text class="pl-label" x="701.5" y="78">Dibujar</text>
+								<text class="pl-sub" x="701.5" y="132">Menos draw calls</text>
+							</svg>
+							<svg class="pipeline-v" viewBox="0 0 340 434" role="img" aria-labelledby="pl-v-t pl-v-d">
+								<title id="pl-v-t">Esquema de la técnica</title>
+								<desc id="pl-v-d">1. Escena: Objetos sueltos. 2. Agrupar: 5 modos. 3. Combinar mallas: StaticBatchingUtility. 4. Dibujar: un Static Batch en lugar de un draw call por objeto.</desc>
+								<rect class="pl-box" x="8" y="4" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="30">01</text>
+								<text class="pl-label" x="64" y="34">Escena</text>
+								<text class="pl-sub" x="64" y="62">Objetos sueltos</text>
+								<path class="pl-arrow" d="M170,92 V112" /><path class="pl-head" d="M165,106 L170,114 L175,106Z" />
+								<rect class="pl-box" x="8" y="118" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="144">02</text>
+								<text class="pl-label" x="64" y="148">Agrupar</text>
+								<text class="pl-sub" x="64" y="176">5 modos</text>
+								<path class="pl-arrow" d="M170,206 V226" /><path class="pl-head" d="M165,220 L170,228 L175,220Z" />
+								<rect class="pl-box is-key" x="8" y="232" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="258">03</text>
+								<text class="pl-label" x="64" y="262">Combinar mallas</text>
+								<text class="pl-sub" x="64" y="290">StaticBatchingUtility</text>
+								<path class="pl-arrow" d="M170,320 V340" /><path class="pl-head" d="M165,334 L170,342 L175,334Z" />
+								<rect class="pl-box" x="8" y="346" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="372">04</text>
+								<text class="pl-label" x="64" y="376">Dibujar</text>
+								<text class="pl-sub" x="64" y="404">Menos draw calls</text>
+							</svg>
+							<figcaption class="mono">Cómo trabaja la herramienta</figcaption>
+						</figure>
+					</section>
+
+					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
+						<h2 id="l2-title">Mi rol</h2>
+						<div class="pp-prose">
+							<p>Proyecto individual: planificación, diseño e implementación completos, desde el documento técnico hasta el paquete final.</p>
+						</div>
+						<ul class="checklist">
+							<li>Ventana de editor (EditorWindow) con una interfaz propia para cada modo.</li>
+							<li>Cinco modos de agrupación: manual, por volúmenes, por proximidad, por jerarquía y con un árbol de volúmenes AABB.</li>
+							<li>El árbol de volúmenes: subdivisión en octantes y batching por nivel del árbol.</li>
+							<li>Deshacer: la herramienta guarda las mallas originales y las restaura, y quita la marca de Batching Static.</li>
+							<li>Visualización con gizmos: líneas de cada lote y cajas de los volúmenes y del árbol.</li>
+							<li>Benchmark: cronómetros en cada modo para comparar tiempos de búsqueda y de batching.</li>
+							<li>Escena de prueba con 343 cubos y distribución como Unity package.</li>
+						</ul>
+						<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 678 / 814">
+									<img src="../images/projects/static-batcher-ventana.jpg" alt="Ventana Static Batching Tool en modo manual: botones Clear All Data y Clear Batch Data, grupos desplegables con sus cubos y botones para crear grupos y agrupar." width="678" height="814" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">La ventana de la herramienta: cada modo tiene su propio panel, con grupos desplegables y acciones a un clic.</figcaption>
+							</figure>
+					</section>
+
+					<section class="pp-sec" id="l3" aria-labelledby="l3-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
+						<h2 id="l3-title">Retos técnicos</h2>
+						<div class="crux-list">
+							<article class="crux" data-reveal aria-labelledby="crux-1-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 01</span>
+									<h3 id="crux-1-title">Cinco formas de agrupar</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Cada escena pide un criterio distinto: a veces sabes exactamente qué objetos juntar; otras, solo que lo que está cerca debería ir en el mismo lote.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Cinco modos en la misma ventana: grupos manuales; volúmenes con centro, tamaño y máximo de objetos por lote; proximidad con radio y máximo por lote; todos los hijos de un objeto; y un árbol de volúmenes.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>La misma herramienta sirve para un rincón montado a mano y para cientos de objetos repartidos por la escena.</dd></div>
+								</dl>
+							</article>
+
+							<article class="crux" data-reveal aria-labelledby="crux-2-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 02</span>
+									<h3 id="crux-2-title">Un árbol para agrupar por cercanía</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Agrupar por proximidad objeto a objeto depende de por dónde empieces y no garantiza grupos compactos.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Un árbol de volúmenes alineados con los ejes (AABB): cada caja se divide en ocho hasta que queda como mucho un objeto en cada una. Desde la ventana eliges el nivel del árbol que quieres convertir en lotes.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Grupos espacialmente compactos y un control fino del tamaño de los lotes. En la escena de prueba, el nivel raíz junta los 343 cubos en un único Static Batch.</dd></div>
+								</dl>
+							</article>
+							<figure class="code-block" data-reveal>
+								<figcaption>
+									<span>Fragmento real · C#</span>
+									<button class="copy-btn" type="button" data-copy="// StaticBatchingTool.cs · nodo del árbol de volúmenes (fragmento)&#10;public int GenerateTree(int currentLevel)&#10;{&#10;    if (Objects.Count &lt;= 1)&#10;    {&#10;        return currentLevel;              // hoja: como mucho un objeto&#10;    }&#10;&#10;    Children = new AABBTreeNode[8];&#10;    Vector3 size = Volume.size / 2;&#10;    Vector3 center = Volume.center;&#10;    Vector3[] offsets = { /* las 8 esquinas (±x, ±y, ±z) */ };&#10;&#10;    for (int i = 0; i &lt; 8; i++)&#10;    {&#10;        Vector3 childCenter = center + offsets[i] / 2;&#10;        Bounds childBounds = new Bounds(childCenter, size);&#10;        Children[i] = new AABBTreeNode(childBounds, Objects, StaticBatchingToolVar);&#10;    }&#10;&#10;    int maxLevel = currentLevel;&#10;    foreach (var child in Children)&#10;    {&#10;        maxLevel = Mathf.Max(maxLevel, child.GenerateTree(currentLevel + 1));&#10;    }&#10;    return maxLevel;&#10;}" data-toast="Código copiado" aria-label="Copiar código">
+										<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+										<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+									</button>
+								</figcaption>
+								<pre tabindex="0" aria-label="Código de ejemplo"><code class="language-csharp"><span class="t-c">// StaticBatchingTool.cs · nodo del árbol de volúmenes (fragmento)</span>
+<span class="t-k">public</span> <span class="t-k">int</span> GenerateTree(<span class="t-k">int</span> currentLevel)
+{
+    <span class="t-k">if</span> (Objects.Count &lt;= <span class="t-n">1</span>)
+    {
+        <span class="t-k">return</span> currentLevel;              <span class="t-c">// hoja: como mucho un objeto</span>
+    }
+
+    Children = <span class="t-k">new</span> <span class="t-t">AABBTreeNode</span>[<span class="t-n">8</span>];
+    <span class="t-t">Vector3</span> size = Volume.size / <span class="t-n">2</span>;
+    <span class="t-t">Vector3</span> center = Volume.center;
+    <span class="t-t">Vector3</span>[] offsets = { <span class="t-c">/* las 8 esquinas (±x, ±y, ±z) */</span> };
+
+    <span class="t-k">for</span> (<span class="t-k">int</span> i = <span class="t-n">0</span>; i &lt; <span class="t-n">8</span>; i++)
+    {
+        <span class="t-t">Vector3</span> childCenter = center + offsets[i] / <span class="t-n">2</span>;
+        <span class="t-t">Bounds</span> childBounds = <span class="t-k">new</span> <span class="t-t">Bounds</span>(childCenter, size);
+        Children[i] = <span class="t-k">new</span> <span class="t-t">AABBTreeNode</span>(childBounds, Objects, StaticBatchingToolVar);
+    }
+
+    <span class="t-k">int</span> maxLevel = currentLevel;
+    <span class="t-k">foreach</span> (<span class="t-k">var</span> child <span class="t-k">in</span> Children)
+    {
+        maxLevel = <span class="t-t">Mathf</span>.Max(maxLevel, child.GenerateTree(currentLevel + <span class="t-n">1</span>));
+    }
+    <span class="t-k">return</span> maxLevel;
+}</code></pre>
+							</figure>
+							<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 774 / 802">
+									<img src="../images/projects/static-batcher-arbol.jpg" alt="Modo árbol AABB: panel con centro y tamaño del árbol, selector de nivel y la lista de objetos por nivel; en la escena, el octree dibujado en azul sobre los cubos." width="774" height="802" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Árbol AABB: se genera el árbol, se elige el nivel y se agrupa. En azul, los volúmenes del árbol.</figcaption>
+							</figure>
+
+							<article class="crux" data-reveal aria-labelledby="crux-3-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 03</span>
+									<h3 id="crux-3-title">Deshacer sin miedo</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Combinar sustituye las mallas de los objetos: si agrupas mal, la escena queda modificada y es difícil ver qué ha pasado.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Antes de combinar, la herramienta guarda la malla original de cada objeto. «Clear Batch Data» las restaura y quita la marca de Batching Static. Los gizmos dibujan qué se ha agrupado (líneas rojas hasta el centro de cada lote) y los volúmenes (cajas azules).</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Se puede probar un modo, comprobar el resultado en el Frame Debugger y volver atrás en un clic.</dd></div>
+								</dl>
+							</article>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
+						<h2 id="l4-title">Resultado</h2>
+						<ul class="pp-stats" data-reveal aria-label="Cifras">
+							<li><strong>343</strong><span>cubos en la escena de prueba</span></li>
+							<li><strong>1</strong><span>Static Batch para todos ellos (árbol AABB)</span></li>
+							<li><strong>3<small>ms</small></strong><span>en agrupar 343 objetos (modo volúmenes)</span></li>
+						</ul>
+						<div class="bench" data-reveal>
+							<table class="bench-table">
+								<caption class="mono">Frame Debugger · escena de prueba de 343 cubos</caption>
+								<thead>
+									<tr><th scope="col">Modo</th><th scope="col">Lotes</th><th scope="col">Eventos de render</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">Sin agrupar</th><td>—</td><td>948</td></tr>
+									<tr><th scope="row">Volúmenes (máx. 100 por lote)</th><td>4</td><td>26</td></tr>
+									<tr><th scope="row">Árbol AABB (nivel raíz)</th><td>1</td><td>10</td></tr>
+								</tbody>
+							</table>
+							<div class="bench-bars" aria-hidden="true">
+								<div class="bench-bar"><span class="bench-name mono">Sin agrupar</span><span class="bench-track"><span class="bench-fill" style="--v:1"></span></span><span class="bench-val mono">948</span></div>
+								<div class="bench-bar"><span class="bench-name mono">Volúmenes</span><span class="bench-track"><span class="bench-fill" style="--v:.0274"></span></span><span class="bench-val mono">26</span></div>
+								<div class="bench-bar"><span class="bench-name mono">Árbol AABB</span><span class="bench-track"><span class="bench-fill" style="--v:.0105"></span></span><span class="bench-val mono">10</span></div>
+							</div>
+							<p class="pp-note mono">Eventos del Frame Debugger de Unity en la misma escena: sin agrupar, cada cubo se dibuja por separado en el mapa de sombras y en la pasada opaca.</p>
+						</div>
+							<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 1292 / 781">
+									<img src="../images/projects/static-batcher-benchmark.jpg" alt="Modo proximidad con radio 30: la consola muestra «Finding nearby objects around Cube (48) took 1 ms», «Batching 342 objects around Cube (48) took 0 ms» y «Total batching operation took 3 ms»." width="1292" height="781" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Benchmark: cada modo cronometra la búsqueda y el batching. Aquí, proximidad: 342 objetos agrupados en 3 ms en total.</figcaption>
+							</figure>
+
+					</section>
+
+					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">05</span></p>
+						<h2 id="l5-title">En imágenes</h2>
+						<div class="pp-gallery">
+							<a class="media g-item" href="../images/projects/static-batcher-arbol-lote.jpg" data-lightbox data-caption="Árbol AABB: el bloque entero de 343 cubos en un único Static Batch (Frame Debugger)." data-reveal style="--i:0">
+								<img src="../images/projects/static-batcher-arbol-lote-800.jpg" alt="Ventana de la herramienta en modo árbol AABB, el Frame Debugger con un único Static Batch y la escena con el octree dibujado." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/static-batcher-manual.jpg" data-lightbox data-caption="Modo manual: grupos creados a mano desde la ventana." data-reveal style="--i:1">
+								<img src="../images/projects/static-batcher-manual-800.jpg" alt="Modo manual: lista de cubos de un grupo y líneas rojas hacia el centro del lote en la escena." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/static-batcher-volumenes.jpg" data-lightbox data-caption="Modo volúmenes: una caja con centro y tamaño; se agrupa lo que queda dentro." data-reveal style="--i:2">
+								<img src="../images/projects/static-batcher-volumenes-800.jpg" alt="Modo volúmenes: caja azul alrededor de la escena de cubos y lista de objetos dentro del volumen." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/static-batcher-proximidad.jpg" data-lightbox data-caption="Modo proximidad: radio alrededor de un objeto y máximo de objetos por lote." data-reveal style="--i:3">
+								<img src="../images/projects/static-batcher-proximidad-800.jpg" alt="Modo proximidad: líneas rojas desde un cubo central a sus vecinos dentro del radio." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../images/projects/static-batcher-jerarquia.jpg" data-lightbox data-caption="Modo jerarquía: todos los hijos del objeto seleccionado." data-reveal style="--i:4">
+								<img src="../images/projects/static-batcher-jerarquia-800.jpg" alt="Modo jerarquía: los cubos hijos de un objeto agrupados, con el Frame Debugger mostrando Static Batch." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<section class="pp-end section-blueprint theme-dark" data-nav="dark" aria-labelledby="pp-end-title">
+			<div class="container">
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
+				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="adaptive-quality.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">Calidad gráfica adaptativa</span></a>
+					<a class="pp-pager-link pp-pager-next" href="exilium.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">Exilium</span></a>
+				</nav>
+				<p class="pp-back"><a class="more" href="../index.html#herramientas"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a herramientas</a></p>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTO (compacto) ================= -->
+		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container pp-contact-inner">
+				<div class="pp-contact-text">
+					<p class="eyebrow">Contacto</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+				</div>
+				<div class="pp-contact-actions">
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer pp-footer">
+		<div class="container footer-grid">
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>
+				<a href="#top" data-ski>Volver arriba ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+			</div>
+		</div>
+	</footer>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
