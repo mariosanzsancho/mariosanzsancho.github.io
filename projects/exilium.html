@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="es" class="no-js">
+<html lang="en" class="no-js">
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Exilium · Mario Sanz Sancho</title>
-	<meta name="description" content="Exilium, roguelike shooter en primera persona de Exodus Studios, próximamente en Steam. Mario Sanz Sancho: cofundador, game design y programación de las mecánicas core." />
+	<meta name="description" content="Exilium, a first-person roguelike shooter by Exodus Studios, coming soon to Steam. Mario Sanz Sancho: co-founder, game design and core mechanics programming." />
 	<meta name="theme-color" content="#0B1226" />
 	<meta property="og:type" content="article" />
-	<meta property="og:locale" content="es_ES" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale:alternate" content="es_ES" />
 	<meta property="og:url" content="https://mariosanzsancho.github.io/projects/exilium.html" />
 	<meta property="og:title" content="Exilium · Mario Sanz Sancho" />
-	<meta property="og:description" content="Exilium, roguelike shooter en primera persona de Exodus Studios, próximamente en Steam. Mario Sanz Sancho: cofundador, game design y programación de las mecánicas core." />
+	<meta property="og:description" content="Exilium, a first-person roguelike shooter by Exodus Studios, coming soon to Steam. Mario Sanz Sancho: co-founder, game design and core mechanics programming." />
 	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
 	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/exilium-portada.jpg" />
 	<meta property="og:image:width" content="1232" />
 	<meta property="og:image:height" content="692" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="canonical" href="https://mariosanzsancho.github.io/projects/exilium.html" />
+	<link rel="alternate" hreflang="en" href="https://mariosanzsancho.github.io/projects/exilium.html" />
+	<link rel="alternate" hreflang="es" href="https://mariosanzsancho.github.io/es/projects/exilium.html" />
+	<link rel="alternate" hreflang="x-default" href="https://mariosanzsancho.github.io/projects/exilium.html" />
 	<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
 	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,48 +32,48 @@
 </head>
 <body data-page="project" data-biome="exilium">
 
-	<a class="skip-link" href="#contenido">Saltar al contenido</a>
+	<a class="skip-link" href="#content">Skip to content</a>
 
 	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
 	<header class="site-header" data-theme="scene">
 		<div class="container header-inner">
-			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, back to home">
 				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
 				<span class="brand-name">Mario Sanz</span>
 			</a>
-			<nav class="main-nav" aria-label="Principal">
+			<nav class="main-nav" aria-label="Main">
 				<ul>
-					<li><a href="../index.html#proyectos" aria-current="true">Proyectos</a></li>
-					<li><a href="../index.html#herramientas">Herramientas</a></li>
-					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
-					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
-					<li><a href="../index.html#contacto">Contacto</a></li>
+					<li><a href="../index.html#projects" aria-current="true">Projects</a></li>
+					<li><a href="../index.html#tools">Tools</a></li>
+					<li><a href="../index.html#experience">Experience</a></li>
+					<li><a href="../index.html#about">About</a></li>
+					<li><a href="../index.html#contact">Contact</a></li>
 				</ul>
 			</nav>
+			<a class="lang-switch" href="../es/projects/exilium.html" hreflang="es" lang="es" data-lang-switch><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">ES</span><span class="sr-only">Español</span></a>
 			<a href="../cv.html" class="btn btn-red btn-cv">CV
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
 			</a>
-			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="menu-movil"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span><span class="sr-only">Menu</span></button>
 		</div>
 		<div class="read-progress" aria-hidden="true"></div>
 	</header>
 
 	<!-- Mobile menu sheet -->
-	<div class="mobile-menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú">
+	<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
 		<ol>
-			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
-			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
-			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
-			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
-			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+			<li><a href="../index.html#projects" style="--i:0">Projects</a></li>
+			<li><a href="../index.html#tools" style="--i:1">Tools</a></li>
+			<li><a href="../index.html#experience" style="--i:2">Experience</a></li>
+			<li><a href="../index.html#about" style="--i:3">About</a></li>
+			<li><a href="../index.html#contact" style="--i:4">Contact</a></li>
 		</ol>
 		<div class="mobile-menu-foot">
-			<a href="../cv.html" class="btn btn-red">Ver CV</a>
-			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+			<a href="../cv.html" class="btn btn-red">View CV</a> <a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
 		</div>
 	</div>
 
-	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<!-- Biome art: defined once and reused by every slot with <use href="#biome">. -->
 	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
 		<symbol id="biome" viewBox="0 0 800 500"><g class="b-stars"><circle cx="107" cy="203" r="1.2"/><circle cx="204" cy="119" r="0.8"/><circle cx="521" cy="189" r="0.5"/><circle cx="23" cy="201" r="0.8"/><circle cx="610" cy="1" r="0.8"/><circle cx="577" cy="55" r="1.3"/><circle cx="721" cy="7" r="0.4"/><circle cx="433" cy="225" r="0.8"/><circle cx="173" cy="101" r="0.4"/><circle cx="177" cy="105" r="0.9"/><circle cx="186" cy="55" r="0.6"/><circle cx="368" cy="70" r="0.4"/><circle cx="670" cy="134" r="1.0"/><circle cx="149" cy="238" r="1.3"/><circle cx="97" cy="80" r="1.1"/><circle cx="569" cy="225" r="0.8"/><circle cx="664" cy="161" r="0.7"/><circle cx="470" cy="212" r="1.2"/><circle cx="404" cy="141" r="0.4"/><circle cx="194" cy="191" r="0.8"/><circle cx="138" cy="132" r="1.1"/><circle cx="540" cy="90" r="0.8"/><circle cx="407" cy="187" r="0.9"/><circle cx="315" cy="118" r="0.4"/><circle cx="35" cy="169" r="1.4"/><circle cx="475" cy="94" r="0.6"/><circle cx="402" cy="236" r="1.2"/><circle cx="432" cy="206" r="0.6"/><circle cx="411" cy="229" r="1.0"/><circle cx="367" cy="65" r="0.9"/><circle cx="766" cy="1" r="1.2"/><circle cx="656" cy="213" r="1.1"/><circle cx="647" cy="124" r="1.0"/><circle cx="341" cy="13" r="1.3"/></g><circle cx="610" cy="150" r="46" class="b-acc" opacity=".12"/><circle cx="610" cy="150" r="18" class="b-acc" opacity=".22"/><path class="ridge-back b-r1" d="M-10,303 -5,307 0,311 7,324 14,334 18,336 22,341 29,347 35,353 43,353 54,353 60,349 67,341 74,334 81,332 86,333 91,336 94,326 98,323 101,317 104,301 109,296 113,291 116,279 119,272 124,271 128,264 134,265 139,267 146,268 151,263 155,255 160,250 168,250 177,255 184,255 190,261 204,265 215,262 223,270 234,275 248,277 265,276 277,274 287,264 300,258 310,256 325,256 338,263 347,263 355,265 363,261 373,261 383,255 397,245 408,242 424,244 432,243 442,248 453,244 463,239 475,244 487,242 503,232 520,230 523,224 527,217 532,220 536,215 540,221 545,232 551,236 557,233 562,229 568,218 572,214 576,209 581,209 586,215 592,212 600,216 606,217 612,214 617,222 620,228 629,230 635,234 640,227 648,228 654,234 662,240 671,242 676,249 682,256 690,260 695,270 700,280 703,284 706,283 710,284 713,280 716,279 719,281 721,280 724,282 728,292 731,303 734,303 737,309 740,311 743,313 747,315 750,311 754,317 757,318 759,326 762,329 764,325 768,320 771,324 776,321 779,317 783,310 789,312 794,311 798,302 801,296 806,296 810,287 L810,505 L-10,505Z"/><path class="b-r2" d="M-10,359 -3,364 4,366 10,363 17,362 26,365 33,365 39,367 45,364 54,366 62,371 70,366 80,366 92,366 102,367 115,370 125,366 138,366 147,366 154,362 164,360 175,360 189,358 204,356 216,349 229,353 239,352 250,347 260,344 272,339 281,337 292,335 300,330 315,326 326,328 333,329 343,325 354,332 369,339 383,340 396,341 407,341 416,336 422,335 429,339 438,339 445,338 455,331 467,328 475,329 488,329 495,332 503,333 513,332 520,332 532,326 540,326 552,328 563,327 572,328 579,335 589,340 599,345 610,347 620,350 625,353 631,351 639,354 645,354 649,359 652,364 656,371 662,375 667,373 674,369 681,370 688,374 694,368 703,367 710,371 719,368 724,369 730,365 737,367 745,371 751,370 756,371 763,372 768,376 774,373 780,374 784,375 790,373 794,371 799,370 805,369 810,373 L810,505 L-10,505Z"/><path class="b-r3" d="M-10,439 -6,438 -4,440 1,443 5,443 10,444 13,444 18,446 24,450 30,446 35,446 39,448 44,448 49,445 53,445 57,441 61,438 65,435 68,434 73,433 77,430 82,426 88,425 91,418 95,413 98,414 101,417 105,416 108,416 111,415 114,412 118,411 120,410 129,409 139,405 149,400 157,399 167,396 178,398 189,394 201,392 215,395 230,396 247,396 260,397 269,397 283,393 301,392 315,390 327,389 345,391 370,390 388,390 409,391 425,390 441,392 454,391 465,393 478,397 489,401 501,402 516,407 528,410 544,415 560,420 566,420 573,420 580,418 586,417 594,414 601,408 611,402 618,399 627,402 637,403 649,404 660,406 669,405 676,403 684,401 690,402 696,404 704,410 711,411 716,412 723,415 729,418 734,417 741,416 748,418 756,423 763,423 773,422 780,423 789,425 800,426 810,429 L810,505 L-10,505Z"/><circle cx="590" cy="409" r="26" class="b-acc" opacity=".18"/><circle cx="590" cy="409" r="9" class="b-acc" opacity=".35"/><circle cx="590" cy="409" r="3.2" class="b-acc"/><path class="b-r3" d="M576,413 l3,-16 l3,16Z"/></symbol>
 		<symbol id="biome-pano" viewBox="-800 0 2400 500"><g class="b-stars" transform="matrix(-1 0 0 1 0 0)"><circle cx="107" cy="203" r="1.2"/><circle cx="204" cy="119" r="0.8"/><circle cx="521" cy="189" r="0.5"/><circle cx="23" cy="201" r="0.8"/><circle cx="610" cy="1" r="0.8"/><circle cx="577" cy="55" r="1.3"/><circle cx="721" cy="7" r="0.4"/><circle cx="433" cy="225" r="0.8"/><circle cx="173" cy="101" r="0.4"/><circle cx="177" cy="105" r="0.9"/><circle cx="186" cy="55" r="0.6"/><circle cx="368" cy="70" r="0.4"/><circle cx="670" cy="134" r="1.0"/><circle cx="149" cy="238" r="1.3"/><circle cx="97" cy="80" r="1.1"/><circle cx="569" cy="225" r="0.8"/><circle cx="664" cy="161" r="0.7"/><circle cx="470" cy="212" r="1.2"/><circle cx="404" cy="141" r="0.4"/><circle cx="194" cy="191" r="0.8"/><circle cx="138" cy="132" r="1.1"/><circle cx="540" cy="90" r="0.8"/><circle cx="407" cy="187" r="0.9"/><circle cx="315" cy="118" r="0.4"/><circle cx="35" cy="169" r="1.4"/><circle cx="475" cy="94" r="0.6"/><circle cx="402" cy="236" r="1.2"/><circle cx="432" cy="206" r="0.6"/><circle cx="411" cy="229" r="1.0"/><circle cx="367" cy="65" r="0.9"/><circle cx="766" cy="1" r="1.2"/><circle cx="656" cy="213" r="1.1"/><circle cx="647" cy="124" r="1.0"/><circle cx="341" cy="13" r="1.3"/></g><g class="b-stars"><circle cx="107" cy="203" r="1.2"/><circle cx="204" cy="119" r="0.8"/><circle cx="521" cy="189" r="0.5"/><circle cx="23" cy="201" r="0.8"/><circle cx="610" cy="1" r="0.8"/><circle cx="577" cy="55" r="1.3"/><circle cx="721" cy="7" r="0.4"/><circle cx="433" cy="225" r="0.8"/><circle cx="173" cy="101" r="0.4"/><circle cx="177" cy="105" r="0.9"/><circle cx="186" cy="55" r="0.6"/><circle cx="368" cy="70" r="0.4"/><circle cx="670" cy="134" r="1.0"/><circle cx="149" cy="238" r="1.3"/><circle cx="97" cy="80" r="1.1"/><circle cx="569" cy="225" r="0.8"/><circle cx="664" cy="161" r="0.7"/><circle cx="470" cy="212" r="1.2"/><circle cx="404" cy="141" r="0.4"/><circle cx="194" cy="191" r="0.8"/><circle cx="138" cy="132" r="1.1"/><circle cx="540" cy="90" r="0.8"/><circle cx="407" cy="187" r="0.9"/><circle cx="315" cy="118" r="0.4"/><circle cx="35" cy="169" r="1.4"/><circle cx="475" cy="94" r="0.6"/><circle cx="402" cy="236" r="1.2"/><circle cx="432" cy="206" r="0.6"/><circle cx="411" cy="229" r="1.0"/><circle cx="367" cy="65" r="0.9"/><circle cx="766" cy="1" r="1.2"/><circle cx="656" cy="213" r="1.1"/><circle cx="647" cy="124" r="1.0"/><circle cx="341" cy="13" r="1.3"/></g><g class="b-stars" transform="matrix(-1 0 0 1 1600 0)"><circle cx="107" cy="203" r="1.2"/><circle cx="204" cy="119" r="0.8"/><circle cx="521" cy="189" r="0.5"/><circle cx="23" cy="201" r="0.8"/><circle cx="610" cy="1" r="0.8"/><circle cx="577" cy="55" r="1.3"/><circle cx="721" cy="7" r="0.4"/><circle cx="433" cy="225" r="0.8"/><circle cx="173" cy="101" r="0.4"/><circle cx="177" cy="105" r="0.9"/><circle cx="186" cy="55" r="0.6"/><circle cx="368" cy="70" r="0.4"/><circle cx="670" cy="134" r="1.0"/><circle cx="149" cy="238" r="1.3"/><circle cx="97" cy="80" r="1.1"/><circle cx="569" cy="225" r="0.8"/><circle cx="664" cy="161" r="0.7"/><circle cx="470" cy="212" r="1.2"/><circle cx="404" cy="141" r="0.4"/><circle cx="194" cy="191" r="0.8"/><circle cx="138" cy="132" r="1.1"/><circle cx="540" cy="90" r="0.8"/><circle cx="407" cy="187" r="0.9"/><circle cx="315" cy="118" r="0.4"/><circle cx="35" cy="169" r="1.4"/><circle cx="475" cy="94" r="0.6"/><circle cx="402" cy="236" r="1.2"/><circle cx="432" cy="206" r="0.6"/><circle cx="411" cy="229" r="1.0"/><circle cx="367" cy="65" r="0.9"/><circle cx="766" cy="1" r="1.2"/><circle cx="656" cy="213" r="1.1"/><circle cx="647" cy="124" r="1.0"/><circle cx="341" cy="13" r="1.3"/></g><circle cx="610" cy="150" r="46" class="b-acc" opacity=".12"/><circle cx="610" cy="150" r="18" class="b-acc" opacity=".22"/><path class="ridge-back b-r1" d="M-810,287 -806,296 -801,296 -798,302 -794,311 -789,312 -783,310 -779,317 -776,321 -771,324 -768,320 -764,325 -762,329 -759,326 -757,318 -754,317 -750,311 -747,315 -743,313 -740,311 -737,309 -734,303 -731,303 -728,292 -724,282 -721,280 -719,281 -716,279 -713,280 -710,284 -706,283 -703,284 -700,280 -695,270 -690,260 -682,256 -676,249 -671,242 -662,240 -654,234 -648,228 -640,227 -635,234 -629,230 -620,228 -617,222 -612,214 -606,217 -600,216 -592,212 -586,215 -581,209 -576,209 -572,214 -568,218 -562,229 -557,233 -551,236 -545,232 -540,221 -536,215 -532,220 -527,217 -523,224 -520,230 -503,232 -487,242 -475,244 -463,239 -453,244 -442,248 -432,243 -424,244 -408,242 -397,245 -383,255 -373,261 -363,261 -355,265 -347,263 -338,263 -325,256 -310,256 -300,258 -287,264 -277,274 -265,276 -248,277 -234,275 -223,270 -215,262 -204,265 -190,261 -184,255 -177,255 -168,250 -160,250 -155,255 -151,263 -146,268 -139,267 -134,265 -128,264 -124,271 -119,272 -116,279 -113,291 -109,296 -104,301 -101,317 -98,323 -94,326 -91,336 -86,333 -81,332 -74,334 -67,341 -60,349 -54,353 -43,353 -35,353 -29,347 -22,341 -18,336 -14,334 -7,324 0,311 7,324 14,334 18,336 22,341 29,347 35,353 43,353 54,353 60,349 67,341 74,334 81,332 86,333 91,336 94,326 98,323 101,317 104,301 109,296 113,291 116,279 119,272 124,271 128,264 134,265 139,267 146,268 151,263 155,255 160,250 168,250 177,255 184,255 190,261 204,265 215,262 223,270 234,275 248,277 265,276 277,274 287,264 300,258 310,256 325,256 338,263 347,263 355,265 363,261 373,261 383,255 397,245 408,242 424,244 432,243 442,248 453,244 463,239 475,244 487,242 503,232 520,230 523,224 527,217 532,220 536,215 540,221 545,232 551,236 557,233 562,229 568,218 572,214 576,209 581,209 586,215 592,212 600,216 606,217 612,214 617,222 620,228 629,230 635,234 640,227 648,228 654,234 662,240 671,242 676,249 682,256 690,260 695,270 700,280 703,284 706,283 710,284 713,280 716,279 719,281 721,280 724,282 728,292 731,303 734,303 737,309 740,311 743,313 747,315 750,311 754,317 757,318 759,326 762,329 764,325 768,320 771,324 776,321 779,317 783,310 789,312 794,311 798,302 802,302 806,311 811,312 817,310 821,317 824,321 829,324 832,320 836,325 838,329 841,326 843,318 846,317 850,311 853,315 857,313 860,311 863,309 866,303 869,303 872,292 876,282 879,280 881,281 884,279 887,280 890,284 894,283 897,284 900,280 905,270 910,260 918,256 924,249 929,242 938,240 946,234 952,228 960,227 965,234 971,230 980,228 983,222 988,214 994,217 1000,216 1008,212 1014,215 1019,209 1024,209 1028,214 1032,218 1038,229 1043,233 1049,236 1055,232 1060,221 1064,215 1068,220 1073,217 1077,224 1080,230 1097,232 1113,242 1125,244 1137,239 1147,244 1158,248 1168,243 1176,244 1192,242 1203,245 1217,255 1227,261 1237,261 1245,265 1253,263 1262,263 1275,256 1290,256 1300,258 1313,264 1323,274 1335,276 1352,277 1366,275 1377,270 1385,262 1396,265 1410,261 1416,255 1423,255 1432,250 1440,250 1445,255 1449,263 1454,268 1461,267 1466,265 1472,264 1476,271 1481,272 1484,279 1487,291 1491,296 1496,301 1499,317 1502,323 1506,326 1509,336 1514,333 1519,332 1526,334 1533,341 1540,349 1546,353 1557,353 1565,353 1571,347 1578,341 1582,336 1586,334 1593,324 1600,311 1605,307 1610,303 L1610,505 L-810,505Z"/><path class="b-r2" d="M-810,373 -805,369 -799,370 -794,371 -790,373 -784,375 -780,374 -774,373 -768,376 -763,372 -756,371 -751,370 -745,371 -737,367 -730,365 -724,369 -719,368 -710,371 -703,367 -694,368 -688,374 -681,370 -674,369 -667,373 -662,375 -656,371 -652,364 -649,359 -645,354 -639,354 -631,351 -625,353 -620,350 -610,347 -599,345 -589,340 -579,335 -572,328 -563,327 -552,328 -540,326 -532,326 -520,332 -513,332 -503,333 -495,332 -488,329 -475,329 -467,328 -455,331 -445,338 -438,339 -429,339 -422,335 -416,336 -407,341 -396,341 -383,340 -369,339 -354,332 -343,325 -333,329 -326,328 -315,326 -300,330 -292,335 -281,337 -272,339 -260,344 -250,347 -239,352 -229,353 -216,349 -204,356 -189,358 -175,360 -164,360 -154,362 -147,366 -138,366 -125,366 -115,370 -102,367 -92,366 -80,366 -70,366 -62,371 -54,366 -45,364 -39,367 -33,365 -26,365 -17,362 -10,363 -4,366 4,366 10,363 17,362 26,365 33,365 39,367 45,364 54,366 62,371 70,366 80,366 92,366 102,367 115,370 125,366 138,366 147,366 154,362 164,360 175,360 189,358 204,356 216,349 229,353 239,352 250,347 260,344 272,339 281,337 292,335 300,330 315,326 326,328 333,329 343,325 354,332 369,339 383,340 396,341 407,341 416,336 422,335 429,339 438,339 445,338 455,331 467,328 475,329 488,329 495,332 503,333 513,332 520,332 532,326 540,326 552,328 563,327 572,328 579,335 589,340 599,345 610,347 620,350 625,353 631,351 639,354 645,354 649,359 652,364 656,371 662,375 667,373 674,369 681,370 688,374 694,368 703,367 710,371 719,368 724,369 730,365 737,367 745,371 751,370 756,371 763,372 768,376 774,373 780,374 784,375 790,373 794,371 799,370 801,370 806,371 810,373 816,375 820,374 826,373 832,376 837,372 844,371 849,370 855,371 863,367 870,365 876,369 881,368 890,371 897,367 906,368 912,374 919,370 926,369 933,373 938,375 944,371 948,364 951,359 955,354 961,354 969,351 975,353 980,350 990,347 1001,345 1011,340 1021,335 1028,328 1037,327 1048,328 1060,326 1068,326 1080,332 1087,332 1097,333 1105,332 1112,329 1125,329 1133,328 1145,331 1155,338 1162,339 1171,339 1178,335 1184,336 1193,341 1204,341 1217,340 1231,339 1246,332 1257,325 1267,329 1274,328 1285,326 1300,330 1308,335 1319,337 1328,339 1340,344 1350,347 1361,352 1371,353 1384,349 1396,356 1411,358 1425,360 1436,360 1446,362 1453,366 1462,366 1475,366 1485,370 1498,367 1508,366 1520,366 1530,366 1538,371 1546,366 1555,364 1561,367 1567,365 1574,365 1583,362 1590,363 1596,366 1603,364 1610,359 L1610,505 L-810,505Z"/><path class="b-r3" d="M-810,429 -800,426 -789,425 -780,423 -773,422 -763,423 -756,423 -748,418 -741,416 -734,417 -729,418 -723,415 -716,412 -711,411 -704,410 -696,404 -690,402 -684,401 -676,403 -669,405 -660,406 -649,404 -637,403 -627,402 -618,399 -611,402 -601,408 -594,414 -586,417 -580,418 -573,420 -566,420 -560,420 -544,415 -528,410 -516,407 -501,402 -489,401 -478,397 -465,393 -454,391 -441,392 -425,390 -409,391 -388,390 -370,390 -345,391 -327,389 -315,390 -301,392 -283,393 -269,397 -260,397 -247,396 -230,396 -215,395 -201,392 -189,394 -178,398 -167,396 -157,399 -149,400 -139,405 -129,409 -120,410 -118,411 -114,412 -111,415 -108,416 -105,416 -101,417 -98,414 -95,413 -91,418 -88,425 -82,426 -77,430 -73,433 -68,434 -65,435 -61,438 -57,441 -53,445 -49,445 -44,448 -39,448 -35,446 -30,446 -24,450 -18,446 -13,444 -10,444 -5,443 -1,443 1,443 5,443 10,444 13,444 18,446 24,450 30,446 35,446 39,448 44,448 49,445 53,445 57,441 61,438 65,435 68,434 73,433 77,430 82,426 88,425 91,418 95,413 98,414 101,417 105,416 108,416 111,415 114,412 118,411 120,410 129,409 139,405 149,400 157,399 167,396 178,398 189,394 201,392 215,395 230,396 247,396 260,397 269,397 283,393 301,392 315,390 327,389 345,391 370,390 388,390 409,391 425,390 441,392 454,391 465,393 478,397 489,401 501,402 516,407 528,410 544,415 560,420 566,420 573,420 580,418 586,417 594,414 601,408 611,402 618,399 627,402 637,403 649,404 660,406 669,405 676,403 684,401 690,402 696,404 704,410 711,411 716,412 723,415 729,418 734,417 741,416 748,418 756,423 763,423 773,422 780,423 789,425 800,426 811,425 820,423 827,422 837,423 844,423 852,418 859,416 866,417 871,418 877,415 884,412 889,411 896,410 904,404 910,402 916,401 924,403 931,405 940,406 951,404 963,403 973,402 982,399 989,402 999,408 1006,414 1014,417 1020,418 1027,420 1034,420 1040,420 1056,415 1072,410 1084,407 1099,402 1111,401 1122,397 1135,393 1146,391 1159,392 1175,390 1191,391 1212,390 1230,390 1255,391 1273,389 1285,390 1299,392 1317,393 1331,397 1340,397 1353,396 1370,396 1385,395 1399,392 1411,394 1422,398 1433,396 1443,399 1451,400 1461,405 1471,409 1480,410 1482,411 1486,412 1489,415 1492,416 1495,416 1499,417 1502,414 1505,413 1509,418 1512,425 1518,426 1523,430 1527,433 1532,434 1535,435 1539,438 1543,441 1547,445 1551,445 1556,448 1561,448 1565,446 1570,446 1576,450 1582,446 1587,444 1590,444 1595,443 1599,443 1604,440 1606,438 1610,439 L1610,505 L-810,505Z"/><circle cx="590" cy="409" r="26" class="b-acc" opacity=".18"/><circle cx="590" cy="409" r="9" class="b-acc" opacity=".35"/><circle cx="590" cy="409" r="3.2" class="b-acc"/><path class="b-r3" d="M576,413 l3,-16 l3,16Z"/></symbol>
@@ -77,9 +81,9 @@
 		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
 	</svg>
 
-	<main id="contenido" tabindex="-1">
+	<main id="content" tabindex="-1">
 
-		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<!-- ================= HERO · poster (biome sky + ridge covering the foot of the title) ================= -->
 		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
 			<div class="pp-hero-top">
 				<div class="pp-sky" aria-hidden="true">
@@ -87,198 +91,196 @@
 					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
 				</div>
 				<div class="container pp-head">
-					<nav class="pp-crumb mono" aria-label="Migas de pan">
+					<nav class="pp-crumb mono" aria-label="Breadcrumb">
 						<ol>
-							<li><a href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a></li>
+							<li><a href="../index.html#projects"><span aria-hidden="true">←</span> Projects</a></li>
 							<li aria-current="page"><span class="sr-only">Exilium, </span>01</li>
 						</ol>
 					</nav>
-					<p class="eyebrow pp-eyebrow">Juego · PC · 2022–2025</p>
+					<p class="eyebrow pp-eyebrow">Game · PC · 2022–2025</p>
 					<h1 class="pp-title" id="pp-title"><span>Exilium</span></h1>
 				</div>
 			</div>
 			<div class="pp-rock">
 				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,70.1 10,68.9 26,68.8 52,61.0 66,70.0 78,77.8 102,70.5 114,65.7 130,59.8 150,65.7 172,68.3 195,65.4 225,75.3 250,66.0 267,62.8 287,69.1 316,68.9 332,73.0 361,65.0 385,68.3 398,68.6 424,60.8 438,60.8 453,64.9 468,66.7 492,61.2 508,65.0 534,66.3 550,67.8 573,65.5 589,65.1 607,60.6 621,63.7 644,63.7 673,66.0 701,60.0 729,66.6 744,73.1 760,78.1 783,67.6 795,71.5 820,67.9 843,62.3 868,57.5 890,68.7 907,71.1 919,65.2 932,61.1 955,58.8 983,71.2 1007,67.3 1020,63.6 1044,66.5 1068,64.3 1085,63.8 1107,64.1 1133,60.8 1161,52.0 1189,50.1 1215,47.9 1239,39.7 1262,31.7 1292,34.8 1311,31.8 1330,26.3 1356,19.7 1377,21.5 1398,29.4 1414,23.5 1438,24.2 1467,33.9 1495,38.0 1510,43.2 1539,50.1 1561,46.4 1582,58.2 1607,62.5 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,70.1 10,68.9 26,68.8 52,61.0 66,70.0 78,77.8 102,70.5 114,65.7 130,59.8 150,65.7 172,68.3 195,65.4 225,75.3 250,66.0 267,62.8 287,69.1 316,68.9 332,73.0 361,65.0 385,68.3 398,68.6 424,60.8 438,60.8 453,64.9 468,66.7 492,61.2 508,65.0 534,66.3 550,67.8 573,65.5 589,65.1 607,60.6 621,63.7 644,63.7 673,66.0 701,60.0 729,66.6 744,73.1 760,78.1 783,67.6 795,71.5 820,67.9 843,62.3 868,57.5 890,68.7 907,71.1 919,65.2 932,61.1 955,58.8 983,71.2 1007,67.3 1020,63.6 1044,66.5 1068,64.3 1085,63.8 1107,64.1 1133,60.8 1161,52.0 1189,50.1 1215,47.9 1239,39.7 1262,31.7 1292,34.8 1311,31.8 1330,26.3 1356,19.7 1377,21.5 1398,29.4 1414,23.5 1438,24.2 1467,33.9 1495,38.0 1510,43.2 1539,50.1 1561,46.4 1582,58.2 1607,62.5" /></svg>
 				<div class="container pp-lower">
-					<p class="pp-pitch">Roguelike shooter en primera persona, rápido y frenético: docenas de armas, objetos que se combinan en sinergias y un mundo procedural distinto en cada partida.</p>
-					<ul class="pp-achv" aria-label="Destacado">
-						<li>Cofundador · Exodus Studios</li>
-						<li>Próximamente en Steam</li>
+					<p class="pp-pitch">A fast, frantic first-person roguelike shooter: dozens of weapons, items that stack into synergies and a procedural world that changes every run.</p>
+					<ul class="pp-achv" aria-label="Highlights">
+						<li>Co-founder · Exodus Studios</li>
+						<li>Coming soon to Steam</li>
 						<li>IndieDev Day</li>
 					</ul>
 					<div class="pp-actions">
-						<a class="btn btn-red" href="https://store.steampowered.com/app/2508720/EXILIUM/" target="_blank" rel="noopener">Ver en Steam
+						<a class="btn btn-red" href="https://store.steampowered.com/app/2508720/EXILIUM/" target="_blank" rel="noopener">View on Steam
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
 						</a>
-						<a class="btn btn-ghost" href="#exilium-trailer">Ver tráiler</a>
+						<a class="btn btn-ghost" href="#exilium-trailer">Watch trailer</a>
 					</div>
 				</div>
 				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,53 C300,38 560,67 860,51 S1380,31 1610,48 L1610,142Z" /><path d="M-10,142 L-10,77 C340,89 620,57 980,78 S1400,61 1610,77 L1610,142Z" /></svg>
 			</div>
 		</section>
 
-		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<!-- ================= BODY · project sheet (Inspector) + 5 sections ================= -->
 		<div class="pp-main" data-nav="light">
 			<div class="contours" aria-hidden="true"></div>
-			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<!-- 16:9 cover (shares its view-transition-name with the card on the home page) -->
 			<div class="container pp-cover-wrap">
 				<figure class="media pp-cover" style="view-transition-name: p-exilium">
-					<img src="../images/projects/exilium-portada.jpg" alt="Exilium: la protagonista, con chaqueta morada y una mano robótica, junto al logotipo del juego sobre una ciudad nocturna." width="1232" height="692" decoding="async" fetchpriority="high" />
+					<img src="../images/projects/exilium-portada.jpg" alt="Exilium: the protagonist, in a purple jacket and with a robotic hand, next to the game's logo over a city at night." width="1232" height="692" decoding="async" fetchpriority="high" />
 					<span class="brackets" aria-hidden="true"><i></i></span>
 				</figure>
 			</div>
 
 			<div class="container pp-grid">
-				<aside class="pp-side" aria-label="Ficha del proyecto">
+				<aside class="pp-side" aria-label="Project sheet">
 					<div class="inspector" data-gizmo="Inspector">
 						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> Exilium</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
 						<details class="insp-fold" open>
-							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Project</summary>
 							<dl class="insp-props">
-								<div><dt>Rol</dt><dd>Cofundador · Game Designer &amp; Developer</dd></div>
-								<div><dt>Género</dt><dd>Roguelike shooter (FPS)</dd></div>
-								<div><dt>Estudio</dt><dd>Exodus Studios · Zaragoza</dd></div>
-								<div><dt>Equipo</dt><dd>Multidisciplinar<!-- TODO: nº de personas y perfiles del equipo (p. ej. «6 · 2 prog., 2 arte, 1 audio, 1 QA»). --></dd></div>
-								<div><dt>Duración</dt><dd>Oct 2022 – Feb 2025</dd></div>
-								<div><dt>Plataforma</dt><dd>PC (Windows) · Steam, próximamente</dd></div>
-								<div><dt>Motor</dt><dd>Unity</dd></div>
-								<div><dt>Lenguajes</dt><dd>C#</dd></div>
+								<div><dt>Role</dt><dd>Co-founder · Game Designer &amp; Developer</dd></div>
+								<div><dt>Genre</dt><dd>Roguelike shooter (FPS)</dd></div>
+								<div><dt>Studio</dt><dd>Exodus Studios · Zaragoza</dd></div>
+								<div><dt>Team</dt><dd>Multidisciplinary<!-- TODO: team size and profiles (e.g. "6 · 2 programmers, 2 art, 1 audio, 1 QA"). --></dd></div>
+								<div><dt>Duration</dt><dd>Oct 2022 – Feb 2025</dd></div>
+								<div><dt>Platform</dt><dd>PC (Windows) · Steam, coming soon</dd></div>
+								<div><dt>Engine</dt><dd>Unity</dd></div>
+								<div><dt>Languages</dt><dd>C#</dd></div>
 							</dl>
 						</details>
 						<details class="insp-fold" open>
-							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Links</summary>
 							<ul class="insp-links">
 								<li><span class="insp-key">Steam</span><a class="insp-field" href="https://store.steampowered.com/app/2508720/EXILIUM/" target="_blank" rel="noopener">store.steampowered.com ↗</a></li>
-								<li><span class="insp-key">Tráiler</span><a class="insp-field" href="#exilium-trailer">Ver aquí ↓</a></li>
+								<li><span class="insp-key">Trailer</span><a class="insp-field" href="#exilium-trailer">Watch here ↓</a></li>
 							</ul>
 						</details>
-						<!-- TODO: si hay entrevista o nota de prensa de IndieDev Day, añádela como otra fila de «Enlaces». -->
+						<!-- TODO: if there is an IndieDev Day interview or press note, add it as another row under "Links". -->
 					</div>
-					<nav class="route" aria-label="Índice del proyecto">
-						<p class="route-title mono" aria-hidden="true">En esta página</p>
+					<nav class="route" aria-label="Project contents">
+						<p class="route-title mono" aria-hidden="true">On this page</p>
 						<ol>
-							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
-							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
-							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Resultado</span></a></li>
-							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Tráiler e imágenes</span></a></li>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">The project</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">My role</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Outcome</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Trailer and images</span></a></li>
 						</ol>
 					</nav>
 				</aside>
 
-				<!-- Índice en móvil: barra fija bajo la cabecera -->
-				<nav class="pp-routebar" aria-label="Índice del proyecto">
+				<!-- Mobile contents: sticky bar under the header -->
+				<nav class="pp-routebar" aria-label="Project contents">
 					<ol>
-						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
-						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
-						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
-						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Galería</span><span class="sr-only"> Tráiler e imágenes</span></a></li>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Project</span><span class="sr-only"> The project</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Role</span><span class="sr-only"> My role</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Outcome</span><span class="sr-only"> Outcome</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Gallery</span><span class="sr-only"> Trailer and images</span></a></li>
 					</ol>
 				</nav>
 
 				<div class="pp-content">
 					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
 						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
-						<h2 id="l1-title">El proyecto</h2>
+						<h2 id="l1-title">The project</h2>
 						<div class="pp-prose">
-							<p class="lede">Exilium es un roguelike shooter en primera persona para PC: rápido, frenético y distinto en cada partida. Lo desarrollamos en Exodus Studios, el estudio de Zaragoza que cofundé en 2022, y ya tiene su página en Steam como próximo lanzamiento.</p>
-							<p>En un futuro distópico en el que la Tierra se ha sumido en el caos, te abres paso entre lo que queda de la humanidad con docenas de armas. Por el camino acumulas objetos que se combinan en sinergias y mejoras de movilidad para moverte de formas muy distintas. El mapa, los objetos y las armas cambian cada vez que empiezas de nuevo.</p>
-							<p>Hasta febrero de 2025 dirigí su desarrollo técnico y creativo: programé las mecánicas core, llevé el game design y gestioné la producción del proyecto.</p>
+							<p class="lede">Exilium is a first-person roguelike shooter for PC: fast, frantic and different every run. We developed it at Exodus Studios, the Zaragoza studio I co-founded in 2022, and it already has its Steam page as an upcoming release.</p>
+							<p>In a dystopian future where Earth has fallen into chaos, you fight your way through what is left of humanity with dozens of weapons. Along the way you collect items that combine into synergies and mobility upgrades that let you move in very different ways. The map, the items and the weapons change every time you start over.</p>
+							<p>Until February 2025 I led its technical and creative development: I programmed the core mechanics, owned the game design and managed the project's production.</p>
 						</div>
 					</section>
 					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
 						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
-						<h2 id="l2-title">Mi rol</h2>
+						<h2 id="l2-title">My role</h2>
 						<ul class="checklist">
-							<li>Cofundación de Exodus Studios y dirección técnica y creativa de Exilium.</li>
-							<li>Programación de las mecánicas core del juego.</li>
+							<li>Co-founded Exodus Studios and led Exilium's technical and creative direction.</li>
+							<li>Programmed the game's core mechanics.</li>
 							<li>Game design.</li>
-							<li>Gestión de la producción y liderazgo de equipos multidisciplinares.</li>
-							<li>Portavoz del estudio en IndieDev Day: entrevistas con prensa y medios.</li>
+							<li>Production management and leadership of multidisciplinary teams.</li>
+							<li>Studio spokesperson at IndieDev Day: press and media interviews.</li>
 						</ul>
-						<!-- TODO: ejemplos concretos: qué mecánicas programaste, qué decisiones de diseño tomaste, cómo organizabas la producción (sprints, herramientas…). -->
-						<!-- TODO: composición del equipo. Rellena el bloque de equipo de abajo (iniciales, nombre o perfil, rol) y quita la clase «todo-block» para publicarla. -->
-						<div class="cordada todo-block" data-todo="Equipo · composición">
-							<h3 class="cordada-title eyebrow">Equipo</h3>
+						<!-- TODO: concrete examples: which mechanics you programmed, which design decisions you made, how you organized production (sprints, tools…). -->
+						<!-- TODO: team composition. Fill in the team block below (initials, name or profile, role) and remove the "todo-block" class to publish it. -->
+						<div class="cordada todo-block" data-todo="Team · composition">
+							<h3 class="cordada-title eyebrow">Team</h3>
 							<ol class="cordada-list" style="--n:3">
-								<li><span class="cordada-node" aria-hidden="true">MS</span><span class="cordada-name">Mario Sanz</span><span class="cordada-role">Tu rol</span></li>
-								<li><span class="cordada-node" aria-hidden="true">?</span><span class="cordada-name">Perfil</span><span class="cordada-role">Rol</span></li>
-								<li><span class="cordada-node" aria-hidden="true">?</span><span class="cordada-name">Perfil</span><span class="cordada-role">Rol</span></li>
+								<li><span class="cordada-node" aria-hidden="true">MS</span><span class="cordada-name">Mario Sanz</span><span class="cordada-role">Your role</span></li>
+								<li><span class="cordada-node" aria-hidden="true">?</span><span class="cordada-name">Profile</span><span class="cordada-role">Role</span></li>
+								<li><span class="cordada-node" aria-hidden="true">?</span><span class="cordada-name">Profile</span><span class="cordada-role">Role</span></li>
 							</ol>
 						</div>
 					</section>
-					<!-- TODO: sección «Retos técnicos» oculta hasta que tenga contenido real: quita la clase «todo-block», añádela al índice (.route y .pp-routebar) y renumera los largos L1…Ln. -->
-					<section class="pp-sec todo-block" data-todo="Sección oculta · Retos técnicos" id="l3" aria-labelledby="l3-title">
+					<!-- TODO: "Technical challenges" section hidden until it has real content: remove the "todo-block" class, add it to the contents (.route and .pp-routebar) and renumber the sections L1…Ln. -->
+					<section class="pp-sec todo-block" data-todo="Hidden section · Technical challenges" id="l3" aria-labelledby="l3-title">
 						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">··</span></p>
-						<h2 id="l3-title">Retos técnicos</h2>
+						<h2 id="l3-title">Technical challenges</h2>
 						<div class="crux-list">
-							<article class="crux todo-block" data-todo="Reto · borrador" aria-labelledby="crux-1-title">
+							<article class="crux todo-block" data-todo="Challenge · draft" aria-labelledby="crux-1-title">
 								<header class="crux-head">
-									<span class="crux-no mono">Reto 01</span>
-									<h3 id="crux-1-title">Tres frentes a la vez</h3>
+									<span class="crux-no mono">Challenge 01</span>
+									<h3 id="crux-1-title">Three fronts at once</h3>
 								</header>
 								<dl class="crux-rows">
-									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Como cofundador, tenía que sostener a la vez la parte técnica, la creativa y la producción del juego.</dd></div>
-									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Programé las mecánicas core, llevé el game design y gestioné la producción liderando equipos multidisciplinares.</dd></div>
-									<!-- TODO: resultado de este reto (mejor con una cifra): <div class="crux-row crux-row--r"><dt>Resultado</dt><dd>…</dd></div> -->
+									<div class="crux-row crux-row--p"><dt>Problem</dt><dd>As a co-founder, I had to carry the technical side, the creative side and the production of the game at the same time.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solution</dt><dd>I programmed the core mechanics, owned the game design and managed production while leading multidisciplinary teams.</dd></div>
+									<!-- TODO: outcome of this challenge (ideally with a number): <div class="crux-row crux-row--r"><dt>Outcome</dt><dd>…</dd></div> -->
 								</dl>
 							</article>
-							<!-- TODO: un reto técnico concreto de Exilium (un sistema de gameplay, una herramienta interna, un problema de rendimiento…) con su Problema / Solución / Resultado y, si puedes, un fragmento de código. Copia la plantilla de abajo (visible solo en Modo dev) y quítale la clase «todo-block». -->
-							<article class="crux todo-block" data-todo="Reto · plantilla">
+							<!-- TODO: a concrete technical challenge from Exilium (a gameplay system, an internal tool, a performance problem…) with its Problem / Solution / Outcome and, if you can, a code snippet. Copy the template below (visible only in dev mode) and remove its "todo-block" class. -->
+							<article class="crux todo-block" data-todo="Challenge · template">
 								<header class="crux-head">
-									<span class="crux-no mono">Reto 02</span>
-									<h3>Título del reto</h3>
+									<span class="crux-no mono">Challenge 02</span>
+									<h3>Challenge title</h3>
 								</header>
 								<dl class="crux-rows">
-									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Qué había que resolver.</dd></div>
-									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Cómo lo resolviste (y por qué así).</dd></div>
-									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Qué se consiguió, mejor con una cifra.</dd></div>
+									<div class="crux-row crux-row--p"><dt>Problem</dt><dd>What needed solving.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solution</dt><dd>How you solved it (and why that way).</dd></div>
+									<div class="crux-row crux-row--r"><dt>Outcome</dt><dd>What was achieved, ideally with a number.</dd></div>
 								</dl>
 							</article>
 						</div>
 					</section>
 					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
 						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
-						<h2 id="l4-title">Resultado</h2>
+						<h2 id="l4-title">Outcome</h2>
 						<a class="store-card" href="https://store.steampowered.com/app/2508720/EXILIUM/" target="_blank" rel="noopener" data-reveal>
 							<img class="store-art" src="../images/projects/exilium-capsule.jpg" alt="" width="616" height="353" loading="lazy" decoding="async" />
 							<span class="store-body">
-								<span class="store-kicker mono">Steam · Próximamente</span>
-								<span class="store-name">EXILIUM</span>
-								<span class="store-meta">Exodus Studios · Acción, indie · Roguelike FPS · Un jugador</span>
+								<span class="store-kicker mono">Steam · Coming soon</span> <span class="store-name">EXILIUM</span> <span class="store-meta">Exodus Studios · Action, indie · Roguelike FPS · Single-player</span>
 							</span>
-							<span class="store-cta">Ver en Steam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+							<span class="store-cta">View on Steam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
 						</a>
-						<!-- TODO: cifras reales si las hay: wishlists, jugadores de la demo, premios, eventos, notas de prensa… Cifras grandes (solo reales): <ul class="pp-stats" aria-label="Cifras"><li><strong>+10K</strong><span>jugadores</span></li></ul> al principio de esta sección. -->
+						<!-- TODO: real numbers if there are any: wishlists, demo players, awards, events, press… Big numbers (real ones only): <ul class="pp-stats" aria-label="Numbers"><li><strong>10K+</strong><span>players</span></li></ul> at the start of this section. -->
 					</section>
 					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
 						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
-						<h2 id="l5-title">Tráiler e imágenes</h2>
+						<h2 id="l5-title">Trailer and images</h2>
 						<div class="pp-video" id="exilium-trailer">
 							<video class="pp-trailer" controls preload="none" playsinline poster="../images/projects/exilium-trailer-poster.jpg" width="1280" height="720">
 								<source src="../videos/exilium-trailer.mp4" type="video/mp4" />
-								Tu navegador no puede reproducir este vídeo.
+								Your browser can't play this video.
 							</video>
 						</div>
-						<p class="pp-note mono" style="margin-top:10px">Teaser tráiler: una versión temprana del juego, con alrededor de un 10&nbsp;% del contenido final (mapas, arte, enemigos, armas y mejoras).</p>
+						<p class="pp-note mono" style="margin-top:10px">Teaser trailer: an early version of the game, with around 10% of the final content (maps, art, enemies, weapons and upgrades).</p>
 						<div class="pp-gallery" style="margin-top:18px">
-							<a class="media g-item" href="../images/projects/exilium-trono.jpg" data-lightbox data-caption="Uno de los escenarios: una figura en un trono de cables rodeada de hologramas." data-reveal style="--i:0">
-								<img src="../images/projects/exilium-trono-800.jpg" alt="Figura con armadura roja sentada en un trono metálico rodeado de cables azules y caras holográficas." width="800" height="450" loading="lazy" decoding="async" />
+							<a class="media g-item" href="../images/projects/exilium-trono.jpg" data-lightbox data-caption="One of the levels: a figure on a throne of cables surrounded by holograms." data-reveal style="--i:0">
+								<img src="../images/projects/exilium-trono-800.jpg" alt="A figure in red armour seated on a metal throne surrounded by blue cables and holographic faces." width="800" height="450" loading="lazy" decoding="async" />
 								<span class="brackets" aria-hidden="true"><i></i></span>
 							</a>
-							<a class="media g-item" href="../images/projects/exilium-arma.jpg" data-lightbox data-caption="Recogida de munición en primera persona." data-reveal style="--i:1">
-								<img src="../images/projects/exilium-arma-800.jpg" alt="Vista en primera persona con un arma dorada y morada frente a tres cargadores flotantes en una sala con paredes hexagonales." width="800" height="450" loading="lazy" decoding="async" />
+							<a class="media g-item" href="../images/projects/exilium-arma.jpg" data-lightbox data-caption="Picking up ammo in first person." data-reveal style="--i:1">
+								<img src="../images/projects/exilium-arma-800.jpg" alt="First-person view with a gold and purple weapon in front of three floating magazines in a room with hexagonal walls." width="800" height="450" loading="lazy" decoding="async" />
 								<span class="brackets" aria-hidden="true"><i></i></span>
 							</a>
-							<a class="media g-item" href="../images/projects/exilium-tienda.jpg" data-lightbox data-caption="La Zephyr Store, con su cartel de neón." data-reveal style="--i:2">
-								<img src="../images/projects/exilium-tienda-800.jpg" alt="Fachada de una tienda con el cartel de neón amarillo «Zephyr Store» y una puerta iluminada." width="800" height="450" loading="lazy" decoding="async" />
+							<a class="media g-item" href="../images/projects/exilium-tienda.jpg" data-lightbox data-caption="The Zephyr Store, with its neon sign." data-reveal style="--i:2">
+								<img src="../images/projects/exilium-tienda-800.jpg" alt="Shop front with the yellow neon &quot;Zephyr Store&quot; sign and a lit doorway." width="800" height="450" loading="lazy" decoding="async" />
 								<span class="brackets" aria-hidden="true"><i></i></span>
 							</a>
-							<a class="media g-item" href="../images/projects/exilium-callejon.jpg" data-lightbox data-caption="Callejones de una ciudad en ruinas." data-reveal style="--i:3">
-								<img src="../images/projects/exilium-callejon-800.jpg" alt="Callejón nocturno con una furgoneta morada, barricadas y puertas metálicas." width="800" height="450" loading="lazy" decoding="async" />
+							<a class="media g-item" href="../images/projects/exilium-callejon.jpg" data-lightbox data-caption="Alleys of a ruined city." data-reveal style="--i:3">
+								<img src="../images/projects/exilium-callejon-800.jpg" alt="Alley at night with a purple van, barricades and metal doors." width="800" height="450" loading="lazy" decoding="async" />
 								<span class="brackets" aria-hidden="true"><i></i></span>
 							</a>
-							<a class="media g-item" href="../images/projects/exilium-combate.jpg" data-lightbox data-caption="Combate en primera persona contra drones y enemigos armados." data-reveal style="--i:4">
-								<img src="../images/projects/exilium-combate-800.jpg" alt="Exilium: combate en primera persona con un rifle de mira azul contra un enemigo y drones rojos en una calle nocturna." width="800" height="450" loading="lazy" decoding="async" />
+							<a class="media g-item" href="../images/projects/exilium-combate.jpg" data-lightbox data-caption="First-person combat against drones and armed enemies." data-reveal style="--i:4">
+								<img src="../images/projects/exilium-combate-800.jpg" alt="Exilium: first-person combat with a blue-scoped rifle against an enemy and red drones on a street at night." width="800" height="450" loading="lazy" decoding="async" />
 								<span class="brackets" aria-hidden="true"><i></i></span>
 							</a>
 						</div>
@@ -287,41 +289,40 @@
 			</div>
 		</div>
 
-		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<!-- ================= END OF PAGE · yellow signs (Wanderweg) ================= -->
 		<section class="pp-end" data-nav="light" aria-labelledby="pp-end-title">
 			<div class="container">
-				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
-				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
-					<a class="pp-pager-link pp-pager-prev" href="static-batcher.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">Static Batcher</span></a>
-					<a class="pp-pager-link pp-pager-next" href="mineblock.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">Mineblock</span></a>
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">More projects</h2>
+				<nav class="pp-pager" aria-label="Other projects" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="static-batcher.html"><span class="pp-pager-dir mono">← Previous</span><span class="pp-pager-name">Static Batcher</span></a> <a class="pp-pager-link pp-pager-next" href="mineblock.html"><span class="pp-pager-dir mono">Next →</span><span class="pp-pager-name">Mineblock</span></a>
 				</nav>
-				<p class="pp-back"><a class="more" href="../index.html#proyectos"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a proyectos</a></p>
+				<p class="pp-back"><a class="more" href="../index.html#projects"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to projects</a></p>
 			</div>
 		</section>
 
-		<!-- ================= CONTACTO (compacto) ================= -->
+		<!-- ================= CONTACT (compact) ================= -->
 		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
 			<div class="ridge-edge" aria-hidden="true"></div>
 			<div class="container pp-contact-inner">
 				<div class="pp-contact-text">
-					<p class="eyebrow">Contacto</p>
-					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+					<p class="eyebrow">Contact</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">Would this kind of work fit your team?</span> <span class="pp-contact-a">Let's talk.</span></h2>
 				</div>
 				<div class="pp-contact-actions">
 					<div class="email-row">
 						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
-						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copied" aria-label="Copy email">
 							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
 							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
 						</button>
 					</div>
 					<div class="contact-actions">
-						<a href="../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="../cv.html" class="btn btn-red">View CV</a>
 						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
 						</a>
 					</div>
-					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+					<p class="contact-phone mono">or by phone: <a href="tel:+34665611647">+34 665 611 647</a></p>
 				</div>
 			</div>
 		</section>
@@ -330,12 +331,12 @@
 	<!-- ================= FOOTER ================= -->
 	<footer class="site-footer pp-footer">
 		<div class="container footer-grid">
-			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
-			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Handmade with HTML, CSS and JS, no frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="The site adjusts its effects to your device's performance, like my thesis">Adaptive quality: <span data-tier-label>HIGH</span></a></div>
 			<div>
-				<a href="#top" data-ski>Volver arriba ↑</a>
-				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
-				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+				<a href="#top" data-ski>Back to top ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pause animations</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · dev mode</button>
 			</div>
 		</div>
 	</footer>

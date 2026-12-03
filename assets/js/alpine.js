@@ -15,6 +15,23 @@ const store = {
 	set(key, value, area = localStorage) { try { area.setItem(key, value); } catch { /* private mode */ } },
 };
 
+/* ---------------------------------------------------------------- UI strings (English by default; /es/ pages have lang="es") */
+const LANG = (root.lang || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+const T = {
+	en: {
+		copied: 'Copied', pause: 'Pause animations', resume: 'Resume animations',
+		tiers: { alta: 'HIGH', media: 'MEDIUM', baja: 'LOW' },
+		dev: 'Dev mode', devStats: 'STATS · DEV MODE', devClose: 'Close dev mode', particles: 'Particles', quality: 'Quality',
+		wire: 'Matterhorn wireframe', prev: 'Previous', next: 'Next', close: 'Close', video: 'Video',
+	},
+	es: {
+		copied: 'Copiado', pause: 'Pausar animaciones', resume: 'Reanudar animaciones',
+		tiers: { alta: 'ALTA', media: 'MEDIA', baja: 'BAJA' },
+		dev: 'Modo dev', devStats: 'STATS · MODO DEV', devClose: 'Cerrar modo dev', particles: 'Partículas', quality: 'Calidad',
+		wire: 'Wireframe del Cervino', prev: 'Anterior', next: 'Siguiente', close: 'Cerrar', video: 'Vídeo',
+	},
+}[LANG];
+
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -403,7 +420,7 @@ if (pitchItems.length && 'IntersectionObserver' in window) {
 
 /* ---------------------------------------------------------------- mobile menu */
 const burger = $('.nav-burger');
-const menu = $('#menu-movil');
+const menu = $('#mobile-menu');
 if (burger && menu) {
 	const focusables = () => [burger, ...$$('a, button', menu)];
 	const setOpen = (open) => {
@@ -454,20 +471,34 @@ $$('[data-copy]').forEach((btn) => {
 		}
 		if (ok) {
 			btn.classList.add('is-done');
-			showToast(btn.dataset.toast || 'Copiado');
+			showToast(btn.dataset.toast || T.copied);
 			setTimeout(() => btn.classList.remove('is-done'), 2400);
 		}
 	});
 });
 
-/* ---------------------------------------------------------------- "Volver arriba": eased scroll back to the top */
+/* ---------------------------------------------------------------- language switch: land on the section being read */
+// Section ids of the home page are translated (#projects ↔ #proyectos); project pages share theirs (#l1…#l5).
+const HASH_ES = { home: 'inicio', projects: 'proyectos', tools: 'herramientas', experience: 'trayectoria', about: 'sobre-mi', contact: 'contacto' };
+const HASH_EN = Object.fromEntries(Object.entries(HASH_ES).map(([en, es]) => [es, en]));
+$$('[data-lang-switch]').forEach((a) => {
+	a.addEventListener('click', () => {
+		const current = $('[data-route][aria-current="true"]')?.dataset.route || (state.scrollY > state.vh * .5 ? lastSpy : '');
+		const id = location.hash.slice(1) || current;
+		if (!id) return;
+		const map = LANG === 'en' ? HASH_ES : HASH_EN;
+		a.hash = map[id] || id;
+	});
+});
+
+/* ---------------------------------------------------------------- "Back to top": eased scroll back to the top */
 // A timed scroll (≈1.2–2.2 s, eased); native smooth scroll is too abrupt over ~9.000 px.
 $$('[data-ski]').forEach((a) => {
 	a.addEventListener('click', (e) => {
 		e.preventDefault();
 		const done = () => {
 			root.style.scrollBehavior = '';
-			$('#contenido')?.focus({ preventScroll: true });
+			$('#content')?.focus({ preventScroll: true });
 		};
 		const from = window.scrollY;
 		if (!motionOK() || from === 0) {
@@ -496,7 +527,7 @@ function applyPause() {
 	$$('svg').forEach((s) => { try { state.paused ? s.pauseAnimations() : s.unpauseAnimations(); } catch { /* no SMIL */ } });
 	if (pauseBtn) {
 		pauseBtn.setAttribute('aria-pressed', String(state.paused));
-		pauseBtn.textContent = state.paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+		pauseBtn.textContent = state.paused ? T.resume : T.pause;
 	}
 	canvas?._sync?.();
 	document.dispatchEvent(new CustomEvent('hornli:motion', { detail: { paused: state.paused } }));
@@ -518,7 +549,7 @@ const tierLabel = $$('[data-tier-label]');
 function setTier(t) {
 	state.tier = t;
 	root.dataset.tier = t;
-	tierLabel.forEach((el) => { el.textContent = t.toUpperCase(); });
+	tierLabel.forEach((el) => { el.textContent = T.tiers[t]; });
 	canvas?._sync?.();
 }
 // Fed with real frame deltas by whatever is animating (the hero canvas). It keeps its own average from
@@ -561,18 +592,18 @@ function setDev(on) {
 	if (on && !devPanel) {
 		devPanel = document.createElement('aside');
 		devPanel.className = 'dev-panel';
-		devPanel.setAttribute('aria-label', 'Modo dev');
+		devPanel.setAttribute('aria-label', T.dev);
 		devPanel.innerHTML = `
-			<header><span>STATS · MODO DEV</span><button type="button" aria-label="Cerrar modo dev">✕</button></header>
+			<header><span>${T.devStats}</span><button type="button" aria-label="${T.devClose}">✕</button></header>
 			<dl>
 				<div><dt>FPS</dt><dd data-d="fps">–</dd></div>
 				<div><dt>Frame</dt><dd data-d="ms">–</dd></div>
 				<div><dt>DPR</dt><dd data-d="dpr">–</dd></div>
-				<div><dt>Partículas</dt><dd data-d="parts">–</dd></div>
-				<div><dt>Calidad</dt><dd data-d="tier">–</dd></div>
+				<div><dt>${T.particles}</dt><dd data-d="parts">–</dd></div>
+				<div><dt>${T.quality}</dt><dd data-d="tier">–</dd></div>
 				<div><dt>Viewport</dt><dd data-d="vp">–</dd></div>
 			</dl>
-			<label><input type="checkbox" data-wire /> Wireframe del Cervino</label>`;
+			<label><input type="checkbox" data-wire /> ${T.wire}</label>`;
 		document.body.append(devPanel);
 		$('button', devPanel).addEventListener('click', () => setDev(false));
 		$('[data-wire]', devPanel).addEventListener('change', (e) => document.body.classList.toggle('wireframe', e.target.checked));
@@ -591,7 +622,7 @@ function setDev(on) {
 			d('ms').textContent = `${state.frameMs.toFixed(1)} ms`;
 			d('dpr').textContent = (window.devicePixelRatio || 1).toFixed(2);
 			d('parts').textContent = String(state.particles);
-			d('tier').textContent = (root.dataset.tier || 'alta').toUpperCase();
+			d('tier').textContent = T.tiers[root.dataset.tier || 'alta'];
 			d('vp').textContent = `${state.vw}×${state.vh}`;
 		}, 250);
 	}
@@ -633,7 +664,7 @@ const lightboxLinks = $$('[data-lightbox]');
 if (lightboxLinks.length) {
 	const dlg = document.createElement('dialog');
 	dlg.className = 'lightbox';
-	dlg.innerHTML = '<figure><img alt="" /><figcaption></figcaption></figure><button type="button" class="lb-prev" aria-label="Anterior">←</button><button type="button" class="lb-next" aria-label="Siguiente">→</button><button type="button" class="lb-close" aria-label="Cerrar">✕</button>';
+	dlg.innerHTML = `<figure><img alt="" /><figcaption></figcaption></figure><button type="button" class="lb-prev" aria-label="${T.prev}">←</button><button type="button" class="lb-next" aria-label="${T.next}">→</button><button type="button" class="lb-close" aria-label="${T.close}">✕</button>`;
 	document.body.append(dlg);
 	const img = $('img', dlg);
 	const cap = $('figcaption', dlg);
@@ -661,7 +692,7 @@ $$('[data-yt]').forEach((btn) => {
 	btn.addEventListener('click', () => {
 		const iframe = document.createElement('iframe');
 		iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&rel=0`;
-		iframe.title = btn.dataset.title || 'Vídeo';
+		iframe.title = btn.dataset.title || T.video;
 		iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
 		iframe.allowFullscreen = true;
 		iframe.className = 'yt-frame';

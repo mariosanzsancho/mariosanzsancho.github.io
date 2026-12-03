@@ -321,6 +321,28 @@ h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; }
 
 .site-header .btn-cv { min-height: 40px; height: 40px; padding: 0 18px; }
 
+/* Language switch: the other language's code, before the CV button (English is the default, Spanish lives in /es/) */
+.lang-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 40px;
+	margin-right: -8px;
+	padding: 0 13px 0 11px;
+	border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+	border-radius: 999px;
+	font-family: var(--font-mono);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	white-space: nowrap;
+	opacity: .9;
+	transition: opacity .2s var(--ease-out), background-color .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+.lang-switch svg { width: 16px; height: 16px; flex: none; }
+.lang-switch:hover, .lang-switch:focus-visible { opacity: 1; border-color: currentColor; background: rgb(245 244 239 / .08); }
+.site-header[data-theme="light"] .lang-switch:hover, .site-header[data-theme="light"] .lang-switch:focus-visible { background: rgb(16 21 29 / .05); }
+
 .nav-burger {
 	display: none;
 	width: 44px;
@@ -360,6 +382,7 @@ h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; }
 	.main-nav { display: none; }
 	.nav-burger { display: block; }
 	.site-header .btn-cv { min-height: 38px; height: 38px; padding: 0 14px; font-size: 14px; }
+	.lang-switch { height: 38px; padding: 0 10px 0 9px; margin-right: -12px; }
 	.read-progress { display: block; }
 }
 
@@ -611,7 +634,7 @@ body.menu-open .site-header::before { opacity: 0; }
 	mask: url("../img/ridge-edge.svg") bottom center / 100% 100% no-repeat;
 }
 .ridge-edge.flip { transform: scaleX(-1); }
-#proyectos, #herramientas { padding-bottom: calc(var(--section-pad) + clamp(56px, 8vw, 120px)); }
+#projects, #tools, #proyectos, #herramientas { padding-bottom: calc(var(--section-pad) + clamp(56px, 8vw, 120px)); }
 
 /* =========================================================== 7. Hero scene */
 .hero {

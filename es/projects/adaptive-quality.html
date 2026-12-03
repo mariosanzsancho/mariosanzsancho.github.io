@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Calidad gráfica adaptativa · Mario Sanz Sancho</title>
+	<meta name="description" content="Sistema de calidad adaptativa para Unity: mide qué recurso limita cada fotograma y ajusta solo la palanca que lo ataca. TFG de Mario Sanz Sancho, integrado en un juego de Kraken Empire: un 31,9 % menos de fotogramas bajo 60 FPS." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:locale:alternate" content="en_US" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/es/projects/adaptive-quality.html" />
+	<meta property="og:title" content="Calidad gráfica adaptativa · Mario Sanz Sancho" />
+	<meta property="og:description" content="Sistema de calidad adaptativa para Unity: mide qué recurso limita cada fotograma y ajusta solo la palanca que lo ataca. TFG de Mario Sanz Sancho, integrado en un juego de Kraken Empire: un 31,9 % menos de fotogramas bajo 60 FPS." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/adaptive-quality-juego.jpg" />
+	<meta property="og:image:width" content="1661" />
+	<meta property="og:image:height" content="931" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/es/projects/adaptive-quality.html" />
+	<link rel="alternate" hreflang="en" href="https://mariosanzsancho.github.io/projects/adaptive-quality.html" />
+	<link rel="alternate" hreflang="es" href="https://mariosanzsancho.github.io/es/projects/adaptive-quality.html" />
+	<link rel="alternate" hreflang="x-default" href="https://mariosanzsancho.github.io/projects/adaptive-quality.html" />
+	<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="../../assets/css/alpine.css" />
+	<link rel="stylesheet" href="../../assets/css/project.css" />
+	<script type="module" src="../../assets/js/alpine.js"></script>
+</head>
+<body data-page="project" data-biome="adaptive-quality" class="is-blueprint">
+
+	<a class="skip-link" href="#content">Saltar al contenido</a>
+
+	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="../index.html#proyectos">Proyectos</a></li>
+					<li><a href="../index.html#herramientas" aria-current="true">Herramientas</a></li>
+					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
+					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+					<li><a href="../index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a class="lang-switch" href="../../projects/adaptive-quality.html" hreflang="en" lang="en" data-lang-switch><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">EN</span><span class="sr-only">English</span></a>
+			<a href="../../cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
+
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="../../cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
+
+	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+		<symbol id="biome" viewBox="0 0 800 500"><path class="ridge-back b-r1" d="M-10,339 12,344 28,341 42,337 53,331 75,338 92,340 116,341 145,342 170,336 195,337 231,335 256,331 278,335 296,336 313,342 336,340 365,339 405,332 435,329 471,325 514,326 544,330 588,337 620,338 638,337 659,329 688,333 708,330 729,330 749,332 783,328 810,330 L810,505 L-10,505Z"/><path d="M0,250 H800" class="b-budget"/><path d="M0,300 L0,300 L20,313 L40,323 L60,326 L80,322 L100,311 L120,297 L140,284 L160,276 L180,274 L200,280 L220,291 L240,305 L260,318 L280,325 L300,325 L320,318 L340,306 L360,292 L380,281 L400,334 L420,276 L440,204 L460,217 L480,230 L500,241 L520,246 L540,243 L560,234 L580,221 L600,207 L620,197 L640,194 L660,198 L680,208 L700,222 L720,235 L740,244 L760,246 L780,241 L800,229" class="b-graph"/><path class="b-r2" d="M-10,396 29,401 57,410 79,413 102,419 122,423 138,425 165,423 188,425 206,426 224,425 242,421 262,418 276,422 295,424 318,428 340,428 374,428 408,427 448,430 493,435 523,434 546,437 569,435 595,431 626,430 649,425 690,425 723,421 744,414 767,410 788,404 810,397 L810,505 L-10,505Z"/><path class="b-r3" d="M-10,435 12,434 39,430 69,427 100,427 121,425 139,425 168,424 193,422 222,425 256,426 282,426 316,426 348,426 382,426 433,425 477,425 491,427 508,429 528,428 549,427 573,427 599,427 626,429 645,428 670,429 694,429 718,428 737,430 754,430 771,432 791,434 810,436 L810,505 L-10,505Z"/></symbol>
+		<symbol id="biome-pano" viewBox="-800 0 2400 500"><path class="ridge-back b-r1" d="M-810,330 -783,328 -749,332 -729,330 -708,330 -688,333 -659,329 -638,337 -620,338 -588,337 -544,330 -514,326 -471,325 -435,329 -405,332 -365,339 -336,340 -313,342 -296,336 -278,335 -256,331 -231,335 -195,337 -170,336 -145,342 -116,341 -92,340 -75,338 -53,331 -42,337 -28,341 -12,344 12,344 28,341 42,337 53,331 75,338 92,340 116,341 145,342 170,336 195,337 231,335 256,331 278,335 296,336 313,342 336,340 365,339 405,332 435,329 471,325 514,326 544,330 588,337 620,338 638,337 659,329 688,333 708,330 729,330 749,332 783,328 817,328 851,332 871,330 892,330 912,333 941,329 962,337 980,338 1012,337 1056,330 1086,326 1129,325 1165,329 1195,332 1235,339 1264,340 1287,342 1304,336 1322,335 1344,331 1369,335 1405,337 1430,336 1455,342 1484,341 1508,340 1525,338 1547,331 1558,337 1572,341 1588,344 1610,339 L1610,505 L-810,505Z"/><path d="M-800,250 H1600" class="b-budget"/><path d="M0,300 L0,300 L20,313 L40,323 L60,326 L80,322 L100,311 L120,297 L140,284 L160,276 L180,274 L200,280 L220,291 L240,305 L260,318 L280,325 L300,325 L320,318 L340,306 L360,292 L380,281 L400,334 L420,276 L440,204 L460,217 L480,230 L500,241 L520,246 L540,243 L560,234 L580,221 L600,207 L620,197 L640,194 L660,198 L680,208 L700,222 L720,235 L740,244 L760,246 L780,241 L800,229" class="b-graph"/><path class="b-r2" d="M-810,397 -788,404 -767,410 -744,414 -723,421 -690,425 -649,425 -626,430 -595,431 -569,435 -546,437 -523,434 -493,435 -448,430 -408,427 -374,428 -340,428 -318,428 -295,424 -276,422 -262,418 -242,421 -224,425 -206,426 -188,425 -165,423 -138,425 -122,423 -102,419 -79,413 -57,410 -29,401 29,401 57,410 79,413 102,419 122,423 138,425 165,423 188,425 206,426 224,425 242,421 262,418 276,422 295,424 318,428 340,428 374,428 408,427 448,430 493,435 523,434 546,437 569,435 595,431 626,430 649,425 690,425 723,421 744,414 767,410 788,404 812,404 833,410 856,414 877,421 910,425 951,425 974,430 1005,431 1031,435 1054,437 1077,434 1107,435 1152,430 1192,427 1226,428 1260,428 1282,428 1305,424 1324,422 1338,418 1358,421 1376,425 1394,426 1412,425 1435,423 1462,425 1478,423 1498,419 1521,413 1543,410 1571,401 1610,396 L1610,505 L-810,505Z"/><path class="b-r3" d="M-810,436 -791,434 -771,432 -754,430 -737,430 -718,428 -694,429 -670,429 -645,428 -626,429 -599,427 -573,427 -549,427 -528,428 -508,429 -491,427 -477,425 -433,425 -382,426 -348,426 -316,426 -282,426 -256,426 -222,425 -193,422 -168,424 -139,425 -121,425 -100,427 -69,427 -39,430 -12,434 12,434 39,430 69,427 100,427 121,425 139,425 168,424 193,422 222,425 256,426 282,426 316,426 348,426 382,426 433,425 477,425 491,427 508,429 528,428 549,427 573,427 599,427 626,429 645,428 670,429 694,429 718,428 737,430 754,430 771,432 791,434 809,434 829,432 846,430 863,430 882,428 906,429 930,429 955,428 974,429 1001,427 1027,427 1051,427 1072,428 1092,429 1109,427 1123,425 1167,425 1218,426 1252,426 1284,426 1318,426 1344,426 1378,425 1407,422 1432,424 1461,425 1479,425 1500,427 1531,427 1561,430 1588,434 1610,435 L1610,505 L-810,505Z"/></symbol>
+		<filter id="pp-px" x="0" y="0" width="1" height="1"><feFlood x="4" y="4" width="2" height="2"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/></filter>
+		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
+	</svg>
+
+	<main id="content" tabindex="-1">
+
+		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
+			<div class="pp-hero-top">
+				<div class="pp-sky" aria-hidden="true">
+					<img class="pp-sky-photo" src="../../images/projects/adaptive-quality-juego-800.jpg" alt="" width="800" height="448" decoding="async" />
+					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
+				</div>
+				<div class="container pp-head">
+					<nav class="pp-crumb mono" aria-label="Migas de pan">
+						<ol>
+							<li><a href="../index.html#herramientas"><span aria-hidden="true">←</span> Herramientas</a></li>
+							<li aria-current="page"><span class="sr-only">Calidad gráfica adaptativa, </span>02</li>
+						</ol>
+					</nav>
+					<p class="eyebrow pp-eyebrow">TFG · Diseño y Desarrollo de Videojuegos · 2026</p>
+					<h1 class="pp-title" id="pp-title"><span>Calidad gráfica adaptativa</span></h1>
+				</div>
+			</div>
+			<div class="pp-rock">
+				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,70.7 9,73.9 33,73.2 45,62.0 65,57.2 83,64.4 95,70.8 120,61.6 139,61.6 165,70.0 194,63.5 213,66.9 225,70.6 237,72.4 260,71.9 279,65.3 302,59.3 324,69.6 343,70.1 356,73.5 386,76.9 401,70.3 418,66.7 441,71.0 467,71.5 491,69.4 515,64.9 532,70.9 554,74.6 566,72.0 593,72.4 606,69.8 620,73.7 650,70.8 673,73.2 701,64.6 723,67.1 753,65.3 768,58.2 796,55.8 822,63.1 849,66.1 876,72.1 893,68.1 906,69.3 918,70.2 931,68.5 954,63.7 970,67.7 1000,58.4 1024,60.2 1042,66.3 1065,62.2 1086,58.6 1109,47.0 1124,47.7 1145,46.5 1167,50.9 1183,52.4 1201,46.8 1226,40.1 1248,33.2 1264,34.8 1286,31.4 1298,26.2 1321,29.6 1344,23.9 1366,23.5 1391,32.4 1419,27.4 1438,28.6 1451,29.5 1477,38.2 1506,35.8 1527,41.8 1549,47.1 1566,53.1 1593,49.3 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,70.7 9,73.9 33,73.2 45,62.0 65,57.2 83,64.4 95,70.8 120,61.6 139,61.6 165,70.0 194,63.5 213,66.9 225,70.6 237,72.4 260,71.9 279,65.3 302,59.3 324,69.6 343,70.1 356,73.5 386,76.9 401,70.3 418,66.7 441,71.0 467,71.5 491,69.4 515,64.9 532,70.9 554,74.6 566,72.0 593,72.4 606,69.8 620,73.7 650,70.8 673,73.2 701,64.6 723,67.1 753,65.3 768,58.2 796,55.8 822,63.1 849,66.1 876,72.1 893,68.1 906,69.3 918,70.2 931,68.5 954,63.7 970,67.7 1000,58.4 1024,60.2 1042,66.3 1065,62.2 1086,58.6 1109,47.0 1124,47.7 1145,46.5 1167,50.9 1183,52.4 1201,46.8 1226,40.1 1248,33.2 1264,34.8 1286,31.4 1298,26.2 1321,29.6 1344,23.9 1366,23.5 1391,32.4 1419,27.4 1438,28.6 1451,29.5 1477,38.2 1506,35.8 1527,41.8 1549,47.1 1566,53.1 1593,49.3" /></svg>
+				<div class="container pp-lower">
+					<p class="pp-pitch">Un sistema para Unity que mide qué recurso limita cada fotograma y ajusta solo la palanca que ataca ese cuello de botella. Integrado en un juego comercial de Kraken Empire: un 31,9&nbsp;% menos de fotogramas por debajo de 60 FPS.</p>
+					<ul class="pp-achv" aria-label="Destacado">
+						<li>Trabajo de Fin de Grado</li>
+						<li>−31,9&nbsp;% fotogramas bajo 60 FPS</li>
+						<li>Unity 6 · URP · C#</li>
+					</ul>
+					<div class="pp-actions">
+						<a class="btn btn-red" href="#l4">Ver resultados</a>
+						<!-- TODO: si publicas el código en GitHub, añade aquí: <a class="btn btn-ghost" href="../URL" target="_blank" rel="noopener">Repositorio (GitHub) ↗</a> -->
+					</div>
+					<!-- La memoria del TFG (PDF) no se publica: sus anexos incluyen firmas y datos personales. -->
+				</div>
+				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,64 C300,45 560,72 860,42 S1380,42 1610,55 L1610,142Z" /><path d="M-10,142 L-10,82 C340,80 620,68 980,85 S1400,66 1610,68 L1610,142Z" /></svg>
+			</div>
+		</section>
+
+		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<div class="pp-main section-blueprint theme-dark" data-nav="dark">
+			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<div class="container pp-cover-wrap">
+				<figure class="media pp-cover" style="view-transition-name: p-adaptive-quality">
+					<img src="../../images/projects/adaptive-quality-juego.jpg" alt="Calidad gráfica adaptativa: el sistema en ejecución dentro de un juego de estrategia, con su capa de diagnóstico en la esquina superior izquierda." width="1661" height="931" decoding="async" fetchpriority="high" />
+					<span class="brackets" aria-hidden="true"><i></i></span>
+				</figure>
+			</div>
+
+			<div class="container pp-grid">
+				<aside class="pp-side" aria-label="Ficha del proyecto">
+					<div class="inspector" data-gizmo="Inspector">
+						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> Calidad gráfica adaptativa</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<dl class="insp-props">
+								<div><dt>Rol</dt><dd>Autor · diseño, desarrollo y evaluación</dd></div>
+								<div><dt>Estudio</dt><dd>Universidad San Jorge · TFG de Diseño y Desarrollo de Videojuegos</dd></div>
+								<div><dt>Equipo</dt><dd>Individual · dirigido por Antonio Iglesias Soria (Kraken Empire)</dd></div>
+								<div><dt>Duración</dt><dd>Nov 2025 – Sep 2026</dd></div>
+								<div><dt>Integración</dt><dd>Brushmighty · Kraken Empire</dd></div>
+								<div><dt>Plataforma</dt><dd>PC (Windows) · DirectX 11 y 12</dd></div>
+								<div><dt>Motor</dt><dd>Unity 6 · URP 17.3</dd></div>
+								<div><dt>Lenguajes</dt><dd>C#</dd></div>
+							</dl>
+						</details>
+						<!-- TODO: si publicas el código en GitHub, añade debajo del bloque «Proyecto»: <details class="insp-fold" open><summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary><ul class="insp-links"><li><span class="insp-key">Repositorio</span><a class="insp-field" href="../URL" target="_blank" rel="noopener">github.com ↗</a></li></ul></details> -->
+					</div>
+					<nav class="route" aria-label="Índice del proyecto">
+						<p class="route-title mono" aria-hidden="true">En esta página</p>
+						<ol>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
+							<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Cómo funciona</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Resultado</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">05</span><span class="route-name">En imágenes</span></a></li>
+						</ol>
+					</nav>
+				</aside>
+
+				<!-- Índice en móvil: barra fija bajo la cabecera -->
+				<nav class="pp-routebar" aria-label="Índice del proyecto">
+					<ol>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
+						<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Cómo</span><span class="sr-only"> Cómo funciona</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">05</span><span class="route-short" aria-hidden="true">Galería</span><span class="sr-only"> En imágenes</span></a></li>
+					</ol>
+				</nav>
+
+				<div class="pp-content">
+					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
+						<h2 id="l1-title">El proyecto</h2>
+						<div class="pp-prose">
+							<p class="lede">Mi Trabajo de Fin de Grado de Diseño y Desarrollo de Videojuegos: un sistema de calidad adaptativa para Unity que mide qué recurso limita cada fotograma y ajusta solo la palanca que ataca ese cuello de botella.</p>
+							<p>El hardware de PC es cada vez más diverso y los menús de opciones dejan la decisión en manos del jugador. Pero bajar la calidad a ciegas no sirve: si el cuello de botella está en la CPU, reducir la resolución no da ni un fotograma. En móvil, Unity ofrece Adaptive Performance; en PC no hay un equivalente.</p>
+						</div>
+						<figure class="pp-shot" data-reveal>
+							<a class="media" href="../../images/projects/adaptive-quality-movil-pc.png" data-lightbox data-caption="En móvil el problema tiene solución; en PC, el mismo ejecutable rinde más de 20 veces distinto entre una gráfica integrada y un sobremesa de gama alta." style="--ar: 1732 / 800">
+								<img src="../../images/projects/adaptive-quality-movil-pc.png" alt="Comparativa: en móvil existe Adaptive Performance; en PC no hay equivalente. De una gráfica integrada a un sobremesa de gama alta hay más de 20 veces de diferencia de rendimiento con el mismo ejecutable." width="1732" height="800" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<figcaption class="mono">En móvil el problema tiene solución; en PC, el mismo ejecutable rinde más de 20 veces distinto entre una gráfica integrada y un sobremesa de gama alta.</figcaption>
+						</figure>
+						<div class="pp-prose">
+							<p>El sistema sigue tres pasos. <strong>Mide</strong> los tiempos de CPU y GPU de cada fotograma con las APIs de temporización del motor. <strong>Diagnostica</strong> qué recurso lo limita: CPU, GPU, memoria de vídeo, RAM o la propia presentación. Y <strong>actúa</strong>: un lazo PID decide cuánto corregir y un planificador elige qué palancas lo consiguen, entre ocho: resolución interna, sombras, post-proceso, distancia de dibujado, partículas, física, LOD y texturas.</p>
+							<p>Está integrado en Brushmighty, el juego de estrategia de Kraken Empire en el que cientos de unidades resuelven el combate por física.</p>
+						</div>
+						<figure class="pp-shot" data-reveal>
+							<a class="media" href="../../images/projects/adaptive-quality-arquitectura.png" data-lightbox data-caption="Arquitectura del lazo: el monitor mide cada fotograma, el clasificador y el PID deciden, y el planificador elige entre los ocho moduladores; en naranja, la eficacia aprendida que corrige sus estimaciones. Pulsa para ampliar." style="--ar: 1391 / 1236">
+								<img src="../../images/projects/adaptive-quality-arquitectura.png" alt="Diagrama del lazo de control: motor de Unity, monitor de rendimiento, PerformanceSnapshot, clasificador del cuello de botella y controlador PID, planificador y ocho moduladores de calidad, con la evaluación de eficacia realimentando al planificador." width="1391" height="1236" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<figcaption class="mono">Arquitectura del lazo: el monitor mide cada fotograma, el clasificador y el PID deciden, y el planificador elige entre los ocho moduladores; en naranja, la eficacia aprendida que corrige sus estimaciones. Pulsa para ampliar.</figcaption>
+						</figure>
+						<div class="pp-prose">
+							<p>El núcleo es C# puro y no conoce las palancas concretas: trabaja contra una clase abstracta, de modo que añadir o quitar una no toca el planificador. Y nada se escribe en el proyecto: el asset de URP se clona en ejecución y el original vuelve a su sitio al terminar.</p>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
+						<h2 id="l2-title">Mi rol</h2>
+						<div class="pp-prose">
+							<p>Proyecto individual, en colaboración con Kraken Empire y dirigido por Antonio Iglesias Soria: diseño, implementación, integración en el juego y evaluación del sistema completo.</p>
+						</div>
+						<ul class="checklist">
+							<li>Arquitectura modular en cuatro bloques (monitorización, control, escalado y configuración), con 21 ficheros de código y un núcleo en C# puro.</li>
+							<li>Monitor de rendimiento sobre FrameTimingManager y ProfilerRecorder, y un clasificador del recurso que limita cada fotograma.</li>
+							<li>Controlador PID con anti-windup, zona muerta relativa e histéresis asimétrica: subir calidad exige más margen que bajarla.</li>
+							<li>Planificador por vector de impacto con eficacia aprendida, y ocho moduladores que escriben sobre un clon del asset de URP.</li>
+							<li>Salvaguardas: futilidad, objetivo inalcanzable, congelación en pausa y re-vinculación al cambiar de escena.</li>
+							<li>Diagnóstico: HUD en pantalla, volcado a CSV y un asset con 83 parámetros editables en caliente.</li>
+							<li>BenchmarkRecorder: un grabador independiente, de 38 columnas por fotograma, para medir con y sin el sistema.</li>
+						</ul>
+						<figure class="pp-shot pp-shot--narrow" data-reveal>
+							<a class="media" href="../../images/projects/adaptive-quality-hud.jpg" data-lightbox data-caption="La capa de diagnóstico sobre el juego: cuello de botella clasificado, señal regulada, estado del PID y nivel de cada palanca." style="--ar: 683 / 720">
+								<img src="../../images/projects/adaptive-quality-hud.jpg" alt="Capa de diagnóstico sobre el juego: estado del sistema, cuello de botella, FPS, gráfica de tiempos, estado del controlador PID y barras de calidad por subsistema." width="683" height="720" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<figcaption class="mono">La capa de diagnóstico sobre el juego: cuello de botella clasificado, señal regulada, estado del PID y nivel de cada palanca.</figcaption>
+						</figure>
+					</section>
+
+					<section class="pp-sec" id="l3" aria-labelledby="l3-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
+						<h2 id="l3-title">Cómo funciona</h2>
+						<div class="crux-list">
+							<article class="crux" data-reveal aria-labelledby="crux-1-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Pieza 01</span>
+									<h3 id="crux-1-title">Diagnosticar antes de actuar</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Bajar la calidad no sirve si no se sabe qué limita el fotograma: con la CPU al límite, reducir la resolución no da ni un fotograma.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Cada fotograma, el monitor lee los tiempos de CPU y GPU con FrameTimingManager y los contadores del motor con ProfilerRecorder. El clasificador compara cada etapa con el fotograma completo y, si el hilo principal pasa más de un 35&nbsp;% esperando a la GPU, la señala como cuello. Hay cinco veredictos posibles: CPU, GPU, memoria de vídeo, RAM o presentación.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Cada decisión parte de un diagnóstico con su nivel de confianza, visible en el HUD junto a la señal regulada.</dd></div>
+								</dl>
+							</article>
+						<figure class="code-block" data-reveal>
+							<figcaption>
+								<span>Fragmento real · C#</span>
+								<button class="copy-btn" type="button" data-copy="// BottleneckClassifier.cs · si el hilo principal pasa un 35 % del fotograma&#10;// esperando, el cuello es quien le hace esperar&#10;private const float k_BlockingRatio = 0.35f;&#10;&#10;float presentRatio = snap.presentWaitTimeMs / frameMs;&#10;float waitRatio    = gpuWaitAvgMs / frameMs;&#10;&#10;if (presentRatio &gt;= k_BlockingRatio &amp;&amp; presentRatio &gt;= waitRatio)&#10;{&#10;    snap.bottleneck = BottleneckType.PresentLimited;&#10;    snap.bottleneckConfidence = Mathf.Clamp01(presentRatio * 1.5f);&#10;    return;&#10;}&#10;if (waitRatio &gt;= k_BlockingRatio)&#10;{&#10;    snap.bottleneck = BottleneckType.GPUBound;&#10;    snap.bottleneckConfidence = Mathf.Clamp01(waitRatio * 1.5f);&#10;    return;&#10;}" data-toast="Código copiado" aria-label="Copiar código">
+									<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+									<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+								</button>
+							</figcaption>
+							<pre tabindex="0" aria-label="Código C# del clasificador del cuello de botella"><code class="language-csharp"><span class="t-c">// BottleneckClassifier.cs · si el hilo principal pasa un 35 % del fotograma</span>
+<span class="t-c">// esperando, el cuello es quien le hace esperar</span>
+<span class="t-k">private</span> <span class="t-k">const</span> <span class="t-k">float</span> k_BlockingRatio = <span class="t-n">0.35f</span>;
+
+<span class="t-k">float</span> presentRatio = snap.presentWaitTimeMs / frameMs;
+<span class="t-k">float</span> waitRatio    = gpuWaitAvgMs / frameMs;
+
+<span class="t-k">if</span> (presentRatio &gt;= k_BlockingRatio &amp;&amp; presentRatio &gt;= waitRatio)
+{
+    snap.bottleneck = <span class="t-t">BottleneckType</span>.PresentLimited;
+    snap.bottleneckConfidence = <span class="t-t">Mathf</span>.Clamp01(presentRatio * <span class="t-n">1.5f</span>);
+    <span class="t-k">return</span>;
+}
+<span class="t-k">if</span> (waitRatio &gt;= k_BlockingRatio)
+{
+    snap.bottleneck = <span class="t-t">BottleneckType</span>.GPUBound;
+    snap.bottleneckConfidence = <span class="t-t">Mathf</span>.Clamp01(waitRatio * <span class="t-n">1.5f</span>);
+    <span class="t-k">return</span>;
+}</code></pre>
+						</figure>
+							<article class="crux" data-reveal aria-labelledby="crux-2-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Pieza 02</span>
+									<h3 id="crux-2-title">Elegir la palanca, no bajar la calidad en bloque</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Aliviar un recurso desplaza el cuello de botella a otro: bajar la resolución no sirve de nada si quien marca el ritmo es el envío de comandos desde la CPU. Una escalera fija de degradación no puede expresarlo.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Cada palanca declara un vector de impacto entre 0 y 1 sobre GPU, hilo principal, hilo de render, VRAM y RAM. El planificador lo proyecta sobre el cuello clasificado y lo divide entre el precio del paso, que suma el coste visual y el tirón de aplicarlo, ponderado por una eficacia que aprende midiendo el efecto de cada cambio. Subir calidad no puntúa: devuelve primero lo más degradado.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Primero mueve lo que no se ve: en el juego, el orden fue física, MSAA, resolución y, cuando la carga lo justificó, las cascadas de sombra.</dd></div>
+								</dl>
+							</article>
+						<figure class="code-block" data-reveal>
+							<figcaption>
+								<span>Fragmento real · C#</span>
+								<button class="copy-btn" type="button" data-copy="// ResolutionScaler.cs · cuánto alivia: GPU, hilo principal, hilo de render, VRAM, RAM&#10;private static readonly ImpactVector ImpactEstatico =&#10;    new ImpactVector(1.0f, 0f, 0.1f, 0f, 0f);&#10;&#10;// QualityScaler.cs&#10;/// Impacto relevante × eficacia aprendida, dividido por el precio del paso. El 0.1&#10;/// del denominador evita que las palancas casi gratis se disparen.&#10;public float ScoreFor(BottleneckType bottleneck)&#10;{&#10;    float relevance = Impact.For(bottleneck);&#10;    return relevance * EffectivenessScore /&#10;           (0.1f + VisualCostPerStep + TransitionPenalty);&#10;}" data-toast="Código copiado" aria-label="Copiar código">
+									<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+									<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+								</button>
+							</figcaption>
+							<pre tabindex="0" aria-label="Código C# de la puntuación del planificador"><code class="language-csharp"><span class="t-c">// ResolutionScaler.cs · cuánto alivia: GPU, hilo principal, hilo de render, VRAM, RAM</span>
+<span class="t-k">private</span> <span class="t-k">static</span> <span class="t-k">readonly</span> <span class="t-t">ImpactVector</span> ImpactEstatico =
+    <span class="t-k">new</span> <span class="t-t">ImpactVector</span>(<span class="t-n">1.0f</span>, <span class="t-n">0f</span>, <span class="t-n">0.1f</span>, <span class="t-n">0f</span>, <span class="t-n">0f</span>);
+
+<span class="t-c">// QualityScaler.cs</span>
+<span class="t-c">/// Impacto relevante × eficacia aprendida, dividido por el precio del paso. El 0.1</span>
+<span class="t-c">/// del denominador evita que las palancas casi gratis se disparen.</span>
+<span class="t-k">public</span> <span class="t-k">float</span> ScoreFor(<span class="t-t">BottleneckType</span> bottleneck)
+{
+    <span class="t-k">float</span> relevance = Impact.For(bottleneck);
+    <span class="t-k">return</span> relevance * EffectivenessScore /
+           (<span class="t-n">0.1f</span> + VisualCostPerStep + TransitionPenalty);
+}</code></pre>
+						</figure>
+						<div class="bench" data-reveal>
+							<table class="bench-table">
+								<caption class="mono">Las ocho palancas · qué alivian y cuánto cuesta aplicarlas</caption>
+								<thead>
+									<tr><th scope="col">Palanca</th><th scope="col">Alivia</th><th scope="col">Coste</th></tr>
+								</thead>
+								<tbody>
+								<tr><th scope="row">Resolución interna</th><td>GPU</td><td>Bajo</td></tr>
+								<tr><th scope="row">Sombras</th><td>GPU y CPU</td><td>Bajo</td></tr>
+								<tr><th scope="row">Post-proceso y MSAA</th><td>GPU</td><td>Bajo</td></tr>
+								<tr><th scope="row">Distancia de dibujado</th><td>GPU y CPU</td><td>Bajo</td></tr>
+								<tr><th scope="row">Partículas</th><td>GPU y CPU</td><td>Medio</td></tr>
+								<tr><th scope="row">Física</th><td>Hilo principal</td><td>Medio</td></tr>
+								<tr><th scope="row">Nivel de detalle (LOD)</th><td>GPU y CPU</td><td>Alto</td></tr>
+								<tr><th scope="row">Texturas (mip-map)</th><td>VRAM y RAM</td><td>Alto</td></tr>
+								</tbody>
+							</table>
+							<p class="pp-note mono">Las dos más caras de aplicar, LOD y texturas, vienen desactivadas por defecto: cambiarlas en caliente obliga al motor a rehacer mallas o texturas y provoca tirones.</p>
+						</div>
+						<figure class="pp-shot" data-reveal>
+							<a class="media" href="../../images/projects/adaptive-quality-fisica.png" data-lightbox data-caption="La palanca de física: duplicar el paso reparte el trabajo entre la mitad de actualizaciones, pero cambia la simulación. En un RTS con repeticiones eso es divergencia, así que por defecto solo se tocan las iteraciones del solver." style="--ar: 1615 / 698">
+								<img src="../../images/projects/adaptive-quality-fisica.png" alt="Diagrama: con fixedDeltaTime 0,02 s hay 50 pasos de física por segundo; con 0,04 s, 25, la mitad de trabajo en el hilo principal. Aviso: en un RTS con repeticiones, cambiar el paso altera la trayectoria y provoca divergencia." width="1615" height="698" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<figcaption class="mono">La palanca de física: duplicar el paso reparte el trabajo entre la mitad de actualizaciones, pero cambia la simulación. En un RTS con repeticiones eso es divergencia, así que por defecto solo se tocan las iteraciones del solver.</figcaption>
+						</figure>
+							<article class="crux" data-reveal aria-labelledby="crux-3-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Pieza 03</span>
+									<h3 id="crux-3-title">Corregir sin oscilar</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Un regulador que persigue cada fluctuación hace que la calidad suba y baje sin parar, y eso se nota más que un fotograma lento.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Un PID sobre el tiempo de trabajo del fotograma, con anti-windup, zona muerta relativa al objetivo e histéresis asimétrica: subir calidad exige más margen y cuatro segundos de estabilidad. Mide cada fotograma y decide dos veces por segundo; si los FPS caen bajo el umbral crítico, entra en recuperación y decide cuatro veces más rápido.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>En el juego no tocó nada mientras hubo margen, actuó durante 26 segundos y, al agotar la palanca dominante, dejó de degradar en lugar de seguir gastando calidad.</dd></div>
+								</dl>
+							</article>
+						<figure class="pp-shot" data-reveal>
+							<a class="media" href="../../images/projects/adaptive-quality-estados.png" data-lightbox data-caption="Cada fotograma se mide; dos veces por segundo se decide. Cinco estados: calentamiento de 3 s, regulación, recuperación crítica cuatro veces más rápida y congelación en pausas, menús y cargas." style="--ar: 1391 / 1054">
+								<img src="../../images/projects/adaptive-quality-estados.png" alt="Máquina de estados: Inactive, WarmingUp, Regulating, CriticalRecovery y Frozen, con sus transiciones." width="1391" height="1054" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<figcaption class="mono">Cada fotograma se mide; dos veces por segundo se decide. Cinco estados: calentamiento de 3 s, regulación, recuperación crítica cuatro veces más rápida y congelación en pausas, menús y cargas.</figcaption>
+						</figure>
+							<article class="crux" data-reveal aria-labelledby="crux-4-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Pieza 04</span>
+									<h3 id="crux-4-title">Fácil de integrar, seguro de usar</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Una herramienta así no puede ensuciar el proyecto ni pelearse con el jugador.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Clona el asset de URP en ejecución y restaura el original al terminar; se congela en pausas, cargas, cinemáticas y al perder el foco; respeta el preset que elija el jugador y vuelve a enlazarse al cambiar de escena. Si degradar no mejora el fotograma, deja de hacerlo. Todo se configura en un asset de 83 parámetros que se leen en caliente.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Se integra en cuatro pasos, añadiendo un componente a la escena, con una API mínima para el juego. El HUD y el volcado a CSV solo existen en el editor y en compilaciones de desarrollo.</dd></div>
+								</dl>
+							</article>
+						<figure class="code-block" data-reveal>
+							<figcaption>
+								<span>API pública · C#</span>
+								<button class="copy-btn" type="button" data-copy="var aqs = AdaptiveQualityController.Instance;&#10;&#10;aqs.SetTargetFPS(60f);            // Cambia el objetivo del lazo en caliente&#10;aqs.SetAdaptiveEnabled(false);    // Suspende el ajuste automático&#10;aqs.SetManualQuality(0.5f);       // Fija la calidad a mano, en [0,1]&#10;aqs.RestoreMaxQuality();          // Devuelve todas las palancas a su techo&#10;&#10;aqs.Freeze();                     // Congela el lazo: pantalla de carga, cinemática, menú&#10;aqs.Unfreeze();&#10;&#10;string informe = aqs.GetDiagnosticReport();   // Volcado de estado en texto" data-toast="Código copiado" aria-label="Copiar código">
+									<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+									<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+								</button>
+							</figcaption>
+							<pre tabindex="0" aria-label="API pública del sistema"><code class="language-csharp"><span class="t-k">var</span> aqs = <span class="t-t">AdaptiveQualityController</span>.Instance;
+
+aqs.SetTargetFPS(<span class="t-n">60f</span>);            <span class="t-c">// Cambia el objetivo del lazo en caliente</span>
+aqs.SetAdaptiveEnabled(<span class="t-k">false</span>);    <span class="t-c">// Suspende el ajuste automático</span>
+aqs.SetManualQuality(<span class="t-n">0.5f</span>);       <span class="t-c">// Fija la calidad a mano, en [0,1]</span>
+aqs.RestoreMaxQuality();          <span class="t-c">// Devuelve todas las palancas a su techo</span>
+
+aqs.Freeze();                     <span class="t-c">// Congela el lazo: pantalla de carga, cinemática, menú</span>
+aqs.Unfreeze();
+
+<span class="t-k">string</span> informe = aqs.GetDiagnosticReport();   <span class="t-c">// Volcado de estado en texto</span></code></pre>
+						</figure>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
+						<h2 id="l4-title">Resultado</h2>
+						<ul class="pp-stats pp-stats--compact" data-reveal aria-label="Cifras">
+							<li><strong>31,9<small>%</small></strong><span>menos fotogramas por debajo de 60 FPS</span></li>
+							<li><strong>3,9<small>%</small></strong><span>más FPS en el 1&nbsp;% de fotogramas más lentos</span></li>
+							<li><strong>13,8<small>×</small></strong><span>ms devueltos por cada ms que cuesta aplicar los cambios</span></li>
+						</ul>
+						<div class="bench" data-reveal>
+							<table class="bench-table">
+								<caption class="mono">La misma batalla de 150 s · con y sin el sistema</caption>
+								<thead>
+									<tr><th scope="col">Métrica</th><th scope="col">Sin sistema</th><th scope="col">Con sistema</th><th scope="col">Cambio</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">Fotogramas bajo 60 FPS</th><td>13,98&nbsp;%</td><td>9,52&nbsp;%</td><td>−31,9&nbsp;%</td></tr>
+									<tr><th scope="row">Tiempo bajo 60 FPS</th><td>30,4 s</td><td>21,8 s</td><td>−8,6 s</td></tr>
+									<tr><th scope="row">1&nbsp;% inferior (FPS)</th><td>33,14</td><td>34,43</td><td>+3,9&nbsp;%</td></tr>
+								</tbody>
+							</table>
+							<p class="pp-note mono">Escena de batalla del juego, RTX 5070 Ti Laptop, mismo protocolo en las dos pasadas. El sistema busca estabilidad, no una media máxima.</p>
+						</div>
+						<figure class="pp-shot" data-reveal>
+							<a class="media" href="../../images/projects/adaptive-quality-decisiones.png" data-lightbox data-caption="Las decisiones durante la batalla: nada hasta el segundo 62,5; doce instantes de decisión en 26 segundos, y ni un cambio más desde el 88,9, con la resolución en su suelo." style="--ar: 1609 / 1254">
+								<img src="../../images/projects/adaptive-quality-decisiones.png" alt="Gráfica de la batalla: tiempo de fotograma con y sin el sistema y, debajo, la evolución de resolución interna, MSAA, cascadas de sombra e iteraciones del solver, con las doce decisiones marcadas." width="1609" height="1254" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<figcaption class="mono">Las decisiones durante la batalla: nada hasta el segundo 62,5; doce instantes de decisión en 26 segundos, y ni un cambio más desde el 88,9, con la resolución en su suelo.</figcaption>
+						</figure>
+						<div class="pp-prose">
+							<p>Actúa solo cuando hace falta y en el orden que menos se nota. En el tramo final de la batalla, ya con sus ajustes aplicados, los fotogramas críticos son un 40&nbsp;% menos que sin el sistema: el 16,19&nbsp;% frente al 27,09&nbsp;%.</p>
+							<p>Aplicar cambios no sale gratis, pero sale a cuenta: de los doce cambios, diez no producen ningún tirón y los otros dos, un fotograma cada uno. Por cada milisegundo que cuesta aplicarlos, devuelve casi catorce.</p>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">05</span></p>
+						<h2 id="l5-title">En imágenes</h2>
+						<div class="pp-gallery">
+						<a class="media g-item" href="../../images/projects/adaptive-quality-juego.jpg" data-lightbox data-caption="El sistema en ejecución dentro del juego, con la capa de diagnóstico superpuesta." data-reveal style="--i:0">
+							<img src="../../images/projects/adaptive-quality-juego-800.jpg" alt="Escena de batalla de un juego de estrategia con la capa de diagnóstico del sistema en la esquina superior izquierda." loading="lazy" decoding="async" />
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</a>
+						<a class="media g-item" href="../../images/projects/adaptive-quality-cdf.png" data-lightbox data-caption="Distribución acumulada del tiempo de fotograma con y sin el sistema: la separación máxima es de 7,57 puntos en 12,87 ms." data-reveal style="--i:1">
+							<img src="../../images/projects/adaptive-quality-cdf-800.jpg" alt="Gráfica de distribución acumulada del tiempo de fotograma: la curva del sistema activo queda a la izquierda de la del sistema ausente." loading="lazy" decoding="async" />
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</a>
+						<a class="media g-item" href="../../images/projects/adaptive-quality-coste.png" data-lightbox data-caption="Coste de aplicar un cambio, por palanca: el límite de mip-map cuesta 7 veces la mediana y el sesgo de LOD 3,13, por eso vienen desactivadas por defecto." data-reveal style="--i:2">
+							<img src="../../images/projects/adaptive-quality-coste-800.jpg" alt="Gráfica de barras horizontales del peor fotograma tras cada cambio, en múltiplos de la mediana de la sesión, para cada palanca." loading="lazy" decoding="async" />
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</a>
+						<a class="media g-item" href="../../images/projects/adaptive-quality-carga.png" data-lightbox data-caption="Tiempo de fotograma frente a llamadas de dibujado: entre 7.000 y 7.800 llamadas, sin el sistema se pasan 2.857 fotogramas; con él, nueve." data-reveal style="--i:3">
+							<img src="../../images/projects/adaptive-quality-carga-800.jpg" alt="Gráfica de dispersión del tiempo de fotograma frente a las llamadas de dibujado, con y sin el sistema, con un histograma encima." loading="lazy" decoding="async" />
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</a>
+						<a class="media g-item" href="../../images/projects/adaptive-quality-cascadas.png" data-lightbox data-caption="Cascadas de sombra por distancia: lo que el modulador de sombras puede mover." data-reveal style="--i:4">
+							<img src="../../images/projects/adaptive-quality-cascadas-800.jpg" alt="Diagrama de tres cascadas de sombra desde la cámara, con los ajustes que se pueden mover: distancia, cascadas, resolución del mapa, sombras suaves y límite de mip-map." loading="lazy" decoding="async" />
+							<span class="brackets" aria-hidden="true"><i></i></span>
+						</a>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<section class="pp-end section-blueprint theme-dark" data-nav="dark" aria-labelledby="pp-end-title">
+			<div class="container">
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
+				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="vrs-tool.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">VRS adaptativo</span></a>
+					<a class="pp-pager-link pp-pager-next" href="static-batcher.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">Static Batcher</span></a>
+				</nav>
+				<p class="pp-back"><a class="more" href="../index.html#herramientas"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a herramientas</a></p>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTO (compacto) ================= -->
+		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container pp-contact-inner">
+				<div class="pp-contact-text">
+					<p class="eyebrow">Contacto</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+				</div>
+				<div class="pp-contact-actions">
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="../../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer pp-footer">
+		<div class="container footer-grid">
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>
+				<a href="#top" data-ski>Volver arriba ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+			</div>
+		</div>
+	</footer>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

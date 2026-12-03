@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>VRS adaptativo · Mario Sanz Sancho</title>
+	<meta name="description" content="VRS adaptativo: Variable Rate Shading para Unity 6 (URP, Render Graph, DirectX 12). Trabajo de Fin de Grado de Mario Sanz Sancho: un 20,6&nbsp;% menos de tiempo de GPU a 4K con SSIM 0,995." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:locale:alternate" content="en_US" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/es/projects/vrs-tool.html" />
+	<meta property="og:title" content="VRS adaptativo · Mario Sanz Sancho" />
+	<meta property="og:description" content="VRS adaptativo: Variable Rate Shading para Unity 6 (URP, Render Graph, DirectX 12). Trabajo de Fin de Grado de Mario Sanz Sancho: un 20,6&nbsp;% menos de tiempo de GPU a 4K con SSIM 0,995." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/vrs-tool-portada.jpg" />
+	<meta property="og:image:width" content="1208" />
+	<meta property="og:image:height" content="680" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/es/projects/vrs-tool.html" />
+	<link rel="alternate" hreflang="en" href="https://mariosanzsancho.github.io/projects/vrs-tool.html" />
+	<link rel="alternate" hreflang="es" href="https://mariosanzsancho.github.io/es/projects/vrs-tool.html" />
+	<link rel="alternate" hreflang="x-default" href="https://mariosanzsancho.github.io/projects/vrs-tool.html" />
+	<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="../../assets/css/alpine.css" />
+	<link rel="stylesheet" href="../../assets/css/project.css" />
+	<script type="module" src="../../assets/js/alpine.js"></script>
+</head>
+<body data-page="project" data-biome="vrs-tool" class="is-blueprint">
+
+	<a class="skip-link" href="#content">Saltar al contenido</a>
+
+	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="../index.html#proyectos">Proyectos</a></li>
+					<li><a href="../index.html#herramientas" aria-current="true">Herramientas</a></li>
+					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
+					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+					<li><a href="../index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a class="lang-switch" href="../../projects/vrs-tool.html" hreflang="en" lang="en" data-lang-switch><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">EN</span><span class="sr-only">English</span></a>
+			<a href="../../cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
+
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="../../cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
+
+	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+		<symbol id="biome" viewBox="0 0 800 500"><path class="ridge-back b-r1" d="M-10,307 6,302 22,297 36,288 50,288 66,285 81,288 100,285 125,281 136,275 146,264 162,257 176,241 189,231 202,224 215,214 225,209 235,211 247,216 261,215 275,208 289,215 300,220 307,224 317,226 330,221 343,221 351,222 363,221 382,222 397,219 408,217 420,220 430,227 444,228 456,233 465,241 484,242 500,240 518,244 530,247 545,253 558,252 569,244 577,242 590,250 601,253 617,261 633,271 645,275 661,280 672,281 683,287 698,291 708,304 718,305 727,310 738,303 748,302 760,301 769,306 779,307 787,311 800,316 810,323 L810,505 L-10,505Z"/><path class="b-r2" d="M-10,372 17,370 44,370 74,366 98,365 123,360 153,357 172,356 192,359 221,363 240,368 276,371 307,369 325,373 344,381 364,382 391,383 418,384 444,381 466,383 486,382 507,380 533,378 548,373 565,365 591,372 609,375 645,378 675,380 705,377 748,378 784,379 810,382 L810,505 L-10,505Z"/><g class="b-grid"><path d="M0,0 V500"/><path d="M40,0 V500"/><path d="M80,0 V500"/><path d="M120,0 V500"/><path d="M160,0 V500"/><path d="M200,0 V500"/><path d="M240,0 V500"/><path d="M280,0 V500"/><path d="M320,0 V500"/><path d="M360,0 V500"/><path d="M400,0 V500"/><path d="M440,0 V500"/><path d="M480,0 V500"/><path d="M520,0 V500"/><path d="M560,0 V500"/><path d="M600,0 V500"/><path d="M640,0 V500"/><path d="M680,0 V500"/><path d="M720,0 V500"/><path d="M760,0 V500"/><path d="M800,0 V500"/><path d="M0,0 H800"/><path d="M0,40 H800"/><path d="M0,80 H800"/><path d="M0,120 H800"/><path d="M0,160 H800"/><path d="M0,200 H800"/><path d="M0,240 H800"/><path d="M0,280 H800"/><path d="M0,320 H800"/><path d="M0,360 H800"/><path d="M0,400 H800"/><path d="M0,440 H800"/><path d="M0,480 H800"/></g><rect x="360" y="200" width="160" height="120" class="b-tile"/><rect x="320" y="160" width="240" height="200" class="b-tile" opacity=".5"/><path class="b-r3" d="M-10,418 25,416 49,413 87,414 129,414 154,412 172,411 193,413 223,413 256,413 281,410 300,412 329,413 361,413 390,412 411,414 439,415 465,415 492,411 525,412 552,414 578,414 606,412 627,415 646,417 668,417 685,416 701,412 719,412 736,413 757,412 784,416 810,417 L810,505 L-10,505Z"/></symbol>
+		<symbol id="biome-pano" viewBox="-800 0 2400 500"><path class="ridge-back b-r1" d="M-810,323 -800,316 -787,311 -779,307 -769,306 -760,301 -748,302 -738,303 -727,310 -718,305 -708,304 -698,291 -683,287 -672,281 -661,280 -645,275 -633,271 -617,261 -601,253 -590,250 -577,242 -569,244 -558,252 -545,253 -530,247 -518,244 -500,240 -484,242 -465,241 -456,233 -444,228 -430,227 -420,220 -408,217 -397,219 -382,222 -363,221 -351,222 -343,221 -330,221 -317,226 -307,224 -300,220 -289,215 -275,208 -261,215 -247,216 -235,211 -225,209 -215,214 -202,224 -189,231 -176,241 -162,257 -146,264 -136,275 -125,281 -100,285 -81,288 -66,285 -50,288 -36,288 -22,297 -6,302 6,302 22,297 36,288 50,288 66,285 81,288 100,285 125,281 136,275 146,264 162,257 176,241 189,231 202,224 215,214 225,209 235,211 247,216 261,215 275,208 289,215 300,220 307,224 317,226 330,221 343,221 351,222 363,221 382,222 397,219 408,217 420,220 430,227 444,228 456,233 465,241 484,242 500,240 518,244 530,247 545,253 558,252 569,244 577,242 590,250 601,253 617,261 633,271 645,275 661,280 672,281 683,287 698,291 708,304 718,305 727,310 738,303 748,302 760,301 769,306 779,307 787,311 800,316 813,311 821,307 831,306 840,301 852,302 862,303 873,310 882,305 892,304 902,291 917,287 928,281 939,280 955,275 967,271 983,261 999,253 1010,250 1023,242 1031,244 1042,252 1055,253 1070,247 1082,244 1100,240 1116,242 1135,241 1144,233 1156,228 1170,227 1180,220 1192,217 1203,219 1218,222 1237,221 1249,222 1257,221 1270,221 1283,226 1293,224 1300,220 1311,215 1325,208 1339,215 1353,216 1365,211 1375,209 1385,214 1398,224 1411,231 1424,241 1438,257 1454,264 1464,275 1475,281 1500,285 1519,288 1534,285 1550,288 1564,288 1578,297 1594,302 1610,307 L1610,505 L-810,505Z"/><path class="b-r2" d="M-810,382 -784,379 -748,378 -705,377 -675,380 -645,378 -609,375 -591,372 -565,365 -548,373 -533,378 -507,380 -486,382 -466,383 -444,381 -418,384 -391,383 -364,382 -344,381 -325,373 -307,369 -276,371 -240,368 -221,363 -192,359 -172,356 -153,357 -123,360 -98,365 -74,366 -44,370 -17,370 17,370 44,370 74,366 98,365 123,360 153,357 172,356 192,359 221,363 240,368 276,371 307,369 325,373 344,381 364,382 391,383 418,384 444,381 466,383 486,382 507,380 533,378 548,373 565,365 591,372 609,375 645,378 675,380 705,377 748,378 784,379 816,379 852,378 895,377 925,380 955,378 991,375 1009,372 1035,365 1052,373 1067,378 1093,380 1114,382 1134,383 1156,381 1182,384 1209,383 1236,382 1256,381 1275,373 1293,369 1324,371 1360,368 1379,363 1408,359 1428,356 1447,357 1477,360 1502,365 1526,366 1556,370 1583,370 1610,372 L1610,505 L-810,505Z"/><g class="b-grid" transform="matrix(-1 0 0 1 0 0)"><path d="M40,0 V500"/><path d="M80,0 V500"/><path d="M120,0 V500"/><path d="M160,0 V500"/><path d="M200,0 V500"/><path d="M240,0 V500"/><path d="M280,0 V500"/><path d="M320,0 V500"/><path d="M360,0 V500"/><path d="M400,0 V500"/><path d="M440,0 V500"/><path d="M480,0 V500"/><path d="M520,0 V500"/><path d="M560,0 V500"/><path d="M600,0 V500"/><path d="M640,0 V500"/><path d="M680,0 V500"/><path d="M720,0 V500"/><path d="M760,0 V500"/><path d="M0,0 H800"/><path d="M0,40 H800"/><path d="M0,80 H800"/><path d="M0,120 H800"/><path d="M0,160 H800"/><path d="M0,200 H800"/><path d="M0,240 H800"/><path d="M0,280 H800"/><path d="M0,320 H800"/><path d="M0,360 H800"/><path d="M0,400 H800"/><path d="M0,440 H800"/><path d="M0,480 H800"/></g><g class="b-grid"><path d="M0,0 V500"/><path d="M40,0 V500"/><path d="M80,0 V500"/><path d="M120,0 V500"/><path d="M160,0 V500"/><path d="M200,0 V500"/><path d="M240,0 V500"/><path d="M280,0 V500"/><path d="M320,0 V500"/><path d="M360,0 V500"/><path d="M400,0 V500"/><path d="M440,0 V500"/><path d="M480,0 V500"/><path d="M520,0 V500"/><path d="M560,0 V500"/><path d="M600,0 V500"/><path d="M640,0 V500"/><path d="M680,0 V500"/><path d="M720,0 V500"/><path d="M760,0 V500"/><path d="M800,0 V500"/><path d="M0,0 H800"/><path d="M0,40 H800"/><path d="M0,80 H800"/><path d="M0,120 H800"/><path d="M0,160 H800"/><path d="M0,200 H800"/><path d="M0,240 H800"/><path d="M0,280 H800"/><path d="M0,320 H800"/><path d="M0,360 H800"/><path d="M0,400 H800"/><path d="M0,440 H800"/><path d="M0,480 H800"/></g><g class="b-grid" transform="matrix(-1 0 0 1 1600 0)"><path d="M40,0 V500"/><path d="M80,0 V500"/><path d="M120,0 V500"/><path d="M160,0 V500"/><path d="M200,0 V500"/><path d="M240,0 V500"/><path d="M280,0 V500"/><path d="M320,0 V500"/><path d="M360,0 V500"/><path d="M400,0 V500"/><path d="M440,0 V500"/><path d="M480,0 V500"/><path d="M520,0 V500"/><path d="M560,0 V500"/><path d="M600,0 V500"/><path d="M640,0 V500"/><path d="M680,0 V500"/><path d="M720,0 V500"/><path d="M760,0 V500"/><path d="M0,0 H800"/><path d="M0,40 H800"/><path d="M0,80 H800"/><path d="M0,120 H800"/><path d="M0,160 H800"/><path d="M0,200 H800"/><path d="M0,240 H800"/><path d="M0,280 H800"/><path d="M0,320 H800"/><path d="M0,360 H800"/><path d="M0,400 H800"/><path d="M0,440 H800"/><path d="M0,480 H800"/></g><rect x="360" y="200" width="160" height="120" class="b-tile"/><rect x="320" y="160" width="240" height="200" class="b-tile" opacity=".5"/><path class="b-r3" d="M-810,417 -784,416 -757,412 -736,413 -719,412 -701,412 -685,416 -668,417 -646,417 -627,415 -606,412 -578,414 -552,414 -525,412 -492,411 -465,415 -439,415 -411,414 -390,412 -361,413 -329,413 -300,412 -281,410 -256,413 -223,413 -193,413 -172,411 -154,412 -129,414 -87,414 -49,413 -25,416 25,416 49,413 87,414 129,414 154,412 172,411 193,413 223,413 256,413 281,410 300,412 329,413 361,413 390,412 411,414 439,415 465,415 492,411 525,412 552,414 578,414 606,412 627,415 646,417 668,417 685,416 701,412 719,412 736,413 757,412 784,416 816,416 843,412 864,413 881,412 899,412 915,416 932,417 954,417 973,415 994,412 1022,414 1048,414 1075,412 1108,411 1135,415 1161,415 1189,414 1210,412 1239,413 1271,413 1300,412 1319,410 1344,413 1377,413 1407,413 1428,411 1446,412 1471,414 1513,414 1551,413 1575,416 1610,418 L1610,505 L-810,505Z"/></symbol>
+		<filter id="pp-px" x="0" y="0" width="1" height="1"><feFlood x="4" y="4" width="2" height="2"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/></filter>
+		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
+	</svg>
+
+	<main id="content" tabindex="-1">
+
+		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
+			<div class="pp-hero-top">
+				<div class="pp-sky" aria-hidden="true">
+					<img class="pp-sky-photo" src="../../images/projects/vrs-tool-cover-800.jpg" alt="" width="800" height="377" decoding="async" />
+					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
+				</div>
+				<div class="container pp-head">
+					<nav class="pp-crumb mono" aria-label="Migas de pan">
+						<ol>
+							<li><a href="../index.html#herramientas"><span aria-hidden="true">←</span> Herramientas</a></li>
+							<li aria-current="page"><span class="sr-only">VRS adaptativo, </span>01</li>
+						</ol>
+					</nav>
+					<p class="eyebrow pp-eyebrow">TFG · Ingeniería Informática · 2026</p>
+					<h1 class="pp-title" id="pp-title"><span>VRS adaptativo</span></h1>
+				</div>
+			</div>
+			<div class="pp-rock">
+				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,69.5 8,67.0 29,64.5 46,62.5 75,68.6 93,64.3 118,61.8 147,66.2 171,71.0 186,69.7 205,60.1 224,57.0 251,69.1 265,62.7 281,67.7 293,66.6 313,61.3 326,68.2 350,69.5 368,63.2 397,62.8 426,69.7 446,74.5 472,66.5 498,61.3 525,65.0 545,61.2 559,60.9 588,71.2 601,67.6 620,62.3 633,60.3 654,70.6 680,71.6 693,60.5 714,65.3 730,62.4 753,58.2 773,69.7 800,71.6 821,63.5 848,68.4 877,68.0 902,70.8 931,64.7 952,69.7 969,68.8 993,66.7 1014,61.9 1041,61.4 1064,61.8 1084,57.2 1097,61.2 1118,55.3 1138,47.3 1161,47.1 1184,50.1 1196,42.8 1223,40.3 1246,34.9 1274,24.2 1291,21.8 1315,25.5 1332,30.9 1354,25.3 1383,23.8 1412,23.6 1424,29.4 1448,30.6 1477,36.6 1505,37.6 1535,49.7 1557,47.2 1586,51.1 1600,58.1 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,69.5 8,67.0 29,64.5 46,62.5 75,68.6 93,64.3 118,61.8 147,66.2 171,71.0 186,69.7 205,60.1 224,57.0 251,69.1 265,62.7 281,67.7 293,66.6 313,61.3 326,68.2 350,69.5 368,63.2 397,62.8 426,69.7 446,74.5 472,66.5 498,61.3 525,65.0 545,61.2 559,60.9 588,71.2 601,67.6 620,62.3 633,60.3 654,70.6 680,71.6 693,60.5 714,65.3 730,62.4 753,58.2 773,69.7 800,71.6 821,63.5 848,68.4 877,68.0 902,70.8 931,64.7 952,69.7 969,68.8 993,66.7 1014,61.9 1041,61.4 1064,61.8 1084,57.2 1097,61.2 1118,55.3 1138,47.3 1161,47.1 1184,50.1 1196,42.8 1223,40.3 1246,34.9 1274,24.2 1291,21.8 1315,25.5 1332,30.9 1354,25.3 1383,23.8 1412,23.6 1424,29.4 1448,30.6 1477,36.6 1505,37.6 1535,49.7 1557,47.2 1586,51.1 1600,58.1" /></svg>
+				<div class="container pp-lower">
+					<p class="pp-pitch">Variable Rate Shading para Unity 6: la GPU sombrea menos donde el ojo no lo nota. A 4K, un 20,6&nbsp;% menos de tiempo de GPU con una imagen indistinguible de la original.</p>
+					<ul class="pp-achv" aria-label="Destacado">
+						<li>Trabajo de Fin de Grado</li>
+						<li>−20,6&nbsp;% de GPU a 4K</li>
+						<li>Unity 6 · URP · DirectX 12</li>
+					</ul>
+					<div class="pp-actions">
+						<a class="btn btn-red" href="#l4">Ver resultados</a>
+						<!-- TODO: si publicas el código en GitHub, añade aquí: <a class="btn btn-ghost" href="../URL" target="_blank" rel="noopener">Repositorio (GitHub) ↗</a> -->
+					</div>
+					<!-- La memoria del TFG (PDF) no se publica: su anexo III incluye datos personales (DNI) y firmas. -->
+				</div>
+				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,53 C300,30 560,57 860,38 S1380,31 1610,40 L1610,142Z" /><path d="M-10,142 L-10,67 C340,76 620,57 980,70 S1400,51 1610,64 L1610,142Z" /></svg>
+			</div>
+		</section>
+
+		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<div class="pp-main section-blueprint theme-dark" data-nav="dark">
+			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<div class="container pp-cover-wrap">
+				<figure class="media pp-cover" style="view-transition-name: p-vrs-tool">
+					<img src="../../images/projects/vrs-tool-portada.jpg" alt="VRS adaptativo: la escena de prueba y, en diagonal, su mapa de tasas (rojo 1×1 en bordes y detalle, verde 2×2, azul 4×4 en zonas planas)." width="1208" height="680" decoding="async" fetchpriority="high" />
+					<span class="brackets" aria-hidden="true"><i></i></span>
+				</figure>
+			</div>
+
+			<div class="container pp-grid">
+				<aside class="pp-side" aria-label="Ficha del proyecto">
+					<div class="inspector" data-gizmo="Inspector">
+						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> VRS adaptativo</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<dl class="insp-props">
+								<div><dt>Rol</dt><dd>Autor · investigación, desarrollo y evaluación</dd></div>
+								<div><dt>Estudio</dt><dd>Universidad San Jorge · TFG de Ingeniería Informática</dd></div>
+								<div><dt>Equipo</dt><dd>Individual · dirigido por Francisco Núñez Villagómez</dd></div>
+								<div><dt>Duración</dt><dd>Oct 2025 – Jun 2026</dd></div>
+								<div><dt>Plataforma</dt><dd>PC · DirectX 12 · GPU con VRS Tier 2</dd></div>
+								<div><dt>Motor</dt><dd>Unity 6 · URP 17.3 · Render Graph</dd></div>
+								<div><dt>Lenguajes</dt><dd>C# · HLSL · Python</dd></div>
+							</dl>
+						</details>
+						<!-- TODO: si publicas el código en GitHub, añade debajo del bloque «Proyecto»: <details class="insp-fold" open><summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary><ul class="insp-links"><li><span class="insp-key">Repositorio</span><a class="insp-field" href="../URL" target="_blank" rel="noopener">github.com ↗</a></li></ul></details> -->
+					</div>
+					<nav class="route" aria-label="Índice del proyecto">
+						<p class="route-title mono" aria-hidden="true">En esta página</p>
+						<ol>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
+							<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Cómo funciona</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Resultado</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">05</span><span class="route-name">En imágenes</span></a></li>
+						</ol>
+					</nav>
+				</aside>
+
+				<!-- Índice en móvil: barra fija bajo la cabecera -->
+				<nav class="pp-routebar" aria-label="Índice del proyecto">
+					<ol>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
+						<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Cómo</span><span class="sr-only"> Cómo funciona</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">05</span><span class="route-short" aria-hidden="true">Galería</span><span class="sr-only"> En imágenes</span></a></li>
+					</ol>
+				</nav>
+
+				<div class="pp-content">
+					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
+						<h2 id="l1-title">El proyecto</h2>
+						<div class="pp-prose">
+							<p class="lede">Mi Trabajo de Fin de Grado de Ingeniería Informática: un sistema de Variable Rate Shading (VRS) para Unity 6 que decide, en cada fotograma, cuánto sombreado merece cada zona de la pantalla.</p>
+							<p>Con VRS, la GPU ejecuta el pixel shader una sola vez para un bloque de 2×2 o 4×4 píxeles en lugar de una vez por píxel. La geometría y la profundidad se siguen rasterizando a resolución completa, así que los bordes no se degradan: solo se abarata la iluminación donde no se nota. En el nivel Tier 2 del hardware, la tasa la marca una Shading Rate Image, una textura con un byte por cada tesela de 16×16 píxeles (240×135 a 4K).</p>
+							<p>Mi sistema genera esa imagen en cada fotograma, analizando en un compute shader las normales y el detalle de textura de la escena, y dibuja con ella la geometría opaca. Usa la Shading Rate API de Unity 6 sobre el Render Graph de URP: sin plugin nativo y sin tocar el código de URP.</p>
+							<p>A 4K, el tiempo de GPU baja un 20,6&nbsp;% con una imagen que no se distingue de la original (SSIM 0,995, PSNR 51 dB).</p>
+						</div>
+						<figure class="pipeline" data-reveal data-gizmo="figure.pipeline">
+							<svg class="pipeline-h" viewBox="0 0 880 164" role="img" aria-labelledby="pl-h-t pl-h-d">
+								<title id="pl-h-t">Un fotograma con VRS adaptativo</title>
+								<desc id="pl-h-d">1. Prepass de normales: normal y detalle de textura de cada píxel. 2. Análisis en compute: bordes, Sobel y contraste en un vecindario 3×3. 3. Mapa de tasas: Shading Rate Image con 1×1, 2×2 o 4×4 por tesela de 16×16 píxeles. 4. Opacos con VRS: la geometría opaca se dibuja con la imagen de tasas adjunta. 5. Imagen final: cielo, transparentes y post-proceso siguen en URP.</desc>
+								<rect class="pl-box" x="0.0" y="16" width="148.8" height="132" rx="8" />
+								<text class="pl-n" x="16.0" y="44">01</text>
+								<text class="pl-label" x="16.0" y="78">Prepass de</text>
+								<text class="pl-label" x="16.0" y="102">normales</text>
+								<text class="pl-sub" x="16.0" y="132">Normal + detalle</text>
+								<path class="pl-arrow" d="M153.8,82.0 H175.8" /><path class="pl-head" d="M169.8,77.0 L177.8,82.0 L169.8,87.0Z" />
+								<rect class="pl-box" x="182.8" y="16" width="148.8" height="132" rx="8" />
+								<text class="pl-n" x="198.8" y="44">02</text>
+								<text class="pl-label" x="198.8" y="78">Análisis</text>
+								<text class="pl-label" x="198.8" y="102">en compute</text>
+								<text class="pl-sub" x="198.8" y="132">Bordes · Sobel</text>
+								<path class="pl-arrow" d="M336.6,82.0 H358.6" /><path class="pl-head" d="M352.6,77.0 L360.6,82.0 L352.6,87.0Z" />
+								<rect class="pl-box is-key" x="365.6" y="16" width="148.8" height="132" rx="8" />
+								<text class="pl-n" x="381.6" y="44">03</text>
+								<text class="pl-label" x="381.6" y="78">Mapa de</text>
+								<text class="pl-label" x="381.6" y="102">tasas</text>
+								<text class="pl-sub" x="381.6" y="132">1×1 · 2×2 · 4×4</text>
+								<path class="pl-arrow" d="M519.4,82.0 H541.4" /><path class="pl-head" d="M535.4,77.0 L543.4,82.0 L535.4,87.0Z" />
+								<rect class="pl-box" x="548.4" y="16" width="148.8" height="132" rx="8" />
+								<text class="pl-n" x="564.4" y="44">04</text>
+								<text class="pl-label" x="564.4" y="78">Opacos</text>
+								<text class="pl-label" x="564.4" y="102">con VRS</text>
+								<text class="pl-sub" x="564.4" y="132">SRI adjunta</text>
+								<path class="pl-arrow" d="M702.2,82.0 H724.2" /><path class="pl-head" d="M718.2,77.0 L726.2,82.0 L718.2,87.0Z" />
+								<rect class="pl-box" x="731.2" y="16" width="148.8" height="132" rx="8" />
+								<text class="pl-n" x="747.2" y="44">05</text>
+								<text class="pl-label" x="747.2" y="78">Imagen</text>
+								<text class="pl-label" x="747.2" y="102">final</text>
+								<text class="pl-sub" x="747.2" y="132">Resto de URP</text>
+							</svg>
+							<svg class="pipeline-v" viewBox="0 0 340 548" role="img" aria-labelledby="pl-v-t pl-v-d">
+								<title id="pl-v-t">Un fotograma con VRS adaptativo</title>
+								<desc id="pl-v-d">1. Prepass de normales: normal y detalle de textura de cada píxel. 2. Análisis en compute: bordes, Sobel y contraste en un vecindario 3×3. 3. Mapa de tasas: Shading Rate Image con 1×1, 2×2 o 4×4 por tesela de 16×16 píxeles. 4. Opacos con VRS: la geometría opaca se dibuja con la imagen de tasas adjunta. 5. Imagen final: cielo, transparentes y post-proceso siguen en URP.</desc>
+								<rect class="pl-box" x="8" y="4" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="30">01</text>
+								<text class="pl-label" x="64" y="34">Prepass de normales</text>
+								<text class="pl-sub" x="64" y="62">Normal + detalle</text>
+								<path class="pl-arrow" d="M170,92 V112" /><path class="pl-head" d="M165,106 L170,114 L175,106Z" />
+								<rect class="pl-box" x="8" y="118" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="144">02</text>
+								<text class="pl-label" x="64" y="148">Análisis en compute</text>
+								<text class="pl-sub" x="64" y="176">Bordes · Sobel</text>
+								<path class="pl-arrow" d="M170,206 V226" /><path class="pl-head" d="M165,220 L170,228 L175,220Z" />
+								<rect class="pl-box is-key" x="8" y="232" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="258">03</text>
+								<text class="pl-label" x="64" y="262">Mapa de tasas</text>
+								<text class="pl-sub" x="64" y="290">1×1 · 2×2 · 4×4</text>
+								<path class="pl-arrow" d="M170,320 V340" /><path class="pl-head" d="M165,334 L170,342 L175,334Z" />
+								<rect class="pl-box" x="8" y="346" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="372">04</text>
+								<text class="pl-label" x="64" y="376">Opacos con VRS</text>
+								<text class="pl-sub" x="64" y="404">SRI adjunta</text>
+								<path class="pl-arrow" d="M170,434 V454" /><path class="pl-head" d="M165,448 L170,456 L175,448Z" />
+								<rect class="pl-box" x="8" y="460" width="324" height="84" rx="8" />
+								<text class="pl-n" x="24" y="486">05</text>
+								<text class="pl-label" x="64" y="490">Imagen final</text>
+								<text class="pl-sub" x="64" y="518">Resto de URP</text>
+							</svg>
+							<figcaption class="mono">Un fotograma con VRS adaptativo</figcaption>
+						</figure>
+					</section>
+
+					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
+						<h2 id="l2-title">Mi rol</h2>
+						<div class="pp-prose">
+							<p>Proyecto individual, dirigido por Francisco Núñez Villagómez: diseño, implementación y evaluación del sistema completo.</p>
+						</div>
+						<ul class="checklist">
+							<li>GeometryVrsRendererFeature: un ScriptableRendererFeature para el Render Graph de URP que sustituye el pase de opacos y le adjunta la Shading Rate Image.</li>
+							<li>Compute shaders en HLSL: el análisis de contenido (normales, Sobel y contraste) y la comparación de calidad PSNR/SSIM por bloques de 8×8.</li>
+							<li>HeavyLit: un shader lit de URP con carga de fragment ajustable, para medir con la escena limitada por la GPU.</li>
+							<li>VrsBenchmark: banco de pruebas automatizado que recorre modos, sensibilidades y cargas, y exporta cada medición a CSV.</li>
+							<li>analyze_vrs.py: análisis en Python con pandas, NumPy y Matplotlib que genera las gráficas y un informe de cada campaña de medida.</li>
+							<li>Control en juego: modos Off, adaptativo, 1×1, 2×2 y 4×4, vista de depuración de tasas y carga ajustable en tiempo real.</li>
+						</ul>
+							<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 1300 / 691">
+									<img src="../../images/projects/vrs-tool-editor.jpg" alt="Editor de Unity con la escena de prueba a 4K y el Inspector de los componentes Geometry Vrs Controller y Vrs Benchmark: modo Content Adaptive y barridos de modos, de sensibilidad y de carga." width="1300" height="691" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">El proyecto en el editor: la escena de prueba a 4K y, a la derecha, el controlador del VRS y el banco de pruebas con sus barridos.</figcaption>
+							</figure>
+					</section>
+
+					<section class="pp-sec" id="l3" aria-labelledby="l3-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
+						<h2 id="l3-title">Cómo funciona</h2>
+						<div class="crux-list">
+								<article class="crux" data-reveal aria-labelledby="crux-1-title">
+									<header class="crux-head">
+										<span class="crux-no mono">Pieza 01</span>
+										<h3 id="crux-1-title">VRS real dentro de URP</h3>
+									</header>
+									<dl class="crux-rows">
+										<div class="crux-row crux-row--p"><dt>Problema</dt><dd>URP no deja adjuntar una Shading Rate Image a su pase interno de opacos: <code>SetShadingRateImageAttachment</code> solo funciona en pases propios, <code>UniversalRenderer</code> es <code>sealed</code> y <code>DrawObjectsPass</code>, <code>internal</code>.</dd></div>
+										<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Sustituir el pase de opacos con API pública. Un ScriptableRendererFeature replica la lista de opacos de URP, la dibuja en un pase propio del Render Graph con la imagen de tasas adjunta y deja que esa imagen mande sobre la tasa. El renderer de URP deja de dibujar los opacos (Opaque Layer Mask = Nothing); el cielo, los transparentes y el post-proceso siguen siendo suyos.</dd></div>
+										<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>VRS real sobre la geometría de la escena, sin plugin nativo en C++ y sin modificar URP: todo con la API pública de Unity 6.</dd></div>
+									</dl>
+								</article>
+							<figure class="code-block" data-reveal>
+								<figcaption>
+									<span>Fragmento real · C#</span>
+									<button class="copy-btn" type="button" data-copy="// GeometryVrsRendererFeature.cs · pase de opacos propio con la SRI adjunta (fragmento)&#10;using (var builder = renderGraph.AddRasterRenderPass&lt;DrawData&gt;(&quot;VRS Geometry Opaques&quot;, out var data))&#10;{&#10;    data.list = list;&#10;    builder.UseRendererList(list);         // los opacos que URP ya no dibuja&#10;    builder.UseAllGlobalTextures(true);    // sombras e iluminación de URP&#10;    builder.SetRenderAttachment(color, 0);&#10;    builder.SetRenderAttachmentDepth(depth, AccessFlags.ReadWrite);&#10;&#10;    if (useImageVrs &amp;&amp; sri.IsValid())&#10;    {&#10;        // La SRI por imagen manda: mantener primitiva, sobrescribir con la imagen.&#10;        builder.SetShadingRateImageAttachment(sri);&#10;        builder.SetShadingRateCombiner(ShadingRateCombinerStage.Primitive, ShadingRateCombiner.Keep);&#10;        builder.SetShadingRateCombiner(ShadingRateCombinerStage.Fragment, ShadingRateCombiner.Override);&#10;    }&#10;&#10;    builder.SetRenderFunc((DrawData d, RasterGraphContext ctx) =&gt; ctx.cmd.DrawRendererList(d.list));&#10;}" data-toast="Código copiado" aria-label="Copiar código">
+										<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+										<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+									</button>
+								</figcaption>
+								<pre tabindex="0" aria-label="Código C# del pase de opacos con VRS"><code class="language-csharp"><span class="t-c">// GeometryVrsRendererFeature.cs · pase de opacos propio con la SRI adjunta (fragmento)</span>
+<span class="t-k">using</span> (<span class="t-k">var</span> builder = renderGraph.AddRasterRenderPass&lt;<span class="t-t">DrawData</span>&gt;(<span class="t-n">"VRS Geometry Opaques"</span>, <span class="t-k">out</span> <span class="t-k">var</span> data))
+{
+    data.list = list;
+    builder.UseRendererList(list);         <span class="t-c">// los opacos que URP ya no dibuja</span>
+    builder.UseAllGlobalTextures(<span class="t-k">true</span>);    <span class="t-c">// sombras e iluminación de URP</span>
+    builder.SetRenderAttachment(color, <span class="t-n">0</span>);
+    builder.SetRenderAttachmentDepth(depth, <span class="t-t">AccessFlags</span>.ReadWrite);
+
+    <span class="t-k">if</span> (useImageVrs &amp;&amp; sri.IsValid())
+    {
+        <span class="t-c">// La SRI por imagen manda: mantener primitiva, sobrescribir con la imagen.</span>
+        builder.SetShadingRateImageAttachment(sri);
+        builder.SetShadingRateCombiner(<span class="t-t">ShadingRateCombinerStage</span>.Primitive, <span class="t-t">ShadingRateCombiner</span>.Keep);
+        builder.SetShadingRateCombiner(<span class="t-t">ShadingRateCombinerStage</span>.Fragment, <span class="t-t">ShadingRateCombiner</span>.Override);
+    }
+
+    builder.SetRenderFunc((<span class="t-t">DrawData</span> d, <span class="t-t">RasterGraphContext</span> ctx) =&gt; ctx.cmd.DrawRendererList(d.list));
+}</code></pre>
+							</figure>
+							<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 1518 / 900">
+									<img src="../../images/projects/vrs-tool-frame-debugger.jpg" alt="Frame Debugger de Unity a 4K con los pases VRS Geometry Normals Prepass, VRS Geometry Analysis, VrsConversion y VRS Geometry Opaques, seguidos del cielo y la copia final de URP." width="1518" height="900" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Frame Debugger del sistema final: prepass de normales, análisis en compute, conversión a imagen de tasas y el pase de opacos propio, antes del cielo de URP.</figcaption>
+							</figure>
+								<article class="crux" data-reveal aria-labelledby="crux-2-title">
+									<header class="crux-head">
+										<span class="crux-no mono">Pieza 02</span>
+										<h3 id="crux-2-title">Decidir la tasa de cada zona</h3>
+									</header>
+									<dl class="crux-rows">
+										<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Hay que saber qué zonas aguantan menos sombreado en cada fotograma, sin que el análisis se coma el ahorro.</dd></div>
+										<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Un prepass escribe la normal de cada píxel (RGB) y un indicador del detalle del albedo (A). Un compute shader revisa el vecindario 3×3: la discontinuidad de normales marca bordes y siluetas; Sobel y contraste, el detalle de textura. Doble umbral: por encima, 1×1; por encima del 40&nbsp;%, 2×2; el resto, 4×4. Todo con datos del fotograma actual, sin histórico.</dd></div>
+										<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>El análisis y la conversión cuestan unos 0,17 ms por fotograma, y el sistema ya compensa a partir de unas 25 iteraciones de carga por píxel. Los bordes y el detalle conservan la tasa completa; las zonas planas bajan a 4×4.</dd></div>
+									</dl>
+								</article>
+							<figure class="code-block" data-reveal>
+								<figcaption>
+									<span>Fragmento real · HLSL</span>
+									<button class="copy-btn" type="button" data-copy="// VrsGeometryAnalysis.compute · clasificación de cada píxel (fragmento)&#10;[unroll]&#10;for (int dy = -1; dy &lt;= 1; ++dy)&#10;{&#10;    [unroll]&#10;    for (int dx = -1; dx &lt;= 1; ++dx)&#10;    {&#10;        int2 sp = clamp(p + int2(dx, dy), lo, hi);&#10;        float4 ns = _Normals.Load(int3(sp, 0));&#10;        edgeGeo = max(edgeGeo, length(nc - ns.xyz));   // normales: bordes y siluetas&#10;        tex[k++] = ns.a;                                // proxy del detalle de textura&#10;    }&#10;}&#10;// ... Sobel (edgeTex) y contraste (max - min) sobre las 9 muestras de tex&#10;&#10;if (edgeGeo &gt; edgeSens || edgeTex &gt; texSens || contrast &gt; texSens)&#10;    _ColorMask[id.xy] = _VrsColor1x1;&#10;else if (edgeGeo &gt; edgeSens * 0.4 || edgeTex &gt; texSens * 0.4 || contrast &gt; texSens * 0.4)&#10;    _ColorMask[id.xy] = _VrsColor2x2;&#10;else&#10;    _ColorMask[id.xy] = _VrsColor4x4;" data-toast="Código copiado" aria-label="Copiar código">
+										<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+										<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+									</button>
+								</figcaption>
+								<pre tabindex="0" aria-label="Código HLSL del análisis de contenido"><code class="language-hlsl"><span class="t-c">// VrsGeometryAnalysis.compute · clasificación de cada píxel (fragmento)</span>
+[unroll]
+<span class="t-k">for</span> (<span class="t-k">int</span> dy = -<span class="t-n">1</span>; dy &lt;= <span class="t-n">1</span>; ++dy)
+{
+    [unroll]
+    <span class="t-k">for</span> (<span class="t-k">int</span> dx = -<span class="t-n">1</span>; dx &lt;= <span class="t-n">1</span>; ++dx)
+    {
+        <span class="t-t">int2</span> sp = clamp(p + <span class="t-t">int2</span>(dx, dy), lo, hi);
+        <span class="t-t">float4</span> ns = _Normals.Load(<span class="t-t">int3</span>(sp, <span class="t-n">0</span>));
+        edgeGeo = max(edgeGeo, length(nc - ns.xyz));   <span class="t-c">// normales: bordes y siluetas</span>
+        tex[k++] = ns.a;                                <span class="t-c">// proxy del detalle de textura</span>
+    }
+}
+<span class="t-c">// ... Sobel (edgeTex) y contraste (max - min) sobre las 9 muestras de tex</span>
+
+<span class="t-k">if</span> (edgeGeo &gt; edgeSens || edgeTex &gt; texSens || contrast &gt; texSens)
+    _ColorMask[id.xy] = _VrsColor1x1;
+<span class="t-k">else</span> <span class="t-k">if</span> (edgeGeo &gt; edgeSens * <span class="t-n">0.4</span> || edgeTex &gt; texSens * <span class="t-n">0.4</span> || contrast &gt; texSens * <span class="t-n">0.4</span>)
+    _ColorMask[id.xy] = _VrsColor2x2;
+<span class="t-k">else</span>
+    _ColorMask[id.xy] = _VrsColor4x4;</code></pre>
+							</figure>
+							<figure class="compare" data-reveal data-gizmo="figure.compare">
+								<div class="compare-stage">
+									<div class="compare-layer compare-before">
+										<img src="../../images/projects/vrs-tool-escena.jpg" alt="Fotograma de la escena de prueba renderizado con VRS adaptativo." width="1208" height="680" loading="lazy" decoding="async" />
+										<span class="compare-tag">Escena</span>
+									</div>
+									<div class="compare-layer compare-after">
+										<img src="../../images/projects/vrs-tool-mapa.jpg" alt="Mapa de tasas del mismo fotograma: rojo en bordes y detalle, verde en zonas intermedias y azul oscuro en zonas planas." width="1208" height="680" loading="lazy" decoding="async" />
+										<span class="compare-tag">Mapa de tasas</span>
+									</div>
+									<span class="compare-handle" aria-hidden="true"></span>
+									<input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar: escena renderizada frente a su mapa de tasas" />
+								</div>
+								<figcaption class="mono">Rojo 1×1 (59&nbsp;%) · verde 2×2 (15&nbsp;%) · azul 4×4 (26&nbsp;%) · arrastra o usa las flechas</figcaption>
+							</figure>
+							<article class="crux" data-reveal aria-labelledby="crux-3-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Pieza 03</span>
+									<h3 id="crux-3-title">Medir ahorro y calidad a la vez</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Ahorrar GPU solo vale la pena si la imagen no se resiente, así que hay que medir las dos cosas en las mismas condiciones.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Un banco de pruebas automatizado recorre modos, sensibilidades y cargas, mide el tiempo de GPU y compara cada fotograma con la misma escena renderizada a tasa completa, calculando PSNR y SSIM en la GPU por bloques de 8×8. Cada medición se exporta a CSV y un script en Python genera las gráficas.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>El punto de operación (sensibilidad de textura 0,50 y de borde 0,25) sale de 28 combinaciones y dos barridos de 102 puntos, y el coste de tasa que se lee de la imagen predice el tiempo de GPU con un R² de 0,9992.</dd></div>
+								</dl>
+							</article>
+							<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 1418 / 832">
+									<img src="../../images/projects/vrs-tool-equilibrio.jpg" alt="Gráfica de SSIM frente al ahorro real de GPU para distintas sensibilidades de textura, con la franja sin pérdida perceptible y el punto de operación marcado." width="1418" height="832" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Curva calidad-ahorro: el punto elegido es la rodilla, donde casi se duplica el ahorro del punto conservador perdiendo cuatro milésimas de SSIM.</figcaption>
+							</figure>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
+						<h2 id="l4-title">Resultado</h2>
+						<ul class="pp-stats pp-stats--compact" data-reveal aria-label="Cifras">
+							<li><strong>20,6<small>%</small></strong><span>menos tiempo de GPU a 4K</span></li>
+							<li><strong>0,995</strong><span>SSIM: igual a la vista que sin VRS</span></li>
+							<li><strong>0,17<small>ms</small></strong><span>cuesta el análisis por fotograma</span></li>
+						</ul>
+						<div class="bench" data-reveal>
+							<table class="bench-table">
+								<caption class="mono">Comparativa de modos · 4K · RTX 5070 Ti Laptop</caption>
+								<thead>
+									<tr><th scope="col">Modo</th><th scope="col">GPU (ms)</th><th scope="col">Ahorro</th><th scope="col">SSIM</th></tr>
+								</thead>
+								<tbody>
+									<tr><th scope="row">Sin VRS</th><td>11,19</td><td>—</td><td>—</td></tr>
+									<tr><th scope="row">Adaptativo</th><td>8,89</td><td>20,6&nbsp;%</td><td>0,995</td></tr>
+									<tr><th scope="row">Uniforme 2×2</th><td>5,66</td><td>49,4&nbsp;%</td><td>0,979</td></tr>
+									<tr><th scope="row">Uniforme 4×4</th><td>4,12</td><td>63,2&nbsp;%</td><td>0,897</td></tr>
+								</tbody>
+							</table>
+							<p class="pp-note mono">3840×2160, carga de 250 iteraciones por píxel y media de 8 pasadas. SSIM frente a la misma escena a tasa completa: por encima de 0,99 la diferencia es imperceptible. PSNR: 51,0 dB el adaptativo, 38,9 dB el 2×2 y 32,3 dB el 4×4.</p>
+						</div>
+						<figure class="pp-trio" data-reveal>
+							<div class="pp-trio-row">
+									<div class="pp-trio-item">
+										<div class="media">
+											<img src="../../images/projects/vrs-tool-cmp-1x1.jpg" alt="Detalle ampliado de la escena a tasa completa: vetas finas rojizas sobre piezas turquesa, nítidas." width="632" height="710" loading="lazy" decoding="async" />
+										</div>
+										<p class="pp-trio-tag mono">Referencia 1×1<span>tasa completa</span></p>
+									</div>
+									<div class="pp-trio-item">
+										<div class="media">
+											<img src="../../images/projects/vrs-tool-cmp-adaptativo.jpg" alt="El mismo detalle con VRS adaptativo: idéntico a la referencia." width="632" height="710" loading="lazy" decoding="async" />
+										</div>
+										<p class="pp-trio-tag mono">Adaptativo<span>SSIM 0,995</span></p>
+									</div>
+									<div class="pp-trio-item">
+										<div class="media">
+											<img src="../../images/projects/vrs-tool-cmp-4x4.jpg" alt="El mismo detalle con tasa uniforme 4×4: las vetas finas aparecen emborronadas y en bloques." width="632" height="710" loading="lazy" decoding="async" />
+										</div>
+										<p class="pp-trio-tag mono">Uniforme 4×4<span>SSIM 0,897</span></p>
+									</div>
+							</div>
+							<figcaption class="mono">El mismo detalle del fotograma a 4K, ampliado ×2. El adaptativo no se distingue de la referencia; el 4×4 uniforme emborrona las vetas finas.</figcaption>
+						</figure>
+						<div class="pp-prose">
+							<p>Las tasas uniformes ahorran más en bruto, pero a costa de calidad visible. El modo adaptativo ahorra a calidad fija: en su punto de operación se queda en la franja sin pérdida perceptible.</p>
+							<p>El 4×4 divide el coste entre 6,6, no entre 16: el VRS recorta el pixel shader, pero no la rasterización ni el ancho de banda. Y el modo adaptativo rinde más cuanto más cara es la escena: su ventaja crece con la carga, hasta un 26&nbsp;% a 600 iteraciones por píxel.</p>
+						</div>
+							<figure class="pp-shot" data-reveal>
+								<div class="media" style="--ar: 1484 / 829">
+									<img src="../../images/projects/vrs-tool-calidad.jpg" alt="Gráfica de SSIM frente al ahorro de GPU: content-adaptive SSIM 0,995, PSNR 51 dB, ahorro 21&nbsp;%; Force2x2 SSIM 0,979, ahorro 49&nbsp;%; Force4x4 SSIM 0,897, ahorro 63&nbsp;%." width="1484" height="829" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</div>
+								<figcaption class="mono">Rendimiento frente a calidad: el adaptativo es el único modo que se queda en la franja sin pérdida perceptible (SSIM ≥ 0,99).</figcaption>
+							</figure>
+					</section>
+
+					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">05</span></p>
+						<h2 id="l5-title">En imágenes</h2>
+						<div class="pp-gallery">
+							<a class="media g-item" href="../../images/projects/vrs-tool-cover.jpg" data-lightbox data-caption="La escena de prueba: una malla densa de geometría que llena la pantalla, con el material de carga HeavyLit." data-reveal style="--i:0">
+								<img src="../../images/projects/vrs-tool-cover-800.jpg" alt="Render de la escena de prueba: una espiral de piezas turquesa y marrón que ocupa toda la pantalla." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/vrs-tool-normales.jpg" data-lightbox data-caption="Salida del prepass: la normal de mundo de cada píxel en RGB, la entrada del análisis." data-reveal style="--i:1">
+								<img src="../../images/projects/vrs-tool-normales-800.jpg" alt="Textura de normales de la escena de prueba en verdes, rojos y azules sobre fondo negro." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/vrs-tool-modos.jpg" data-lightbox data-caption="Tiempo de GPU por modo a 4K: sin VRS 11,19 ms; adaptativo 8,89; 2×2 5,66; y 4×4 4,12." data-reveal style="--i:2">
+								<img src="../../images/projects/vrs-tool-modos-800.jpg" alt="Gráfica de barras del tiempo de GPU por modo (Off, Content Adaptive, Force1x1, Force2x2 y Force4x4), con sus FPS y su ahorro." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/vrs-tool-reparto.jpg" data-lightbox data-caption="Reparto de tasas del modo adaptativo: 58,9 % de la pantalla a 1×1, 15,3 % a 2×2 y 25,8 % a 4×4, con un coste medio de sombreado de 0,643." data-reveal style="--i:3">
+								<img src="../../images/projects/vrs-tool-reparto-800.jpg" alt="Gráfico de anillo con el reparto de tasas: 1×1 58,9 %, 2×2 15,3 %, 4×4 25,8 % y el coste medio 0,643 en el centro." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/vrs-tool-coste.jpg" data-lightbox data-caption="Coste de sombreado real frente al teórico, por modo." data-reveal style="--i:4">
+								<img src="../../images/projects/vrs-tool-coste-800.jpg" alt="Gráfica de barras del coste de sombreado relativo a Off, real frente a teórico: content-adaptive 0,680 frente a 0,643; Force4x4 0,151 frente a 0,063." loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<section class="pp-end section-blueprint theme-dark" data-nav="dark" aria-labelledby="pp-end-title">
+			<div class="container">
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
+				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="necosmicat-dealers.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">Necosmicat Dealers</span></a>
+					<a class="pp-pager-link pp-pager-next" href="adaptive-quality.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">Calidad gráfica adaptativa</span></a>
+				</nav>
+				<p class="pp-back"><a class="more" href="../index.html#herramientas"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a herramientas</a></p>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTO (compacto) ================= -->
+		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container pp-contact-inner">
+				<div class="pp-contact-text">
+					<p class="eyebrow">Contacto</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+				</div>
+				<div class="pp-contact-actions">
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="../../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer pp-footer">
+		<div class="container footer-grid">
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>
+				<a href="#top" data-ski>Volver arriba ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+			</div>
+		</div>
+	</footer>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

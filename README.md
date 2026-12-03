@@ -10,14 +10,27 @@ sin que la temática se meta en los textos: el contenido habla de proyectos, no 
 
 | Ruta | Qué es |
 | --- | --- |
-| `index.html` | Portada: inicio, proyectos, herramientas, trayectoria, sobre mí y contacto |
-| `projects/*.html` | Una página por proyecto (misma plantilla) |
-| `cv.html` | CV imprimible en A4 (independiente del resto del diseño) |
-| `404.html` | Página «no encontrada» |
+| `index.html` | Portada en inglés (la versión por defecto): inicio, proyectos, herramientas, trayectoria, sobre mí y contacto |
+| `projects/*.html` | Una página por proyecto, en inglés (misma plantilla) |
+| `es/index.html`, `es/projects/*.html` | Versión en español de la portada y de cada proyecto, con la misma estructura |
+| `cv.html` | CV en inglés, imprimible en A4 (independiente del resto del diseño; lo enlazan las dos versiones) |
+| `404.html` | Página «no encontrada» (en inglés, con enlace a la portada en español) |
 | `assets/css/alpine.css` | Sistema de diseño: colores, tipografía, retícula y componentes |
 | `assets/css/project.css` | Estilos propios de las páginas de proyecto |
 | `assets/js/alpine.js` | Interacción: parallax, menú móvil, índice de cada proyecto, animaciones, modo dev… |
 | `assets/img/` | Escena del hero, texturas (curvas de nivel, cresta) y favicon |
+
+## Idiomas
+
+- **Inglés por defecto** en la raíz y **español en `/es/`**. El botón de la cabecera (`ES` / `EN`, junto al CV) lleva a la
+  misma página en el otro idioma; en la portada conserva la sección en la que estás (`#projects` ↔ `#proyectos`, etc.).
+- Cada página declara su versión en el otro idioma (`hreflang`), su `canonical` y su `og:locale`.
+- **Al cambiar un texto, cámbialo en las dos versiones** (p. ej. `projects/anima.html` y `es/projects/anima.html`).
+  Las páginas de `/es/` enlazan los recursos un nivel más arriba (`../../images/…`, `../../assets/…`, `../../cv.html`).
+- **Imágenes con texto** (gráficas y diagramas): la versión inglesa lleva el sufijo `-en`
+  (`vrs-tool-modos-en.jpg`, miniatura `vrs-tool-modos-en-800.jpg`); las páginas en español usan la original.
+- Los textos que genera el JavaScript (pausar animaciones, visor de imágenes, modo dev…) están en el objeto `T`
+  de `assets/js/alpine.js` y se eligen según el `<html lang>` de la página.
 
 ## Cómo rellenar el contenido
 
@@ -45,7 +58,7 @@ Todo lo pendiente está marcado con comentarios `<!-- TODO: … -->`. Búscalos 
 
 ## Modo dev
 
-Pulsa la tecla <kbd>`</kbd> (o «v1.0 · modo dev» en el pie) para ver la retícula de 12 columnas,
+Pulsa la tecla <kbd>`</kbd> (o «v1.0 · dev mode» / «v1.0 · modo dev» en el pie) para ver la retícula de 12 columnas,
 los huecos pendientes (`TODO`), un panel de rendimiento y el Cervino en *wireframe*.
 
 ## Probar en local

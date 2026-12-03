@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Necosmicat Dealers · Mario Sanz Sancho</title>
+	<meta name="description" content="Necosmicat Dealers, juego de gestión para móvil: una estación espacial llevada por gatos. Mario Sanz Sancho programó las salas, la simulación de la tripulación y la economía de producción, el 60 % del código C#." />
+	<meta name="theme-color" content="#0B1226" />
+	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:locale:alternate" content="en_US" />
+	<meta property="og:url" content="https://mariosanzsancho.github.io/es/projects/necosmicat-dealers.html" />
+	<meta property="og:title" content="Necosmicat Dealers · Mario Sanz Sancho" />
+	<meta property="og:description" content="Juego de gestión para móvil: una estación espacial llevada por gatos, con negocios legales y no tan legales. Unity · C# · Android." />
+	<meta property="og:site_name" content="Mario Sanz Sancho · Portfolio" />
+	<meta property="og:image" content="https://mariosanzsancho.github.io/images/projects/necosmicat-dealers-cover.jpg" />
+	<meta property="og:image:width" content="1600" />
+	<meta property="og:image:height" content="900" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<link rel="canonical" href="https://mariosanzsancho.github.io/es/projects/necosmicat-dealers.html" />
+	<link rel="alternate" hreflang="en" href="https://mariosanzsancho.github.io/projects/necosmicat-dealers.html" />
+	<link rel="alternate" hreflang="es" href="https://mariosanzsancho.github.io/es/projects/necosmicat-dealers.html" />
+	<link rel="alternate" hreflang="x-default" href="https://mariosanzsancho.github.io/projects/necosmicat-dealers.html" />
+	<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+	<script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.__hornliReady) document.documentElement.classList.add('js-failed'); }, 3000);</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" />
+	<link rel="stylesheet" href="../../assets/css/alpine.css" />
+	<link rel="stylesheet" href="../../assets/css/project.css" />
+	<script type="module" src="../../assets/js/alpine.js"></script>
+</head>
+<body data-page="project" data-biome="necosmicat-dealers">
+
+	<a class="skip-link" href="#content">Saltar al contenido</a>
+
+	<!-- ================= HEADER (same as index.html; no altimeter on these pages) ================= -->
+	<header class="site-header" data-theme="scene">
+		<div class="container header-inner">
+			<a href="../index.html" class="brand" aria-label="Mario Sanz, volver al inicio">
+				<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 11 6l3 5 2-3 5 11"/></svg></span>
+				<span class="brand-name">Mario Sanz</span>
+			</a>
+			<nav class="main-nav" aria-label="Principal">
+				<ul>
+					<li><a href="../index.html#proyectos" aria-current="true">Proyectos</a></li>
+					<li><a href="../index.html#herramientas">Herramientas</a></li>
+					<li><a href="../index.html#trayectoria">Trayectoria</a></li>
+					<li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+					<li><a href="../index.html#contacto">Contacto</a></li>
+				</ul>
+			</nav>
+			<a class="lang-switch" href="../../projects/necosmicat-dealers.html" hreflang="en" lang="en" data-lang-switch><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span aria-hidden="true">EN</span><span class="sr-only">English</span></a>
+			<a href="../../cv.html" class="btn btn-red btn-cv">CV
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+			</a>
+			<button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span><span class="sr-only">Menú</span></button>
+		</div>
+		<div class="read-progress" aria-hidden="true"></div>
+	</header>
+
+	<!-- Mobile menu sheet -->
+	<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú">
+		<ol>
+			<li><a href="../index.html#proyectos" style="--i:0">Proyectos</a></li>
+			<li><a href="../index.html#herramientas" style="--i:1">Herramientas</a></li>
+			<li><a href="../index.html#trayectoria" style="--i:2">Trayectoria</a></li>
+			<li><a href="../index.html#sobre-mi" style="--i:3">Sobre mí</a></li>
+			<li><a href="../index.html#contacto" style="--i:4">Contacto</a></li>
+		</ol>
+		<div class="mobile-menu-foot">
+			<a href="../../cv.html" class="btn btn-red">Ver CV</a>
+			<a href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+		</div>
+	</div>
+
+	<!-- Arte del bioma: se define una vez y cada hueco lo reutiliza con <use href="#biome">. -->
+	<svg class="pp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+		<symbol id="biome" viewBox="0 0 800 500"><defs><radialGradient id="biome-neb" cx=".62" cy=".3" r=".5"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></radialGradient></defs><rect width="800" height="500" fill="url(#biome-neb)"/><g class="b-stars"><circle cx="498" cy="245" r="1.4"/><circle cx="754" cy="244" r="1.5"/><circle cx="23" cy="154" r="1.5"/><circle cx="519" cy="297" r="0.5"/><circle cx="375" cy="81" r="1.1"/><circle cx="459" cy="4" r="0.7"/><circle cx="224" cy="302" r="1.3"/><circle cx="128" cy="263" r="0.6"/><circle cx="494" cy="42" r="0.4"/><circle cx="697" cy="69" r="0.7"/><circle cx="786" cy="288" r="0.7"/><circle cx="769" cy="178" r="1.2"/><circle cx="164" cy="311" r="1.2"/><circle cx="773" cy="295" r="0.8"/><circle cx="289" cy="55" r="0.6"/><circle cx="52" cy="99" r="1.1"/><circle cx="3" cy="224" r="0.8"/><circle cx="248" cy="270" r="1.0"/><circle cx="253" cy="159" r="1.2"/><circle cx="46" cy="322" r="0.4"/><circle cx="600" cy="279" r="0.4"/><circle cx="630" cy="121" r="1.1"/><circle cx="7" cy="15" r="0.6"/><circle cx="764" cy="65" r="1.3"/><circle cx="744" cy="311" r="0.8"/><circle cx="284" cy="173" r="1.3"/><circle cx="86" cy="247" r="1.4"/><circle cx="688" cy="12" r="1.5"/><circle cx="73" cy="112" r="1.1"/><circle cx="734" cy="112" r="1.5"/><circle cx="436" cy="103" r="0.8"/><circle cx="142" cy="26" r="0.6"/><circle cx="551" cy="329" r="0.6"/><circle cx="39" cy="326" r="1.0"/><circle cx="325" cy="78" r="1.1"/><circle cx="661" cy="150" r="0.9"/><circle cx="45" cy="302" r="0.4"/><circle cx="395" cy="277" r="0.6"/><circle cx="585" cy="313" r="1.2"/><circle cx="630" cy="35" r="0.9"/><circle cx="119" cy="279" r="0.8"/><circle cx="363" cy="330" r="1.4"/><circle cx="781" cy="150" r="1.0"/><circle cx="584" cy="158" r="0.7"/><circle cx="323" cy="48" r="0.9"/><circle cx="791" cy="317" r="1.2"/><circle cx="399" cy="112" r="0.5"/><circle cx="218" cy="258" r="1.4"/><circle cx="289" cy="259" r="1.3"/><circle cx="556" cy="219" r="1.3"/><circle cx="291" cy="232" r="0.7"/><circle cx="389" cy="254" r="1.2"/><circle cx="235" cy="312" r="1.2"/><circle cx="465" cy="4" r="1.1"/><circle cx="201" cy="222" r="1.0"/><circle cx="653" cy="214" r="1.4"/><circle cx="278" cy="213" r="1.3"/><circle cx="663" cy="116" r="1.4"/><circle cx="696" cy="227" r="1.6"/><circle cx="765" cy="171" r="1.0"/></g><path class="ridge-back b-r1" d="M-10,363 15,368 40,369 62,370 91,366 111,367 125,367 147,369 162,370 185,367 201,365 223,366 255,369 280,376 298,379 326,385 358,388 391,383 415,380 450,379 493,373 516,376 541,374 569,374 603,369 620,370 645,372 674,369 705,370 740,373 767,371 788,368 810,363 L810,505 L-10,505Z"/><path class="b-r2" d="M150,505 L150,420 L300,160 L360,300 L400,280 L440,300 L500,160 L650,420 L650,505Z"/><path class="b-r3" d="M170,505 L170,440 L300,215 L335,300 L300,290 L240,420Z" opacity=".55"/><path class="b-r3" d="M630,505 L630,440 L500,215 L465,300 L500,290 L560,420Z" opacity=".55"/><circle cx="370" cy="345" r="5" class="b-acc"/><circle cx="430" cy="345" r="5" class="b-acc"/><path class="b-r3" d="M-10,457 35,453 74,449 143,449 198,448 236,452 276,453 311,453 350,453 417,456 474,457 530,459 606,459 674,459 722,462 761,461 810,459 L810,505 L-10,505Z"/></symbol>
+		<symbol id="biome-pano" viewBox="-800 0 2400 500"><defs><radialGradient id="biome-neb-pano" gradientUnits="userSpaceOnUse" cx="496" cy="150" r="400" gradientTransform="translate(0 56.25) scale(1 .625)"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></radialGradient></defs><rect x="-800" width="2400" height="500" fill="url(#biome-neb-pano)"/><g class="b-stars" transform="matrix(-1 0 0 1 0 0)"><circle cx="498" cy="245" r="1.4"/><circle cx="754" cy="244" r="1.5"/><circle cx="23" cy="154" r="1.5"/><circle cx="519" cy="297" r="0.5"/><circle cx="375" cy="81" r="1.1"/><circle cx="459" cy="4" r="0.7"/><circle cx="224" cy="302" r="1.3"/><circle cx="128" cy="263" r="0.6"/><circle cx="494" cy="42" r="0.4"/><circle cx="697" cy="69" r="0.7"/><circle cx="786" cy="288" r="0.7"/><circle cx="769" cy="178" r="1.2"/><circle cx="164" cy="311" r="1.2"/><circle cx="773" cy="295" r="0.8"/><circle cx="289" cy="55" r="0.6"/><circle cx="52" cy="99" r="1.1"/><circle cx="3" cy="224" r="0.8"/><circle cx="248" cy="270" r="1.0"/><circle cx="253" cy="159" r="1.2"/><circle cx="46" cy="322" r="0.4"/><circle cx="600" cy="279" r="0.4"/><circle cx="630" cy="121" r="1.1"/><circle cx="7" cy="15" r="0.6"/><circle cx="764" cy="65" r="1.3"/><circle cx="744" cy="311" r="0.8"/><circle cx="284" cy="173" r="1.3"/><circle cx="86" cy="247" r="1.4"/><circle cx="688" cy="12" r="1.5"/><circle cx="73" cy="112" r="1.1"/><circle cx="734" cy="112" r="1.5"/><circle cx="436" cy="103" r="0.8"/><circle cx="142" cy="26" r="0.6"/><circle cx="551" cy="329" r="0.6"/><circle cx="39" cy="326" r="1.0"/><circle cx="325" cy="78" r="1.1"/><circle cx="661" cy="150" r="0.9"/><circle cx="45" cy="302" r="0.4"/><circle cx="395" cy="277" r="0.6"/><circle cx="585" cy="313" r="1.2"/><circle cx="630" cy="35" r="0.9"/><circle cx="119" cy="279" r="0.8"/><circle cx="363" cy="330" r="1.4"/><circle cx="781" cy="150" r="1.0"/><circle cx="584" cy="158" r="0.7"/><circle cx="323" cy="48" r="0.9"/><circle cx="791" cy="317" r="1.2"/><circle cx="399" cy="112" r="0.5"/><circle cx="218" cy="258" r="1.4"/><circle cx="289" cy="259" r="1.3"/><circle cx="556" cy="219" r="1.3"/><circle cx="291" cy="232" r="0.7"/><circle cx="389" cy="254" r="1.2"/><circle cx="235" cy="312" r="1.2"/><circle cx="465" cy="4" r="1.1"/><circle cx="201" cy="222" r="1.0"/><circle cx="653" cy="214" r="1.4"/><circle cx="278" cy="213" r="1.3"/><circle cx="663" cy="116" r="1.4"/><circle cx="696" cy="227" r="1.6"/><circle cx="765" cy="171" r="1.0"/></g><g class="b-stars"><circle cx="498" cy="245" r="1.4"/><circle cx="754" cy="244" r="1.5"/><circle cx="23" cy="154" r="1.5"/><circle cx="519" cy="297" r="0.5"/><circle cx="375" cy="81" r="1.1"/><circle cx="459" cy="4" r="0.7"/><circle cx="224" cy="302" r="1.3"/><circle cx="128" cy="263" r="0.6"/><circle cx="494" cy="42" r="0.4"/><circle cx="697" cy="69" r="0.7"/><circle cx="786" cy="288" r="0.7"/><circle cx="769" cy="178" r="1.2"/><circle cx="164" cy="311" r="1.2"/><circle cx="773" cy="295" r="0.8"/><circle cx="289" cy="55" r="0.6"/><circle cx="52" cy="99" r="1.1"/><circle cx="3" cy="224" r="0.8"/><circle cx="248" cy="270" r="1.0"/><circle cx="253" cy="159" r="1.2"/><circle cx="46" cy="322" r="0.4"/><circle cx="600" cy="279" r="0.4"/><circle cx="630" cy="121" r="1.1"/><circle cx="7" cy="15" r="0.6"/><circle cx="764" cy="65" r="1.3"/><circle cx="744" cy="311" r="0.8"/><circle cx="284" cy="173" r="1.3"/><circle cx="86" cy="247" r="1.4"/><circle cx="688" cy="12" r="1.5"/><circle cx="73" cy="112" r="1.1"/><circle cx="734" cy="112" r="1.5"/><circle cx="436" cy="103" r="0.8"/><circle cx="142" cy="26" r="0.6"/><circle cx="551" cy="329" r="0.6"/><circle cx="39" cy="326" r="1.0"/><circle cx="325" cy="78" r="1.1"/><circle cx="661" cy="150" r="0.9"/><circle cx="45" cy="302" r="0.4"/><circle cx="395" cy="277" r="0.6"/><circle cx="585" cy="313" r="1.2"/><circle cx="630" cy="35" r="0.9"/><circle cx="119" cy="279" r="0.8"/><circle cx="363" cy="330" r="1.4"/><circle cx="781" cy="150" r="1.0"/><circle cx="584" cy="158" r="0.7"/><circle cx="323" cy="48" r="0.9"/><circle cx="791" cy="317" r="1.2"/><circle cx="399" cy="112" r="0.5"/><circle cx="218" cy="258" r="1.4"/><circle cx="289" cy="259" r="1.3"/><circle cx="556" cy="219" r="1.3"/><circle cx="291" cy="232" r="0.7"/><circle cx="389" cy="254" r="1.2"/><circle cx="235" cy="312" r="1.2"/><circle cx="465" cy="4" r="1.1"/><circle cx="201" cy="222" r="1.0"/><circle cx="653" cy="214" r="1.4"/><circle cx="278" cy="213" r="1.3"/><circle cx="663" cy="116" r="1.4"/><circle cx="696" cy="227" r="1.6"/><circle cx="765" cy="171" r="1.0"/></g><g class="b-stars" transform="matrix(-1 0 0 1 1600 0)"><circle cx="498" cy="245" r="1.4"/><circle cx="754" cy="244" r="1.5"/><circle cx="23" cy="154" r="1.5"/><circle cx="519" cy="297" r="0.5"/><circle cx="375" cy="81" r="1.1"/><circle cx="459" cy="4" r="0.7"/><circle cx="224" cy="302" r="1.3"/><circle cx="128" cy="263" r="0.6"/><circle cx="494" cy="42" r="0.4"/><circle cx="697" cy="69" r="0.7"/><circle cx="786" cy="288" r="0.7"/><circle cx="769" cy="178" r="1.2"/><circle cx="164" cy="311" r="1.2"/><circle cx="773" cy="295" r="0.8"/><circle cx="289" cy="55" r="0.6"/><circle cx="52" cy="99" r="1.1"/><circle cx="3" cy="224" r="0.8"/><circle cx="248" cy="270" r="1.0"/><circle cx="253" cy="159" r="1.2"/><circle cx="46" cy="322" r="0.4"/><circle cx="600" cy="279" r="0.4"/><circle cx="630" cy="121" r="1.1"/><circle cx="7" cy="15" r="0.6"/><circle cx="764" cy="65" r="1.3"/><circle cx="744" cy="311" r="0.8"/><circle cx="284" cy="173" r="1.3"/><circle cx="86" cy="247" r="1.4"/><circle cx="688" cy="12" r="1.5"/><circle cx="73" cy="112" r="1.1"/><circle cx="734" cy="112" r="1.5"/><circle cx="436" cy="103" r="0.8"/><circle cx="142" cy="26" r="0.6"/><circle cx="551" cy="329" r="0.6"/><circle cx="39" cy="326" r="1.0"/><circle cx="325" cy="78" r="1.1"/><circle cx="661" cy="150" r="0.9"/><circle cx="45" cy="302" r="0.4"/><circle cx="395" cy="277" r="0.6"/><circle cx="585" cy="313" r="1.2"/><circle cx="630" cy="35" r="0.9"/><circle cx="119" cy="279" r="0.8"/><circle cx="363" cy="330" r="1.4"/><circle cx="781" cy="150" r="1.0"/><circle cx="584" cy="158" r="0.7"/><circle cx="323" cy="48" r="0.9"/><circle cx="791" cy="317" r="1.2"/><circle cx="399" cy="112" r="0.5"/><circle cx="218" cy="258" r="1.4"/><circle cx="289" cy="259" r="1.3"/><circle cx="556" cy="219" r="1.3"/><circle cx="291" cy="232" r="0.7"/><circle cx="389" cy="254" r="1.2"/><circle cx="235" cy="312" r="1.2"/><circle cx="465" cy="4" r="1.1"/><circle cx="201" cy="222" r="1.0"/><circle cx="653" cy="214" r="1.4"/><circle cx="278" cy="213" r="1.3"/><circle cx="663" cy="116" r="1.4"/><circle cx="696" cy="227" r="1.6"/><circle cx="765" cy="171" r="1.0"/></g><path class="ridge-back b-r1" d="M-810,363 -788,368 -767,371 -740,373 -705,370 -674,369 -645,372 -620,370 -603,369 -569,374 -541,374 -516,376 -493,373 -450,379 -415,380 -391,383 -358,388 -326,385 -298,379 -280,376 -255,369 -223,366 -201,365 -185,367 -162,370 -147,369 -125,367 -111,367 -91,366 -62,370 -40,369 -15,368 15,368 40,369 62,370 91,366 111,367 125,367 147,369 162,370 185,367 201,365 223,366 255,369 280,376 298,379 326,385 358,388 391,383 415,380 450,379 493,373 516,376 541,374 569,374 603,369 620,370 645,372 674,369 705,370 740,373 767,371 788,368 812,368 833,371 860,373 895,370 926,369 955,372 980,370 997,369 1031,374 1059,374 1084,376 1107,373 1150,379 1185,380 1209,383 1242,388 1274,385 1302,379 1320,376 1345,369 1377,366 1399,365 1415,367 1438,370 1453,369 1475,367 1489,367 1509,366 1538,370 1560,369 1585,368 1610,363 L1610,505 L-810,505Z"/><path class="b-r2" d="M150,505 L150,420 L300,160 L360,300 L400,280 L440,300 L500,160 L650,420 L650,505Z"/><path class="b-r3" d="M170,505 L170,440 L300,215 L335,300 L300,290 L240,420Z" opacity=".55"/><path class="b-r3" d="M630,505 L630,440 L500,215 L465,300 L500,290 L560,420Z" opacity=".55"/><circle cx="370" cy="345" r="5" class="b-acc"/><circle cx="430" cy="345" r="5" class="b-acc"/><path class="b-r3" d="M-810,459 -761,461 -722,462 -674,459 -606,459 -530,459 -474,457 -417,456 -350,453 -311,453 -276,453 -236,452 -198,448 -143,449 -74,449 -35,453 35,453 74,449 143,449 198,448 236,452 276,453 311,453 350,453 417,456 474,457 530,459 606,459 674,459 722,462 761,461 839,461 878,462 926,459 994,459 1070,459 1126,457 1183,456 1250,453 1289,453 1324,453 1364,452 1402,448 1457,449 1526,449 1565,453 1610,457 L1610,505 L-810,505Z"/></symbol>
+		<filter id="pp-px" x="0" y="0" width="1" height="1"><feFlood x="4" y="4" width="2" height="2"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/></filter>
+		<filter id="pp-px-l" x="0" y="0" width="1" height="1"><feColorMatrix type="saturate" values=".55"/><feComposite in2="SourceGraphic" operator="in" result="d"/><feFlood x="8" y="8" width="2" height="2"/><feComposite width="18" height="18"/><feTile result="a"/><feComposite in="d" in2="a" operator="in"/><feMorphology operator="dilate" radius="9"/></filter>
+	</svg>
+
+	<main id="content" tabindex="-1">
+
+		<!-- ================= HERO · póster (cielo del bioma + cresta que tapa el pie del título) ================= -->
+		<section class="pp-hero" data-nav="scene" aria-labelledby="pp-title">
+			<div class="pp-hero-top">
+				<div class="pp-sky" aria-hidden="true">
+					<img class="pp-sky-photo" src="../../images/projects/necosmicat-dealers-cover-800.jpg" alt="" width="800" height="450" decoding="async" />
+					<svg class="pp-far" viewBox="-800 0 2400 500" preserveAspectRatio="xMidYMax slice" focusable="false"><use href="#biome-pano" x="-800" width="2400" height="500" /></svg>
+				</div>
+				<div class="container pp-head">
+					<nav class="pp-crumb mono" aria-label="Migas de pan">
+						<ol>
+							<li><a href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a></li>
+							<li aria-current="page"><span class="sr-only">Necosmicat Dealers, </span>05</li>
+						</ol>
+					</nav>
+					<p class="eyebrow pp-eyebrow">Juego · Móvil · 2024</p>
+					<h1 class="pp-title" id="pp-title"><span>Necosmicat Dealers</span></h1>
+				</div>
+			</div>
+			<div class="pp-rock">
+				<svg class="pp-crest" viewBox="0 0 1600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-10,72.2 15,75.0 40,75.7 53,69.6 78,66.6 93,64.6 109,61.3 133,63.4 163,58.2 176,65.2 196,64.9 222,67.7 238,68.4 254,59.6 278,65.1 299,63.7 315,61.6 344,61.1 367,66.5 389,70.3 404,67.4 424,62.7 438,65.4 458,61.6 474,71.1 495,67.4 517,60.1 546,61.3 559,67.9 582,70.6 600,66.6 617,71.6 646,71.8 660,75.9 679,65.0 699,72.6 718,69.5 742,71.0 758,69.5 775,65.4 798,62.9 811,64.3 824,73.7 845,72.6 869,71.3 891,64.1 917,64.6 943,71.8 971,66.1 997,63.9 1012,65.0 1032,65.1 1052,59.0 1077,54.5 1100,56.9 1126,52.9 1148,51.4 1170,47.7 1191,41.3 1209,39.3 1236,35.4 1260,39.4 1290,28.3 1308,23.8 1331,26.3 1344,24.5 1363,20.3 1386,19.6 1398,22.1 1412,23.5 1438,30.0 1453,28.5 1473,39.0 1498,44.2 1517,44.1 1535,41.1 1559,43.5 1583,51.4 1596,56.4 L1610,102 L-10,102Z" /><path class="pp-cornice" d="M-10,72.2 15,75.0 40,75.7 53,69.6 78,66.6 93,64.6 109,61.3 133,63.4 163,58.2 176,65.2 196,64.9 222,67.7 238,68.4 254,59.6 278,65.1 299,63.7 315,61.6 344,61.1 367,66.5 389,70.3 404,67.4 424,62.7 438,65.4 458,61.6 474,71.1 495,67.4 517,60.1 546,61.3 559,67.9 582,70.6 600,66.6 617,71.6 646,71.8 660,75.9 679,65.0 699,72.6 718,69.5 742,71.0 758,69.5 775,65.4 798,62.9 811,64.3 824,73.7 845,72.6 869,71.3 891,64.1 917,64.6 943,71.8 971,66.1 997,63.9 1012,65.0 1032,65.1 1052,59.0 1077,54.5 1100,56.9 1126,52.9 1148,51.4 1170,47.7 1191,41.3 1209,39.3 1236,35.4 1260,39.4 1290,28.3 1308,23.8 1331,26.3 1344,24.5 1363,20.3 1386,19.6 1398,22.1 1412,23.5 1438,30.0 1453,28.5 1473,39.0 1498,44.2 1517,44.1 1535,41.1 1559,43.5 1583,51.4 1596,56.4" /></svg>
+				<div class="container pp-lower">
+					<p class="pp-pitch">Juego de gestión para móvil: diriges una estación espacial llevada por gatos, con negocios legales y no tan legales. Contratas a la tripulación, la arrastras a las salas y mantienes la caja llena sin que te pille la policía.</p>
+					<ul class="pp-achv" aria-label="Destacado">
+						<li>Salas y economía</li>
+						<li>Simulación de la tripulación</li>
+						<li>60&nbsp;% del código C#</li>
+					</ul>
+					<div class="pp-actions">
+						<a class="btn btn-red" href="https://github.com/Yowi2244/NekosmicatDealears" target="_blank" rel="noopener">Ver el código
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+				</div>
+				<svg class="pp-ground" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="pp-ground-back" d="M-10,142 L-10,54 C300,41 560,68 860,36 S1380,32 1610,51 L1610,142Z" /><path d="M-10,142 L-10,78 C340,74 620,58 980,81 S1400,62 1610,62 L1610,142Z" /></svg>
+			</div>
+		</section>
+
+		<!-- ================= CUERPO · ficha (Inspector) + 5 largos ================= -->
+		<div class="pp-main" data-nav="light">
+			<div class="contours" aria-hidden="true"></div>
+			<!-- Portada 16:9 (comparte view-transition-name con la tarjeta del índice) -->
+			<div class="container pp-cover-wrap">
+				<figure class="media pp-cover" style="view-transition-name: p-necosmicat-dealers">
+					<img src="../../images/projects/necosmicat-dealers-cover.jpg" alt="Necosmicat Dealers: corte de la estación espacial con sus salas (bar, cultivos, casino, cine, hospital…) y un gato trabajando en cada una; el jefe en el puesto de control, una sala clausurada por la policía, otra averiada y otra aún bloqueada." width="1600" height="900" decoding="async" fetchpriority="high" />
+					<span class="brackets" aria-hidden="true"><i></i></span>
+				</figure>
+			</div>
+
+			<div class="container pp-grid">
+				<aside class="pp-side" aria-label="Ficha del proyecto">
+					<div class="inspector" data-gizmo="Inspector">
+						<h2 class="insp-head" id="insp-title"><span class="insp-tab"><span aria-hidden="true">▾</span> Inspector <span aria-hidden="true">—</span> Necosmicat Dealers</span><span class="insp-tools" aria-hidden="true"><i class="i-lock"></i><i class="i-kebab"></i></span></h2>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Proyecto</summary>
+							<dl class="insp-props">
+								<div><dt>Rol</dt><dd>Gameplay programmer · Sistemas de gestión</dd></div>
+								<div><dt>Estudio</dt><dd>Universidad San Jorge</dd></div>
+								<div><dt>Equipo</dt><dd>4 personas</dd></div>
+								<div><dt>Duración</dt><dd>Mayo 2024 · 4 semanas</dd></div>
+								<div><dt>Plataforma</dt><dd>Android</dd></div>
+								<div><dt>Motor</dt><dd>Unity 2022 LTS · 2D</dd></div>
+								<div><dt>Lenguajes</dt><dd>C#</dd></div>
+							</dl>
+						</details>
+						<details class="insp-fold" open>
+							<summary><span class="insp-check" aria-hidden="true"></span><span class="insp-script" aria-hidden="true">#</span>Enlaces</summary>
+							<ul class="insp-links">
+								<li><span class="insp-key">Código</span><a class="insp-field" href="https://github.com/Yowi2244/NekosmicatDealears" target="_blank" rel="noopener">github.com ↗</a></li>
+							</ul>
+						</details>
+					</div>
+					<nav class="route" aria-label="Índice del proyecto">
+						<p class="route-title mono" aria-hidden="true">En esta página</p>
+						<ol>
+							<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">01</span><span class="route-name">El proyecto</span></a></li>
+							<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">02</span><span class="route-name">Mi rol</span></a></li>
+							<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">03</span><span class="route-name">Retos técnicos</span></a></li>
+							<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">04</span><span class="route-name">Resultado</span></a></li>
+							<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="route-l mono">05</span><span class="route-name">En imágenes</span></a></li>
+						</ol>
+					</nav>
+				</aside>
+
+				<!-- Índice en móvil: barra fija bajo la cabecera -->
+				<nav class="pp-routebar" aria-label="Índice del proyecto">
+					<ol>
+						<li><a href="#l1" data-route="l1"><span class="route-ring" aria-hidden="true"></span><span class="mono">01</span><span class="route-short" aria-hidden="true">Proyecto</span><span class="sr-only"> El proyecto</span></a></li>
+						<li><a href="#l2" data-route="l2"><span class="route-ring" aria-hidden="true"></span><span class="mono">02</span><span class="route-short" aria-hidden="true">Rol</span><span class="sr-only"> Mi rol</span></a></li>
+						<li><a href="#l3" data-route="l3"><span class="route-ring" aria-hidden="true"></span><span class="mono">03</span><span class="route-short" aria-hidden="true">Retos</span><span class="sr-only"> Retos técnicos</span></a></li>
+						<li><a href="#l4" data-route="l4"><span class="route-ring" aria-hidden="true"></span><span class="mono">04</span><span class="route-short" aria-hidden="true">Resultado</span><span class="sr-only"> Resultado</span></a></li>
+						<li><a href="#l5" data-route="l5"><span class="route-ring" aria-hidden="true"></span><span class="mono">05</span><span class="route-short" aria-hidden="true">Imágenes</span><span class="sr-only"> En imágenes</span></a></li>
+					</ol>
+				</nav>
+
+				<div class="pp-content">
+					<section class="pp-sec" id="l1" aria-labelledby="l1-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">01</span></p>
+						<h2 id="l1-title">El proyecto</h2>
+						<div class="pp-prose">
+							<p class="lede">Necosmicat Dealers es un juego de gestión para móvil. El jugador es el jefe de una estación espacial llevada por gatos y la hace crecer sala a sala: de un bar a un casino, un cine o unos cultivos de dudosa legalidad.</p>
+							<p>Todo gira en torno a una economía incremental. Las salas producen dinero o cosechas cada pocos segundos según quién trabaje en ellas; con lo ganado se compran y mejoran salas, y la reputación sube el nivel del jugador, que desbloquea las siguientes. La tripulación se contrata entre tres candidatos generados al momento y se coloca arrastrando a cada gato hasta su sala. Cada día cobran su sueldo, se cansan, enferman o pierden lealtad, y toca mandarlos a descansar, al hospital o al reformatorio.</p>
+							<p>Seis de las quince salas son ilegales, así que la estación sufre redadas de la policía, además de campos de asteroides y asaltos enemigos que el radar, los escudos y los láseres ayudan a esquivar. Y de vez en cuando, un tripulante desleal se convierte en impostor. Si cierras el juego, la estación sigue trabajando: al volver cobras hasta dos horas de producción.</p>
+							<p>Lo desarrollamos un equipo de cuatro en la Universidad San Jorge, en mayo de 2024, para Android.</p>
+							<p class="pp-note mono">Las imágenes de esta página están montadas con el arte original del juego y la disposición de su escena principal.</p>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l2" aria-labelledby="l2-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">02</span></p>
+						<h2 id="l2-title">Mi rol</h2>
+						<div class="pp-prose">
+							<p>Programé el núcleo del juego: las salas, la tripulación y la economía que las une, además de la escena principal en la que se monta la estación. En total, el 60&nbsp;% del código C# del proyecto.</p>
+						</div>
+						<ul class="checklist">
+							<li>Salas: quince salas configurables desde el Inspector (nivel, capacidad, precios, producción y legalidad) con sus seis estados: bloqueada, en venta, activa, cerrada, clausurada y averiada.</li>
+							<li>Compra y mejora de salas: cada nivel sube un 10&nbsp;% la producción y dobla el precio de la siguiente mejora, y cada diez niveles se abre un puesto de trabajo más.</li>
+							<li>Producción: el ciclo que cobra cada sala según su equipo, con bonus por especialidad y por la presencia del jefe, y la venta de cosechas desde el hangar.</li>
+							<li>Ganancias offline: al volver, el juego calcula lo que habría producido la estación, hasta un máximo de dos horas.</li>
+							<li>Tripulación procedural: candidatos con nombre, historia y estadísticas que escalan con el tamaño de la plantilla; contratación, despido y renovación de candidatos a cambio de diamantes.</li>
+							<li>Simulación diaria: sueldos, felicidad, salud y lealtad; descanso, hospital y reformatorio, y los eventos de enfermedad, rebelión e impostores.</li>
+							<li>Arrastrar y soltar a la tripulación desde la interfaz hasta las salas, y su IA dentro de ellas: pasean, se paran a descansar y muestran su estado con iconos.</li>
+							<li>Personalización del jefe (cara y color) y su puesto exclusivo en el control.</li>
+							<li>Nivel del jugador por reputación con desbloqueo de salas, y la conexión de las salas con los ataques (radar, escudos y láseres) y con el guardado.</li>
+							<li>Consola de eventos, gestor de paneles y formato de cifras grandes (K, M, B, T…).</li>
+							<li>Integración de Unity Ads: anuncios intersticiales y con recompensa.</li>
+						</ul>
+						<div class="cordada">
+							<h3 class="cordada-title eyebrow">Equipo · 4 personas</h3>
+							<ol class="cordada-list" style="--n:2">
+								<li><span class="cordada-node" aria-hidden="true">MS</span><span class="cordada-name">Mario Sanz</span><span class="cordada-role">Salas, tripulación, producción y escena principal · Anuncios</span></li>
+								<li><span class="cordada-node" aria-hidden="true">+3</span><span class="cordada-name">Resto del equipo</span><span class="cordada-role">Recursos, guardado e idiomas · Interfaz, tutorial, sonido y carga · Ataques, recompensas diarias y notificaciones</span></li>
+							</ol>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l3" aria-labelledby="l3-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">03</span></p>
+						<h2 id="l3-title">Retos técnicos</h2>
+						<div class="crux-list">
+							<article class="crux" data-reveal aria-labelledby="crux-1-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 01</span>
+									<h3 id="crux-1-title">Quince salas, seis estados</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Cada sala tiene un ciclo de vida: bloqueada hasta cierto nivel, en venta, activa, cerrada por el jugador, clausurada por la policía o averiada tras un ataque. Cada estado tiene su arte, su panel y sus acciones, y todo se maneja con un toque sobre la estación.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Una clase <code>Room</code> serializable con todos los datos de la sala, editable desde el Inspector, y un <code>RoomsController</code> que resuelve el toque con un raycast 2D y abre el panel que toca: comprar, mejorar, abrir o cerrar, reabrir o reparar. Subir de nivel desbloquea las salas correspondientes.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Quince salas que se desbloquean a lo largo de diez niveles, con precios de 1K a 30T: una curva exponencial de juego incremental que se ajusta cambiando datos, no código.</dd></div>
+								</dl>
+							</article>
+							<figure class="pp-shot" data-reveal>
+								<a class="media" href="../../images/projects/necosmicat-dealers-estados.jpg" data-lightbox data-caption="El casino en cinco de sus estados: activa, bloqueada, cerrada por el jugador, clausurada por la policía y averiada.">
+									<img src="../../images/projects/necosmicat-dealers-estados.jpg" alt="El casino de Necosmicat Dealers en cinco estados: activo con un gato trabajando y, debajo, bloqueado con un candado, cerrado con la persiana bajada, clausurado con cinta policial y averiado con una señal de fuera de servicio." width="1600" height="900" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</a>
+								<figcaption class="mono">El casino en cinco de sus estados: activa, bloqueada, cerrada por el jugador, clausurada por la policía y averiada.</figcaption>
+							</figure>
+
+							<article class="crux" data-reveal aria-labelledby="crux-2-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 02</span>
+									<h3 id="crux-2-title">Una tripulación con vida propia</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>En un juego de gestión, la tripulación tiene que obligar a decidir a quién contratar, dónde ponerlo y cuándo retirarlo a descansar, sin que el sistema se convierta en una hoja de cálculo.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>Cada candidato se genera al momento, con nombre, historia, especialidad y estadísticas que escalan con el tamaño de la plantilla. Un ciclo diario paga sueldos y mueve felicidad, salud y lealtad según la sala: trabajar cansa, el dormitorio repone, el hospital cura y el reformatorio devuelve la lealtad. En la producción, cada gato suma su eficiencia; los especialistas, un 20&nbsp;% más; los enfermos, tristes o impostores, la mitad, y el jefe multiplica por 1,2 la sala en la que está.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Decisiones con consecuencias: un sueldo sin pagar resta lealtad, la lealtad a cero crea rebeldes que contagian a su sala, y los menos leales tienen más papeletas para volverse impostores.</dd></div>
+								</dl>
+							</article>
+							<figure class="code-block" data-reveal>
+								<figcaption>
+									<span>Fragmento real · C#</span>
+									<button class="copy-btn" type="button" data-copy="// WorkersManager.cs · quién se vuelve impostor: ruleta ponderada por la deslealtad&#10;int sumaFidelidad = 0;&#10;foreach (var trabajador in m_Instance.m_Workers)&#10;{&#10;    // cuanto menos leal, más papeletas&#10;    if (trabajador.Fidelity != trabajador.MaxFidelity &amp;&amp; !trabajador.IsBoss&#10;        &amp;&amp; !trabajador.IsImpostor &amp;&amp; !trabajador.IsInRehab)&#10;        sumaFidelidad += (100 - Mathf.RoundToInt(trabajador.Fidelity));&#10;}&#10;&#10;int numeroAleatorio = UnityEngine.Random.Range(0, sumaFidelidad);&#10;int acumulado = 0;&#10;foreach (var trabajador in m_Instance.m_Workers)&#10;{&#10;    if (trabajador.Fidelity != trabajador.MaxFidelity &amp;&amp; !trabajador.IsBoss&#10;        &amp;&amp; !trabajador.IsImpostor &amp;&amp; !trabajador.IsInRehab)&#10;    {&#10;        acumulado += (100 - Mathf.RoundToInt(trabajador.Fidelity));&#10;        if (numeroAleatorio &lt; acumulado)&#10;        {&#10;            trabajador.IsImpostor = true;&#10;            trabajador.WorkerBodyInGame.GetComponent&lt;WorkerAI&gt;().m_Inpostor.SetActive(true);&#10;            break;&#10;        }&#10;    }&#10;}" data-toast="Código copiado" aria-label="Copiar código">
+										<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+										<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+									</button>
+								</figcaption>
+								<pre tabindex="0" aria-label="Código de ejemplo"><code class="language-csharp"><span class="t-c">// WorkersManager.cs · quién se vuelve impostor: ruleta ponderada por la deslealtad</span>
+<span class="t-k">int</span> sumaFidelidad = <span class="t-n">0</span>;
+<span class="t-k">foreach</span> (<span class="t-k">var</span> trabajador <span class="t-k">in</span> m_Instance.m_Workers)
+{
+    <span class="t-c">// cuanto menos leal, más papeletas</span>
+    <span class="t-k">if</span> (trabajador.Fidelity != trabajador.MaxFidelity &amp;&amp; !trabajador.IsBoss
+        &amp;&amp; !trabajador.IsImpostor &amp;&amp; !trabajador.IsInRehab)
+        sumaFidelidad += (<span class="t-n">100</span> - <span class="t-t">Mathf</span>.RoundToInt(trabajador.Fidelity));
+}
+
+<span class="t-k">int</span> numeroAleatorio = <span class="t-t">UnityEngine</span>.Random.Range(<span class="t-n">0</span>, sumaFidelidad);
+<span class="t-k">int</span> acumulado = <span class="t-n">0</span>;
+<span class="t-k">foreach</span> (<span class="t-k">var</span> trabajador <span class="t-k">in</span> m_Instance.m_Workers)
+{
+    <span class="t-k">if</span> (trabajador.Fidelity != trabajador.MaxFidelity &amp;&amp; !trabajador.IsBoss
+        &amp;&amp; !trabajador.IsImpostor &amp;&amp; !trabajador.IsInRehab)
+    {
+        acumulado += (<span class="t-n">100</span> - <span class="t-t">Mathf</span>.RoundToInt(trabajador.Fidelity));
+        <span class="t-k">if</span> (numeroAleatorio &lt; acumulado)
+        {
+            trabajador.IsImpostor = <span class="t-k">true</span>;
+            trabajador.WorkerBodyInGame.GetComponent&lt;<span class="t-t">WorkerAI</span>&gt;().m_Inpostor.SetActive(<span class="t-k">true</span>);
+            <span class="t-k">break</span>;
+        }
+    }
+}</code></pre>
+							</figure>
+							<figure class="pp-shot" data-reveal>
+								<a class="media" href="../../images/projects/necosmicat-dealers-tripulacion.jpg" data-lightbox data-caption="El jefe y la tripulación, con los iconos de estado que el juego muestra sobre cada gato: enfermo, triste, rebelde e impostor.">
+									<img src="../../images/projects/necosmicat-dealers-tripulacion.jpg" alt="El jefe de Necosmicat Dealers y cinco tripulantes gatos con uniforme; sobre cuatro de ellos, sus iconos de estado: enfermo, triste, rebelde e impostor." width="1600" height="900" loading="lazy" decoding="async" />
+									<span class="brackets" aria-hidden="true"><i></i></span>
+								</a>
+								<figcaption class="mono">El jefe y la tripulación, con los iconos de estado que el juego muestra sobre cada gato: enfermo, triste, rebelde e impostor.</figcaption>
+							</figure>
+
+							<article class="crux" data-reveal aria-labelledby="crux-3-title">
+								<header class="crux-head">
+									<span class="crux-no mono">Reto 03</span>
+									<h3 id="crux-3-title">Del dedo a la sala</h3>
+								</header>
+								<dl class="crux-rows">
+									<div class="crux-row crux-row--p"><dt>Problema</dt><dd>Colocar a la tripulación tenía que hacerse con un dedo, llevando a un gato desde la lista de la interfaz hasta una sala del mundo, y dejar claro por qué a veces no se puede.</dd></div>
+									<div class="crux-row crux-row--s"><dt>Solución</dt><dd>El arrastre usa las interfaces de eventos de Unity: una cabeza fantasma sigue al dedo por el canvas y, al soltar, un raycast de pantalla a mundo encuentra la sala. Ahí se valida (llena, bloqueada, sin comprar, cerrada, clausurada, averiada o reservada al jefe) y, si todo está en orden, el gato aparece dentro con una IA sencilla: camina, se da la vuelta al llegar a la pared y se para a descansar cada pocos segundos.</dd></div>
+									<div class="crux-row crux-row--r"><dt>Resultado</dt><dd>Mover a la tripulación es inmediato y legible: cada acción tiene respuesta en la consola de eventos, en verde o en rojo, y el estado de cada gato se ve sobre su cabeza.</dd></div>
+								</dl>
+							</article>
+						</div>
+					</section>
+
+					<section class="pp-sec" id="l4" aria-labelledby="l4-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">04</span></p>
+						<h2 id="l4-title">Resultado</h2>
+						<ul class="pp-stats" data-reveal aria-label="Cifras">
+							<li><strong>60<small>%</small></strong><span>del código C# del juego es mío (casi 2.400 líneas)</span></li>
+							<li><strong>15</strong><span>salas que se desbloquean a lo largo de 10 niveles</span></li>
+							<li><strong>4</strong><span>semanas de desarrollo, en mayo de 2024</span></li>
+						</ul>
+					</section>
+
+					<section class="pp-sec" id="l5" aria-labelledby="l5-title">
+						<p class="pp-sec-eyebrow eyebrow"><span class="pp-sec-l">05</span></p>
+						<h2 id="l5-title">En imágenes</h2>
+						<div class="pp-gallery">
+							<a class="media g-item" href="../../images/projects/necosmicat-dealers-salas.jpg" data-lightbox data-caption="Los interiores de las salas: control, radar, escudos, láseres, bar, cultivos, casino, cine, hangar, comedor, dormitorio, hospital y reformatorio." data-reveal style="--i:0">
+								<img src="../../images/projects/necosmicat-dealers-salas-800.jpg" alt="Los trece interiores de sala de Necosmicat Dealers en una cuadrícula: control, radar, escudos, láseres, bar, cultivos, casino, cine, hangar, comedor, dormitorio, hospital y reformatorio." width="800" height="500" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/necosmicat-dealers-jefe.jpg" data-lightbox data-caption="Las 17 caras entre las que el jugador elige a su jefe, que además se tiñe del color que escoja." data-reveal style="--i:1">
+								<img src="../../images/projects/necosmicat-dealers-jefe-800.jpg" alt="Diecisiete caras de gato entre las que se elige al jefe." width="800" height="500" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/necosmicat-dealers-carga.jpg" data-lightbox data-caption="Ilustración de la pantalla de carga." data-reveal style="--i:2">
+								<img src="../../images/projects/necosmicat-dealers-carga-800.jpg" alt="Ilustración de un gato jugando a las cartas en una mesa de casino, de espaldas otros dos jugadores." width="800" height="500" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/necosmicat-dealers-icono.jpg" data-lightbox data-caption="El icono del juego." data-reveal style="--i:3">
+								<img src="../../images/projects/necosmicat-dealers-icono-800.jpg" alt="Icono de Necosmicat Dealers: la cara de un gato azul claro de ojos grandes sobre un fondo morado." width="800" height="500" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+							<a class="media g-item" href="../../images/projects/necosmicat-dealers-estacion.jpg" data-lightbox data-caption="La estación completa, con la disposición de la escena principal del juego." data-reveal style="--i:4">
+								<img src="../../images/projects/necosmicat-dealers-estacion-800.jpg" alt="La estación espacial completa de Necosmicat Dealers, con todas sus salas y un gato en cada una." width="800" height="500" loading="lazy" decoding="async" />
+								<span class="brackets" aria-hidden="true"><i></i></span>
+							</a>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!-- ================= FIN DE RUTA · señales amarillas (Wanderweg) ================= -->
+		<section class="pp-end" data-nav="light" aria-labelledby="pp-end-title">
+			<div class="container">
+				<h2 class="pp-end-title eyebrow" id="pp-end-title">Más proyectos</h2>
+				<nav class="pp-pager" aria-label="Otros proyectos" data-reveal>
+					<a class="pp-pager-link pp-pager-prev" href="anima.html"><span class="pp-pager-dir mono">← Anterior</span><span class="pp-pager-name">Anima</span></a>
+					<a class="pp-pager-link pp-pager-next" href="vrs-tool.html"><span class="pp-pager-dir mono">Siguiente →</span><span class="pp-pager-name">VRS adaptativo</span></a>
+				</nav>
+				<p class="pp-back"><a class="more" href="../index.html#proyectos"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver a proyectos</a></p>
+			</div>
+		</section>
+
+		<!-- ================= CONTACTO (compacto) ================= -->
+		<section class="pp-contact theme-dark" data-nav="dark" aria-labelledby="pp-contact-title">
+			<div class="ridge-edge" aria-hidden="true"></div>
+			<div class="container pp-contact-inner">
+				<div class="pp-contact-text">
+					<p class="eyebrow">Contacto</p>
+					<h2 id="pp-contact-title"><span class="pp-contact-q">¿Te encaja este trabajo en tu equipo?</span> <span class="pp-contact-a">Hablemos.</span></h2>
+				</div>
+				<div class="pp-contact-actions">
+					<div class="email-row">
+						<a class="email-link" href="mailto:mariosanzsancho@gmail.com">mariosanzsancho@gmail.com</a>
+						<button class="copy-btn" type="button" data-copy="mariosanzsancho@gmail.com" data-toast="Email copiado" aria-label="Copiar email">
+							<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+							<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+						</button>
+					</div>
+					<div class="contact-actions">
+						<a href="../../cv.html" class="btn btn-red">Ver CV</a>
+						<a href="https://www.linkedin.com/in/mariosanzsancho/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+						</a>
+					</div>
+					<p class="contact-phone mono">o por teléfono: <a href="tel:+34665611647">+34 665 611 647</a></p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer pp-footer">
+		<div class="container footer-grid">
+			<div>© <span data-year>2026</span> Mario Sanz Sancho<br />Hecho a mano con HTML, CSS y JS, sin frameworks</div>
+			<div><a class="quality-badge" href="adaptive-quality.html" title="La web ajusta sus efectos según el rendimiento de tu dispositivo, como mi TFG">Calidad adaptativa: <span data-tier-label>ALTA</span></a></div>
+			<div>
+				<a href="#top" data-ski>Volver arriba ↑</a>
+				<button type="button" data-pause aria-pressed="false">Pausar animaciones</button>
+				<button type="button" data-dev aria-pressed="false">v1.0 · modo dev</button>
+			</div>
+		</div>
+	</footer>
+
+	<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
